@@ -1,0 +1,5 @@
+{
+  "_about": "Trail Dash tested-radios list. Upload to a public GitHub repo and set Support.TESTED_URL to its raw address. control = radio-control model ids (RigModels.kt); chirp = CHIRP keys (shown in a user's report as the id in brackets). A radio listed here loses its Beta tag within a day, without an app update.",
+  "control": ["thd75"],
+  "chirp": []
+}
