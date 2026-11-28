@@ -1,15 +1,56 @@
 {
-  "_about": "Trail Dash online radio profiles (v2.2.83). Put this file at the top of the public repo next to tested-radios.json; the app reads it once a day (Support.RADIOS_URL) and keeps the last good copy for offline. Each entry in models adds a radio, or corrects a built-in one with the same id. Fields: id (a-z, 0-9, - or _, 2-24 characters; not 'other'), name, family (KENWOOD_HT, KENWOOD_TM, KENWOOD_HF, ICOM_CIV, YAESU_CAT or KISS_TNC: the command sets the app already speaks), baud (1200-115200, a standard rate), civ (ICOM_CIV only: the radio's CI-V address, 1-239; e.g. 164 for 0xA4), caps (any of APRS, WINLINK, DSTAR, SCAN, USB_AUDIO), why (optional: a reason per missing feature, finishing 'The <radio name> ...'), note (how to connect it), dualRx (true if it receives on two bands at once). For a built-in id, leave out anything to keep the app's value. Hold to talk (PTT) can't be turned on or off here: it stays as the app ships it. An entry that fails a check is skipped. New radios show Beta until listed in tested-radios.json.",
+  "_about": "Trail Dash online radio profiles (v2.2.86). Put this file at the top of the public repo next to tested-radios.json; the app reads it once a day (Support.RADIOS_URL) and keeps the last good copy for offline. Each entry in models adds a radio, or corrects a built-in one with the same id. Fields: id (a-z, 0-9, - or _, 2-24 characters; not 'other'), name, family (KENWOOD_HT, KENWOOD_TM, KENWOOD_HF, ICOM_CIV, YAESU_CAT or KISS_TNC: the command sets the app already speaks), baud (1200-115200, a standard rate), civ (ICOM_CIV only: the radio's CI-V address, 1-239; e.g. 164 for 0xA4), caps (any of APRS, WINLINK, DSTAR, SCAN, USB_AUDIO), why (optional: a reason per missing feature, finishing 'The <radio name> ...'), note (how to connect it), dualRx (true if it receives on two bands at once), commands (v2.2.86, optional: correct commands, see _commands). For a built-in id, leave out anything to keep the app's value. Hold to talk (PTT) can't be turned on or off here: it stays as the app ships it. An entry that fails a check is skipped. New radios show Beta until listed in tested-radios.json. A radio verified working keeps the entry it was confirmed with: later changes to it here are ignored.",
+  "_commands": "v2.2.86 commands (KENWOOD_TM, KENWOOD_HF, YAESU_CAT, ICOM_CIV radios): one object per action, used instead of the built-in command. Actions: freq_read, freq_set, busy, smeter, mode_read, mode_set, vfo, volume_read, volume_set, squelch_read, squelch_set. Text radios: send = the command (Yaesu and Kenwood HF end it with ';'; Kenwood mobiles get the CR added), reply = the answer to expect (needed for the *_read actions, busy and smeter). Blanks in braces: {hz:N} frequency in Hz padded to N digits, {busy} one character (busyOn says which means busy, default 1), {s:N} S-meter reading (s9 = the reading at S9, max = its top), {mode} the radio's mode code (modes = {\"FM\":\"4\",...}; names FM, NFM, AM, USB, LSB, CW), {lvl:N} volume or squelch (max = the radio's top value). Icom: civ = the command bytes in hex, e.g. \"15 01\" (allowed 03 04 05 06 07 08 14 01-03 15 25); the app still encodes the data. Never allowed: transmit, keying, voice/CW playback, power, reset, memory write, tuner, menu (EX) commands, or two commands in one. Settings > Radio > Online commands > Test tries the read commands on the connected radio.",
   "_example": {
     "id": "ic905",
     "name": "Icom IC-905",
     "family": "ICOM_CIV",
     "baud": 19200,
     "civ": 172,
-    "caps": ["SCAN"],
-    "why": {"APRS": "has D-PRS over D-STAR but no AX.25 KISS TNC for APRS"},
+    "caps": [
+      "SCAN"
+    ],
+    "why": {
+      "APRS": "has D-PRS over D-STAR but no AX.25 KISS TNC for APRS"
+    },
     "note": "USB (CP210x)",
     "dualRx": false
+  },
+  "_example_commands": {
+    "id": "ft891",
+    "commands": {
+      "freq_read": {
+        "send": "FA;",
+        "reply": "FA{hz:9};"
+      },
+      "freq_set": {
+        "send": "FA{hz:9};"
+      },
+      "busy": {
+        "send": "BY;",
+        "reply": "BY{busy}0;"
+      },
+      "smeter": {
+        "send": "SM0;",
+        "reply": "SM0{s:3};",
+        "s9": 130,
+        "max": 255
+      },
+      "mode_read": {
+        "send": "MD0;",
+        "reply": "MD0{mode};",
+        "modes": {
+          "FM": "4",
+          "AM": "5",
+          "USB": "2",
+          "LSB": "1"
+        }
+      },
+      "volume_set": {
+        "send": "AG0{lvl:3};",
+        "max": 255
+      }
+    }
   },
   "models": []
 }
