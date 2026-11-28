@@ -1,0 +1,48 @@
+{
+  "note": "Owned by the web flasher chat. Device links and printable cases per board id. The nightly firmware build never touches this file. Boards with a case get an Amazon affiliate link ('amazon') to the exact listing we bought; it shows only when amazonTag and the url are set, otherwise the plain 'link' shows. 'liveBoards': while set, the page shows only these boards (first live test, owner 2026-11-28). 'tested': board ids the owner has confirmed on real hardware; shown as Tested even if the build says Beta.",
+  "liveBoards": [
+    "heltec_v4",
+    "cyd28_ili9341"
+  ],
+  "tested": [
+    "heltec_v4"
+  ],
+  "usb": {
+    "_note": "USB vendor:product IDs (lowercase hex) seen on the boards' USB ports, for Find my board. One ID can list several boards.",
+    "303a:1001": [
+      "heltec_v4"
+    ],
+    "1a86:7523": [
+      "cyd28_ili9341"
+    ],
+    "1a86:55d4": [
+      "cyd28_ili9341"
+    ]
+  },
+  "amazonTag": "",
+  "fitNote": "Boards vary between makers and batches, so the fit may not be exact. Check your board's size against the case before printing.",
+  "boards": {
+    "heltec_v4": {
+      "link": {
+        "label": "Heltec WiFi LoRa 32 V4 (heltec.org). Get the standard V4, not the V4-R8",
+        "url": "https://heltec.org/project/wifi-lora-32-v4/"
+      },
+      "amazon": {
+        "label": "Heltec WiFi LoRa 32 V4 on Amazon (the one we bought)",
+        "url": ""
+      },
+      "cases": [
+        {
+          "name": "Detector V4 case",
+          "description": "Holds the Heltec V4 detector on its own, with its screen showing and an antenna jack.",
+          "files": []
+        },
+        {
+          "name": "Meshtastic V4 case",
+          "description": "For the separate mesh unit: a second Heltec V4 running Meshtastic, installed with the official Meshtastic web flasher (flasher.meshtastic.org), not this page.",
+          "files": []
+        }
+      ]
+    }
+  }
+}
