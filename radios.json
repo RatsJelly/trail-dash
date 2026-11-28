@@ -1,0 +1,15 @@
+{
+  "_about": "Trail Dash online radio profiles (v2.2.83). Put this file at the top of the public repo next to tested-radios.json; the app reads it once a day (Support.RADIOS_URL) and keeps the last good copy for offline. Each entry in models adds a radio, or corrects a built-in one with the same id. Fields: id (a-z, 0-9, - or _, 2-24 characters; not 'other'), name, family (KENWOOD_HT, KENWOOD_TM, KENWOOD_HF, ICOM_CIV, YAESU_CAT or KISS_TNC: the command sets the app already speaks), baud (1200-115200, a standard rate), civ (ICOM_CIV only: the radio's CI-V address, 1-239; e.g. 164 for 0xA4), caps (any of APRS, WINLINK, DSTAR, SCAN, USB_AUDIO), why (optional: a reason per missing feature, finishing 'The <radio name> ...'), note (how to connect it), dualRx (true if it receives on two bands at once). For a built-in id, leave out anything to keep the app's value. Hold to talk (PTT) can't be turned on or off here: it stays as the app ships it. An entry that fails a check is skipped. New radios show Beta until listed in tested-radios.json.",
+  "_example": {
+    "id": "ic905",
+    "name": "Icom IC-905",
+    "family": "ICOM_CIV",
+    "baud": 19200,
+    "civ": 172,
+    "caps": ["SCAN"],
+    "why": {"APRS": "has D-PRS over D-STAR but no AX.25 KISS TNC for APRS"},
+    "note": "USB (CP210x)",
+    "dualRx": false
+  },
+  "models": []
+}
