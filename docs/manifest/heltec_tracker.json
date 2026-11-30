@@ -1,0 +1,21 @@
+{
+  "name": "Trail Dash Detector (Heltec Wireless Tracker)",
+  "version": "2.29",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "offset": 0,
+          "path": "../firmware/heltec_tracker.bin"
+        }
+      ]
+    }
+  ],
+  "board": "heltec_tracker",
+  "chip": "ESP32-S3",
+  "flash": 8388608,
+  "size": 8388608,
+  "sha256": "094b451f37fdba918c47a4417c4a1c3f88235924c937ab008387a9dcf3dd8bd0"
+}

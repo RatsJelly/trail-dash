@@ -233,6 +233,36 @@
       "screen": "none",
       "status": "beta",
       "available": false
+    },
+    {
+      "id": "heltec_tracker",
+      "family": "headless",
+      "name": "Heltec Wireless Tracker",
+      "model": "Wireless Tracker V1.1 (GPS)",
+      "chip": "ESP32-S3",
+      "screen": "none (the app is the screen)",
+      "status": "beta",
+      "available": true
+    },
+    {
+      "id": "tbeam_supreme",
+      "family": "headless",
+      "name": "T-Beam Supreme",
+      "model": "LilyGO T-Beam Supreme (GPS)",
+      "chip": "ESP32-S3",
+      "screen": "1.3\" OLED status",
+      "status": "beta",
+      "available": true
+    },
+    {
+      "id": "t3s3",
+      "family": "headless",
+      "name": "LilyGO T3-S3",
+      "model": "LilyGO T3-S3, SX1262",
+      "chip": "ESP32-S3",
+      "screen": "0.96\" OLED status",
+      "status": "beta",
+      "available": true
     }
   ]
 }

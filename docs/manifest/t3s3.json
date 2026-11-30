@@ -1,0 +1,21 @@
+{
+  "name": "Trail Dash Detector (LilyGO T3-S3)",
+  "version": "2.29",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "offset": 0,
+          "path": "../firmware/t3s3.bin"
+        }
+      ]
+    }
+  ],
+  "board": "t3s3",
+  "chip": "ESP32-S3",
+  "flash": 4194304,
+  "size": 4194304,
+  "sha256": "90d365ad333d90d1df9fdc8613836d18054186df82ab790a6467d0b49f112bd0"
+}

@@ -18,7 +18,9 @@
     "heltec_v3",
     "heltec_tracker",
     "tbeam_supreme",
-    "t3s3"
+    "t3s3",
+    "headless_c3",
+    "headless_c5"
   ],
   "tested": [
     "heltec_v4"
@@ -31,7 +33,9 @@
       "fnk0104",
       "tdeckplus",
       "tbeam_supreme",
-      "t3s3"
+      "t3s3",
+      "headless_c3",
+      "headless_c5"
     ],
     "1a86:7523": [
       "cyd28_ili9341",
