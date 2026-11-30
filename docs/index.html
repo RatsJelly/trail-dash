@@ -166,15 +166,10 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   // Recommended boards (owner, 2026-11-29: LoRa boards are recommended because they hear more of the spectrum;
   // 2026-11-30: the T-Embed CC1101 is recommended when offline messaging isn't a priority). Shown only once the board is built and live.
   const FEATURED = {
-    heltec_v4: { tag: "Recommended", why: "The Dash Detector's own board, with a status screen built in and a LoRa radio, so it listens on more of the spectrum. Add a second V4 running Meshtastic as its own unit for off-grid messages; Trail Dash links the two over Bluetooth.",
-      app: ["LoRa finds on the Detect page: Meshtastic and MeshCore radios nearby, LoRa trackers, 900 MHz jamming and FPV drone video links",
-            "Off-grid messaging: with a second V4 running Meshtastic, read and send mesh messages in Trail Dash with no cell signal",
-            "SOS from the box: hold the button and the alert goes out over Trail Dash, and onto the mesh when the second V4 is linked",
-            "Texting straight from this board's own LoRa radio (coming soon)"] },
-    tembed_cc1101: { tag: "Recommended if offline messaging isn't a priority", why: "The LilyGO T-Embed CC1101 makes a great all-in-one monitor: a ready-made handheld unit with nothing to wire, and its extra sub-GHz radio also picks up tire sensors, key fobs, and 433 MHz sensors. It has no LoRa radio, so it can't send alerts over Meshtastic.",
-      app: ["Sub-GHz finds on the Detect page: key fobs and 315 / 433 MHz sensors, with activity sweeps across the bands",
-            "Tripwires: teach it a door, window or motion sensor and Trail Dash alerts you when it fires",
-            "Jamming warnings on the 315 / 433 MHz bands"] }
+    heltec_v4: { tag: "Recommended", why: "Built-in status screen and a LoRa radio: hears more than Wi-Fi and Bluetooth.",
+      app: ["LoRa finds: mesh radios, trackers, jamming", "Off-grid messages with a second V4", "SOS onto the mesh"] },
+    tembed_cc1101: { tag: "Recommended if offline messaging isn't a priority", why: "Ready-made handheld, nothing to wire. No LoRa, so no Meshtastic alerts.",
+      app: ["Key fobs, tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 MHz jamming warnings"] }
   };
   const render = () => {
     const fams = document.getElementById("families");
