@@ -1,5 +1,5 @@
 {
-  "version": "2.29 (2.27 for the Heltec V4 (OLED); 2.19 for the 2.8\" CYD · ILI9341)",
+  "version": "2.29 (2.19 for the 2.8\" CYD · ILI9341)",
   "built": "2026-11-29",
   "families": [
     {
@@ -202,6 +202,16 @@
       "chip": "ESP32-S3",
       "screen": "0.96\" OLED status",
       "status": "tested",
+      "available": true
+    },
+    {
+      "id": "heltec_v3",
+      "family": "headless",
+      "name": "Heltec V3 (OLED)",
+      "model": "Heltec WiFi LoRa 32 V3",
+      "chip": "ESP32-S3",
+      "screen": "0.96\" OLED status",
+      "status": "beta",
       "available": true
     },
     {
