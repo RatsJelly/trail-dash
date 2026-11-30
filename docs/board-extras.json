@@ -2,68 +2,44 @@
   "note": "Owned by the web flasher chat. Device links and printable cases per board id. The nightly firmware build never touches this file. Boards with a case get an Amazon affiliate link ('amazon') to the exact listing we bought; it shows only when amazonTag and the url are set, otherwise the plain 'link' shows. 'liveBoards': while set, the page shows only these boards (first live test, owner 2026-11-28). 'tested': board ids the owner has confirmed on real hardware; shown as Tested even if the build says Beta.",
   "liveBoards": [
     "heltec_v4",
-    "cyd28_ili9341",
-    "cyd28_st7789",
-    "jc2432w328c",
-    "fnk0103",
-    "cyd32c",
-    "cyd35r",
-    "cyd35c",
-    "awok24",
-    "phantom24",
-    "tembed_cc1101",
-    "fnk0104",
-    "tdeckplus",
-    "headless_esp32",
     "heltec_v3",
     "heltec_tracker",
+    "heltec_tracker_v2",
     "tbeam_supreme",
     "t3s3",
-    "headless_c3",
-    "headless_c5"
+    "tdeckplus",
+    "fnk0104",
+    "fnk0104n",
+    "crowpanel7",
+    "tembed_cc1101",
+    "headless_s3"
   ],
   "tested": [
     "heltec_v4"
   ],
   "usb": {
-    "_note": "USB vendor:product IDs (lowercase hex) seen on the boards' USB ports, for Find my board. One ID can list several boards.",
     "303a:1001": [
       "heltec_v4",
-      "tembed_cc1101",
-      "fnk0104",
-      "tdeckplus",
+      "heltec_tracker_v2",
       "tbeam_supreme",
       "t3s3",
-      "headless_c3",
-      "headless_c5"
-    ],
-    "1a86:7523": [
-      "cyd28_ili9341",
-      "cyd28_st7789",
-      "jc2432w328c",
-      "fnk0103",
-      "cyd32c",
-      "cyd35r",
-      "cyd35c",
-      "awok24",
-      "phantom24",
-      "headless_esp32"
-    ],
-    "1a86:55d4": [
-      "cyd28_ili9341",
-      "cyd28_st7789",
-      "jc2432w328c",
-      "fnk0103",
-      "cyd32c",
-      "cyd35r",
-      "cyd35c",
-      "awok24",
-      "phantom24",
-      "headless_esp32"
+      "tdeckplus",
+      "fnk0104",
+      "fnk0104n",
+      "tembed_cc1101",
+      "headless_s3"
     ],
     "10c4:ea60": [
       "heltec_v3",
       "heltec_tracker"
+    ],
+    "1a86:7523": [
+      "crowpanel7",
+      "headless_s3"
+    ],
+    "1a86:55d4": [
+      "crowpanel7",
+      "headless_s3"
     ]
   },
   "amazonTag": "",
