@@ -8,7 +8,9 @@
     "fnk0103",
     "cyd32c",
     "cyd35r",
-    "cyd35c"
+    "cyd35c",
+    "awok24",
+    "phantom24"
   ],
   "tested": [
     "heltec_v4"
@@ -25,7 +27,9 @@
       "fnk0103",
       "cyd32c",
       "cyd35r",
-      "cyd35c"
+      "cyd35c",
+      "awok24",
+      "phantom24"
     ],
     "1a86:55d4": [
       "cyd28_ili9341",
@@ -34,7 +38,9 @@
       "fnk0103",
       "cyd32c",
       "cyd35r",
-      "cyd35c"
+      "cyd35c",
+      "awok24",
+      "phantom24"
     ]
   },
   "amazonTag": "",

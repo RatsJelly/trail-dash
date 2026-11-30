@@ -1,0 +1,21 @@
+{
+  "name": "Trail Dash Detector (Heltec V4 (OLED))",
+  "version": "2.27",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "offset": 0,
+          "path": "../firmware/heltec_v4.bin"
+        }
+      ]
+    }
+  ],
+  "board": "heltec_v4",
+  "chip": "ESP32-S3",
+  "flash": 16777216,
+  "size": 16777216,
+  "sha256": "4a3d835ba10a17a2c2df28d9a3e9c634cfe2be1f1b5f0a268711c1e63c6425fa"
+}

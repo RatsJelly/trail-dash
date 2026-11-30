@@ -1,0 +1,21 @@
+{
+  "name": "Trail Dash Detector (3.5\" · resistive)",
+  "version": "2.29",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "offset": 0,
+          "path": "../firmware/cyd35r.bin"
+        }
+      ]
+    }
+  ],
+  "board": "cyd35r",
+  "chip": "ESP32",
+  "flash": 4194304,
+  "size": 4194304,
+  "sha256": "a3fca3b2ec98198839149584f9adf3e787e4d08a76a484cd3775e732c5cf217e"
+}
