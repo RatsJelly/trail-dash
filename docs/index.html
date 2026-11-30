@@ -243,7 +243,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   const hex4 = n => (n ?? 0).toString(16).padStart(4, "0");
   const findMsg = t => { document.getElementById("findMsg").textContent = t; };
   // Step 2 (fw 2.19+): a board already running the Trail Dash Detector answers BOARD? over USB with
-  // TDD1,board,<board id>,<fw version>. The page sends only that question and reads only that answer, for 2.5 s at most.
+  // TDD1,board,<board id>,<fw version>[,<1 if it takes Bluetooth updates>] (5th field from fw 2.20), read only as a whole line. The page sends only that question and reads only that answer, for 2.5 s at most.
   const askBoard = async port => {
     let reader, writer;
     try {
@@ -260,7 +260,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
         pending = null;
         if (r.done) break;
         buf = (buf + dec.decode(r.value, { stream: true })).slice(-2000);
-        const m = buf.match(/TDD1,board,([a-z0-9_]{1,32}),([0-9][0-9.]{0,9})/);
+        const m = buf.match(/TDD1,board,([a-z0-9_]{1,32}),([0-9][0-9.]{0,9})(?:,[01])?\r?\n/);
         if (m) return { id: m[1], fw: m[2] };
       }
     } catch {}
