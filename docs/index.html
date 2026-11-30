@@ -46,7 +46,7 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .notice{margin-top:18px;padding:12px 16px;border-radius:10px;background:#F3E6CF;color:#3A2E22;border:1px solid #E3D3B5;font-size:15px;display:none}
 .notice.show{display:block}
 .strip{background:#F3E6CF;color:#3A2E22;font-size:15px;padding:11px max(5vw,20px);border-bottom:1px solid #E3D3B5}.strip b{font-weight:650}.strip p{margin:0;max-width:none}
-.fam{margin-top:36px}.fam h3{color:var(--muted);font-size:15px;font-weight:600;letter-spacing:0;margin-bottom:14px}
+.fam{margin-top:36px}.recnote{margin:-4px 0 14px;color:var(--muted);font-size:15px;max-width:none}.recnote b{color:var(--ink);font-weight:600}.fam h3{color:var(--muted);font-size:15px;font-weight:600;letter-spacing:0;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .feat .grid{grid-template-columns:minmax(0,1fr)}
 .card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;min-height:118px;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:border-color .2s}
@@ -178,9 +178,9 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   // 2026-11-30: the T-Embed CC1101 is recommended when offline messaging isn't a priority). Shown only once the board is built and live.
   // adds: what the board adds in Trail Dash on top of the standard features every board has (owner, 2026-11-30 1:48 AM: tier the features).
   const FEATURED = {
-    heltec_v4: { tag: "Recommended", why: "Built-in status screen and a LoRa radio: hears more than Wi-Fi and Bluetooth.",
-      adds: ["LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming", "Texting over its own LoRa radio (coming soon)"] },
-    tembed_cc1101: { tag: "Recommended if offline messaging isn't a priority", why: "Ready-made handheld, nothing to wire. Senses 900 MHz but can't send, so no Meshtastic alerts.",
+    heltec_v4: { tag: "Recommended · add a GNSS (GPS) module", why: "Heltec V4 plus its plug-and-play GNSS (GPS) module: status screen, LoRa radio and its own position. The full kit, including offline texting.",
+      adds: ["LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"] },
+    tembed_cc1101: { tag: "Recommended · broadest scanning, no offline texting", why: "Ready-made handheld with the broadest scanning. Senses 900 MHz but can't send, so no offline texting or Meshtastic alerts.",
       adds: ["Key fobs, tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 / 900 MHz activity and jamming"] }
   };
   const render = () => {
@@ -191,7 +191,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
         <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span>${FEATURED[b.id].adds ? `<span class="app"><b>Adds in Trail Dash</b><ul>${FEATURED[b.id].adds.map(x => `<li class="only"><span>${esc(x)}</span></li>`).join("")}</ul></span>` : ""}<span class="s">${esc(b.model)} · ${esc(b.chip)} · ${esc(b.screen)}</span></span>
         <span class="tags"><span class="tag t-rec">${esc(FEATURED[b.id].tag)}</span><span class="tag ${cls}">${t}</span></span></button>`;
     }).join("");
-    fams.innerHTML = (feat ? `<section class="fam feat"><h3>Recommended</h3><div class="grid">${feat}</div></section>` : "") + data.families.map(f => {
+    fams.innerHTML = (feat ? `<section class="fam feat"><h3>Recommended</h3><p class="recnote">A <b>Heltec V4 with a plug-and-play GNSS (GPS) module</b>, or the <b>LilyGO T-Embed CC1101</b> for the broadest scanning, minus offline texting.</p><div class="grid">${feat}</div></section>` : "") + data.families.map(f => {
       const bs = data.boards.filter(b => b.family === f.id && !FEATURED[b.id]);
       if (!bs.length) return "";
       return `<section class="fam"><h3>${esc(f.name)}</h3><div class="grid">${bs.map(b => {
