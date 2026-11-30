@@ -82,6 +82,13 @@ footer.band{background:var(--night);color:var(--nightmuted);padding-top:48px;pad
 footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}footer .brand{margin-right:auto;font-size:18px}
 footer a{color:var(--nightmuted)}footer a:hover{color:var(--nightink)}
 footer p{max-width:none;margin:16px 0 0;font-size:14px}
+.tiers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:6px 0 20px}
+.tier{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}.tier h3{font-size:15px;font-weight:600;letter-spacing:0;margin-bottom:12px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.chips li{font-size:14px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.tier.plus{border-color:#D8C6AA}.adds{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.adds li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}.adds b{font-size:15px;font-weight:600}.adds span{font-size:13px;color:var(--muted)}
+.adds em{grid-column:1/-1;font-style:normal;font-size:14px;font-weight:600;color:var(--ink);background:#F3E6CF;border-radius:6px;padding:4px 9px;justify-self:start}
+@media(max-width:860px){.tiers{grid-template-columns:minmax(0,1fr)}}
 esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:not(:defined) [slot=not-allowed]{display:none}
 @media(max-width:860px){.hero .wrap,.panel{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
@@ -116,6 +123,10 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 <section class="band paper" id="boards">
   <div class="wrap">
     <h2>Pick your board</h2>
+    <div class="tiers">
+      <div class="tier"><h3>On every board</h3><ul class="chips"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul></div>
+      <div class="tier plus"><h3>Added by certain boards</h3><ul class="adds"><li><b>LoRa boards</b> <span>Heltec V4</span><em>LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming</em></li><li><b>Sub-GHz boards</b> <span>LilyGO T-Embed CC1101 (coming soon)</span><em>Key fobs, tire and 433 MHz sensors, tripwires, 315 / 433 MHz jamming</em></li></ul></div>
+    </div>
     <div class="finder" id="finder" hidden>
       <p>Not sure which board you have? Plug it in with a data USB cable and let the page find it.</p>
       <button class="btn2" id="findBtn" type="button">Find my board</button>
@@ -165,21 +176,19 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   // The board Trail Dash is designed around, shown first (picked by the web flasher chat, owner 2026-11-28)
   // Recommended boards (owner, 2026-11-29: LoRa boards are recommended because they hear more of the spectrum;
   // 2026-11-30: the T-Embed CC1101 is recommended when offline messaging isn't a priority). Shown only once the board is built and live.
-  // app: what the board adds in Trail Dash. only: shown highlighted, for features few other boards have (owner, 2026-11-30 1:47 AM).
+  // adds: what the board adds in Trail Dash on top of the standard features every board has (owner, 2026-11-30 1:48 AM: tier the features).
   const FEATURED = {
     heltec_v4: { tag: "Recommended", why: "Built-in status screen and a LoRa radio: hears more than Wi-Fi and Bluetooth.",
-      app: [{ t: "LoRa finds: mesh radios, trackers, jamming", only: "LoRa boards" }, "Off-grid messages with a second V4", "SOS onto the mesh"] },
+      adds: ["LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming", "Texting over its own LoRa radio (coming soon)"] },
     tembed_cc1101: { tag: "Recommended if offline messaging isn't a priority", why: "Ready-made handheld, nothing to wire. No LoRa, so no Meshtastic alerts.",
-      app: [{ t: "Key fobs, tire and 433 MHz sensors", only: "T-Embed" }, { t: "Tripwires on door and window sensors", only: "T-Embed" }, { t: "315 / 433 MHz jamming warnings", only: "T-Embed" }] }
+      adds: ["Key fobs, tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 MHz jamming warnings"] }
   };
-  const appItem = x => typeof x === "string" ? `<li>${esc(x)}</li>`
-    : `<li class="only"><span>${esc(x.t)}</span><em>Only ${esc(x.only)}</em></li>`;
   const render = () => {
     const fams = document.getElementById("families");
     const feat = data.boards.filter(b => FEATURED[b.id]).map(b => {
       const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
       return `<button class="card big${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
-        <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span>${FEATURED[b.id].app ? `<span class="app"><b>In Trail Dash</b><ul>${FEATURED[b.id].app.map(appItem).join("")}</ul></span>` : ""}<span class="s">${esc(b.model)} · ${esc(b.chip)} · ${esc(b.screen)}</span></span>
+        <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span>${FEATURED[b.id].adds ? `<span class="app"><b>Adds in Trail Dash</b><ul>${FEATURED[b.id].adds.map(x => `<li class="only"><span>${esc(x)}</span></li>`).join("")}</ul></span>` : ""}<span class="s">${esc(b.model)} · ${esc(b.chip)} · ${esc(b.screen)}</span></span>
         <span class="tags"><span class="tag t-rec">${esc(FEATURED[b.id].tag)}</span><span class="tag ${cls}">${t}</span></span></button>`;
     }).join("");
     fams.innerHTML = (feat ? `<section class="fam feat"><h3>Recommended</h3><div class="grid">${feat}</div></section>` : "") + data.families.map(f => {
