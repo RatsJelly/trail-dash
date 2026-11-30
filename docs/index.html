@@ -57,7 +57,7 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .card.big{min-height:0;padding:22px 24px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 22px;border-color:#D8C6AA}
 .card.big .txt{display:flex;flex-direction:column;gap:4px;flex:1 1 320px}
 .card.big .n{font-size:20px}.card.big .why{color:var(--ink);font-size:15px}
-.card.big .app{display:block;margin:10px 0 6px;font-size:15px;color:var(--muted)}.card.big .app b{display:block;color:var(--ink);font-size:14px;font-weight:600;margin-bottom:4px}.card.big .app ul{margin:0;padding-left:18px}.card.big .app li{margin:3px 0}
+.card.big .app{display:block;margin:10px 0 6px;font-size:15px;color:var(--muted)}.card.big .app b{display:block;color:var(--ink);font-size:14px;font-weight:600;margin-bottom:4px}.card.big .app ul{margin:0;padding-left:18px}.card.big .app li{margin:3px 0}.card.big .app li.only{color:var(--ink);font-weight:600}.card.big .app li.only::marker{color:var(--accent)}.card.big .app li.only span{background:#F3E6CF;box-shadow:0 0 0 3px #F3E6CF;border-radius:3px}.card.big .app li.only em{font-style:normal;font-size:12px;font-weight:600;color:var(--accent);border:1px solid #D8C6AA;border-radius:99px;padding:1px 8px;margin-left:10px;white-space:nowrap}
 .card.big .tags{display:flex;gap:8px;margin-left:auto}
 .tag{align-self:flex-start;margin-top:auto;font-size:13px;font-weight:600;padding:4px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--muted)}
 .t-tested{color:var(--good);background:var(--goodbg);border-color:#CFE0CF}.t-beta{color:var(--accent);border-color:#D8C6AA}.t-planned{color:var(--muted)}
@@ -165,18 +165,21 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   // The board Trail Dash is designed around, shown first (picked by the web flasher chat, owner 2026-11-28)
   // Recommended boards (owner, 2026-11-29: LoRa boards are recommended because they hear more of the spectrum;
   // 2026-11-30: the T-Embed CC1101 is recommended when offline messaging isn't a priority). Shown only once the board is built and live.
+  // app: what the board adds in Trail Dash. only: shown highlighted, for features few other boards have (owner, 2026-11-30 1:47 AM).
   const FEATURED = {
     heltec_v4: { tag: "Recommended", why: "Built-in status screen and a LoRa radio: hears more than Wi-Fi and Bluetooth.",
-      app: ["LoRa finds: mesh radios, trackers, jamming", "Off-grid messages with a second V4", "SOS onto the mesh"] },
+      app: [{ t: "LoRa finds: mesh radios, trackers, jamming", only: "LoRa boards" }, "Off-grid messages with a second V4", "SOS onto the mesh"] },
     tembed_cc1101: { tag: "Recommended if offline messaging isn't a priority", why: "Ready-made handheld, nothing to wire. No LoRa, so no Meshtastic alerts.",
-      app: ["Key fobs, tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 MHz jamming warnings"] }
+      app: [{ t: "Key fobs, tire and 433 MHz sensors", only: "T-Embed" }, { t: "Tripwires on door and window sensors", only: "T-Embed" }, { t: "315 / 433 MHz jamming warnings", only: "T-Embed" }] }
   };
+  const appItem = x => typeof x === "string" ? `<li>${esc(x)}</li>`
+    : `<li class="only"><span>${esc(x.t)}</span><em>Only ${esc(x.only)}</em></li>`;
   const render = () => {
     const fams = document.getElementById("families");
     const feat = data.boards.filter(b => FEATURED[b.id]).map(b => {
       const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
       return `<button class="card big${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
-        <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span>${FEATURED[b.id].app ? `<span class="app"><b>In Trail Dash</b><ul>${FEATURED[b.id].app.map(x => `<li>${esc(x)}</li>`).join("")}</ul></span>` : ""}<span class="s">${esc(b.model)} · ${esc(b.chip)} · ${esc(b.screen)}</span></span>
+        <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span>${FEATURED[b.id].app ? `<span class="app"><b>In Trail Dash</b><ul>${FEATURED[b.id].app.map(appItem).join("")}</ul></span>` : ""}<span class="s">${esc(b.model)} · ${esc(b.chip)} · ${esc(b.screen)}</span></span>
         <span class="tags"><span class="tag t-rec">${esc(FEATURED[b.id].tag)}</span><span class="tag ${cls}">${t}</span></span></button>`;
     }).join("");
     fams.innerHTML = (feat ? `<section class="fam feat"><h3>Recommended</h3><div class="grid">${feat}</div></section>` : "") + data.families.map(f => {
