@@ -14,7 +14,8 @@
     "tembed_cc1101",
     "fnk0104",
     "tdeckplus",
-    "headless_esp32"
+    "headless_esp32",
+    "heltec_v3"
   ],
   "tested": [
     "heltec_v4"
@@ -50,6 +51,9 @@
       "awok24",
       "phantom24",
       "headless_esp32"
+    ],
+    "10c4:ea60": [
+      "heltec_v3"
     ]
   },
   "amazonTag": "",

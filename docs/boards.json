@@ -122,7 +122,7 @@
       "chip": "ESP32-S3",
       "screen": "320×240 capacitive",
       "status": "beta",
-      "available": false
+      "available": true
     },
     {
       "id": "fnk0104n",
@@ -152,7 +152,7 @@
       "chip": "ESP32-S3",
       "screen": "320×240 capacitive",
       "status": "beta",
-      "available": false
+      "available": true
     },
     {
       "id": "nmcydc5",
@@ -182,7 +182,7 @@
       "chip": "ESP32",
       "screen": "none",
       "status": "beta",
-      "available": false
+      "available": true
     },
     {
       "id": "headless_s3",

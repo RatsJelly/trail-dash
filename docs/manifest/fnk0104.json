@@ -1,0 +1,21 @@
+{
+  "name": "Trail Dash Detector (Freenove ESP32-S3 2.8\")",
+  "version": "2.29",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "offset": 0,
+          "path": "../firmware/fnk0104.bin"
+        }
+      ]
+    }
+  ],
+  "board": "fnk0104",
+  "chip": "ESP32-S3",
+  "flash": 4194304,
+  "size": 4194304,
+  "sha256": "f35a8a10f683057f2deb3a44648669364474eddee20d6d29dcc3bb07c2c2343c"
+}
