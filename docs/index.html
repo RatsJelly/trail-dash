@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dash Detector installer</title>
-<meta name="description" content="Install the Dash Detector firmware on a supported ESP32 board from your browser.">
+<meta name="description" content="Install the Dash Detector firmware on a supported ESP32-S3 based board from your browser.">
 <meta name="theme-color" content="#141110"><meta name="color-scheme" content="light">
 <link rel="icon" href="https://rockcatlabs.com/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,6 +63,7 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .t-tested{color:var(--good);background:var(--goodbg);border-color:#CFE0CF}.t-beta{color:var(--accent);border-color:#D8C6AA}.t-planned{color:var(--muted)}
 .t-rec{background:var(--night);color:var(--tan);border-color:var(--night)}
 .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.supnote{margin:-6px 0 18px;color:var(--muted)}.supnote b{color:var(--ink)}
 .pick{color:var(--muted)}.pick strong{color:var(--ink)}
 .btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:10px;background:var(--ink);color:#fff;font:600 17px Inter,system-ui,sans-serif;cursor:pointer}
 .btn:hover{opacity:.88}.btn[disabled]{background:var(--line);color:var(--muted);cursor:default;opacity:1}
@@ -103,7 +104,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <div>
       <div class="eyebrow">Dash Detector · Browser installer</div>
       <h1>Install Dash Detector</h1>
-      <p class="lede">Turn an inexpensive ESP32 board into a tracker, drone, camera and police-gear detector that shows on its own screen and in the Trail Dash app.</p>
+      <p class="lede">Turn an inexpensive ESP32-S3 based board into a tracker, drone, camera and police-gear detector that shows on its own screen and in the Trail Dash app.</p>
       <ol class="steps">
         <li><b>1</b><span>Pick your board below.</span></li>
         <li><b>2</b><span>Plug it into this computer with a USB data cable.</span></li>
@@ -123,6 +124,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 <section class="band paper" id="boards">
   <div class="wrap">
     <h2>Pick your board</h2>
+    <p class="supnote">Supported: <b>ESP32-S3 based boards</b>. Shopping for one? Search for “ESP32-S3” plus the board name, and check the listing says ESP32-S3 (plain ESP32, C3 and C5 boards won't work).</p>
     <div class="tiers">
       <div class="tier"><h3>On every board</h3><ul class="chips"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul></div>
       <div class="tier plus"><h3>Added by certain boards</h3><ul class="adds"><li><b>LoRa boards</b> <span>Heltec V4, V3, Wireless Tracker, Tracker V2, T-Beam Supreme, T3-S3, T-Deck Plus</span><em>LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming</em></li><li><b>Sub-GHz boards</b> <span>LilyGO T-Embed CC1101 (coming soon)</span><em>Key fobs, tire and 433 MHz sensors, tripwires, 315 / 433 / 900 MHz activity and jamming</em></li></ul></div>
