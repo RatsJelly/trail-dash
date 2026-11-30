@@ -102,7 +102,7 @@
       "chip": "ESP32",
       "screen": "320×240 resistive",
       "status": "beta",
-      "available": false
+      "available": true
     },
     {
       "id": "phantom24",
@@ -112,7 +112,7 @@
       "chip": "ESP32",
       "screen": "320×240 resistive",
       "status": "beta",
-      "available": false
+      "available": true
     },
     {
       "id": "fnk0104",

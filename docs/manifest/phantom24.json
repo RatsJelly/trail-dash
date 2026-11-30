@@ -1,0 +1,21 @@
+{
+  "name": "Trail Dash Detector (RL Phantom 2.4\")",
+  "version": "2.29",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "offset": 0,
+          "path": "../firmware/phantom24.bin"
+        }
+      ]
+    }
+  ],
+  "board": "phantom24",
+  "chip": "ESP32",
+  "flash": 4194304,
+  "size": 4194304,
+  "sha256": "a4cc099f174dd9b073ee7f588c82bba3f6e0a5e75b82f7f0f9b2844b63f30ec7"
+}

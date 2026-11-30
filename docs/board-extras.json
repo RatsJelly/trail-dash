@@ -11,7 +11,10 @@
     "cyd35c",
     "awok24",
     "phantom24",
-    "tembed_cc1101"
+    "tembed_cc1101",
+    "fnk0104",
+    "tdeckplus",
+    "headless_esp32"
   ],
   "tested": [
     "heltec_v4"
@@ -20,7 +23,9 @@
     "_note": "USB vendor:product IDs (lowercase hex) seen on the boards' USB ports, for Find my board. One ID can list several boards.",
     "303a:1001": [
       "heltec_v4",
-      "tembed_cc1101"
+      "tembed_cc1101",
+      "fnk0104",
+      "tdeckplus"
     ],
     "1a86:7523": [
       "cyd28_ili9341",
@@ -31,7 +36,8 @@
       "cyd35r",
       "cyd35c",
       "awok24",
-      "phantom24"
+      "phantom24",
+      "headless_esp32"
     ],
     "1a86:55d4": [
       "cyd28_ili9341",
@@ -42,7 +48,8 @@
       "cyd35r",
       "cyd35c",
       "awok24",
-      "phantom24"
+      "phantom24",
+      "headless_esp32"
     ]
   },
   "amazonTag": "",
