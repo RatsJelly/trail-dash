@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dash Detector user manual</title>
+<meta name="description" content="How to install, pair and use the Dash Detector, the wireless threat detector for the Trail Dash app, on ESP32-S3 based boards.">
+<meta name="theme-color" content="#141110"><meta name="color-scheme" content="light">
+<link rel="icon" href="https://rockcatlabs.com/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap">
+<style>
+/* VOICE   plain, calm, step by step; written for someone holding a board, a cable and a phone
+   IDEA    the installer's look (rockcatlabs.com): white paper, warm stone bands, dark masthead with the tan mark
+   LAYOUT  masthead, title with a contents list, one band per part, a sticky contents column on wide screens, dark footer */
+:root{color-scheme:light;--bg:#FFFFFF;--paper:#F5F2ED;--ink:#1A1714;--muted:#5C5348;--line:#E3DDD3;--accent:#8A6A43;--tan:#E8D0A6;--cream:#F3E6CF;--night:#141110;--nightink:#F3E6CF;--nightmuted:#BFB3A2;--good:#3F6B4A;--goodbg:#E7EFE7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:650;letter-spacing:-.02em;line-height:1.15;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(36px,5vw,54px)}h2{font-size:clamp(27px,3vw,34px)}h3{font-size:19px;letter-spacing:-.01em;margin:30px 0 8px}
+p{margin:0 0 14px;max-width:68ch}a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+ul,ol{padding-left:22px;max-width:68ch}li{margin:5px 0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(44px,6vw,84px) max(5vw,20px)}
+.paper{background:var(--paper)}
+header.top{position:sticky;top:0;z-index:9;background:var(--night);color:var(--nightink);padding:0 max(5vw,20px)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:650;letter-spacing:-.01em;color:var(--nightink);text-decoration:none;margin-right:auto}
+.mark{width:36px;height:36px}
+nav{display:flex;flex-wrap:wrap;gap:2px 4px}nav a{color:var(--nightmuted);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500}
+nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-shadow:inset 0 -2px 0 var(--tan);border-radius:0}
+.strip{background:var(--cream);color:#3A2E22;font-size:15px;padding:11px max(5vw,20px);border-bottom:1px solid #E3D3B5}.strip b{font-weight:650}.strip p{margin:0;max-width:none}
+.eyebrow{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:12px}
+.lede{font-size:clamp(18px,1.8vw,21px);color:var(--muted);max-width:60ch;margin:0 0 28px}
+.toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none;max-width:none}
+.toc li{margin:0}
+.toc a{display:flex;flex-direction:column;gap:4px;height:100%;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s}
+.toc a:hover{border-color:var(--accent)}
+.toc b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--night);color:var(--tan);font-size:14px;font-weight:650;margin-bottom:6px}
+.toc span{font-weight:600;font-size:17px;letter-spacing:-.01em}.toc small{color:var(--muted);font-size:14px;line-height:1.45}
+.part{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.side{position:sticky;top:96px;font-size:14px}
+.side .num{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:8px}
+.side ul{list-style:none;padding:0;margin:0}.side li{margin:0}.side a{display:block;padding:5px 0;color:var(--muted);text-decoration:none}.side a:hover{color:var(--ink)}
+.steps{list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:14px;max-width:68ch}
+.steps>li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:start;margin:0}
+.steps>li>b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--night);color:var(--tan);font-size:15px;font-weight:650}
+.steps>li>div p{margin:0}.steps>li>div strong{font-weight:600}
+.box{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px 22px;margin:18px 0;max-width:68ch}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box h4{margin:0 0 6px;font-size:15px;font-weight:600}
+.box.tip{background:var(--cream);border-color:#E3D3B5}
+.box.note{border-color:#D8C6AA}
+table{border-collapse:collapse;width:100%;max-width:68ch;margin:12px 0 18px;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-size:14px;font-weight:600;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}td:first-child{font-weight:600;white-space:nowrap}
+.chips{list-style:none;margin:8px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:none}.chips li{margin:0;font-size:14px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:#fff}
+.beta{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);border:1px solid #D8C6AA;border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:2px;letter-spacing:0}
+.words{display:flex;flex-wrap:wrap;gap:0;margin:10px 0 18px;max-width:68ch;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.words div{flex:1 1 0;padding:10px 8px;text-align:center;font-size:14px;border-right:1px solid var(--line)}.words div:last-child{border-right:0}
+.words b{display:block;font-size:15px;font-weight:600}.words span{color:var(--muted);font-size:13px}
+.words div:nth-child(1){background:#F3E6CF}.words div:nth-child(2){background:#F7EEDD}.words div:nth-child(3){background:#FAF5EC}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;max-width:68ch}
+summary{cursor:pointer;font-weight:600;min-height:28px}details p,details ul,details ol{color:var(--muted);margin:10px 0 2px;font-size:16px}
+.fig{margin:10px 0 22px;max-width:68ch}.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+footer.band{background:var(--night);color:var(--nightmuted);padding-top:48px;padding-bottom:48px;font-size:15px}
+footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}footer .brand{margin-right:auto;font-size:18px}
+footer a{color:var(--nightmuted)}footer a:hover{color:var(--nightink)}
+footer p{max-width:none;margin:16px 0 0;font-size:14px}
+@media(max-width:960px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.part{grid-template-columns:minmax(0,1fr)}.side{position:static}.side ul{display:flex;flex-wrap:wrap;gap:0 18px}}
+@media(max-width:520px){.toc{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toc a{transition:none}}
+@media print{header.top{position:static}.strip,.side,footer{display:none}.part{grid-template-columns:minmax(0,1fr)}.band{padding:24px 0}details{border:0;padding:0}details>*{display:block}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="https://rockcatlabs.com/"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><nav aria-label="Main"><a href="https://rockcatlabs.com/detector.html">Detector</a><a href="./">Installer</a><a href="manual.html" aria-current="page">Manual</a><a href="https://rockcatlabs.com/privacy.html">Privacy</a></nav></div></header>
+<div class="strip" role="note"><div class="wrap"><p><b>Coming soon.</b> The Trail Dash app is not yet available. Parts of this manual that need the app describe how it will work at launch.</p></div></div>
+
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow">Dash Detector · User manual</div>
+    <h1>Dash Detector user manual</h1>
+    <p class="lede">The Dash Detector is a small wireless threat detector. It listens for trackers, drones, hidden cameras, Wi-Fi attacks and surveillance gear, and shows what it finds on its own screen and in the Trail Dash app.</p>
+    <ol class="toc">
+      <li><a href="#start"><b>1</b><span>Getting started</span><small>Choose a board, install the firmware, turn it on and pair your phone.</small></a></li>
+      <li><a href="#use"><b>2</b><span>Using the detector</span><small>What it finds, the screen, the button and the near/far words.</small></a></li>
+      <li><a href="#app"><b>3</b><span>App features</span><small>Your detectors, guest phone, messages, Meshtastic, dual boot and updates.</small></a></li>
+      <li><a href="#help"><b>4</b><span>Help and safety</span><small>Fixes for common problems, privacy and security, and questions.</small></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 1. GETTING STARTED -->
+<section class="band paper" id="start">
+  <div class="wrap part">
+    <aside class="side" aria-label="In this part"><div class="num">Part 1</div><ul><li><a href="#need">What you need</a></li><li><a href="#board">Choose a board</a></li><li><a href="#install">Install the firmware</a></li><li><a href="#first">First power-up</a></li><li><a href="#pair">Pair your phone</a></li></ul></aside>
+    <div>
+      <h2>Getting started</h2>
+
+      <h3 id="need">What you need</h3>
+      <ul>
+        <li>A supported <strong>ESP32-S3 based board</strong> (see the list on the <a href="./">installer</a>).</li>
+        <li>A USB <strong>data</strong> cable. Some cables only charge; they won't work.</li>
+        <li>A computer with <strong>Chrome or Edge</strong>, for installing from this site. Other browsers can't reach USB devices.</li>
+        <li>A phone with the <strong>Trail Dash</strong> app, to see finds, get alerts and use the extra features. Boards with a screen also work on their own.</li>
+      </ul>
+
+      <h3 id="board">Choose a board</h3>
+      <p>Every supported board finds the same core threats. Some boards add more:</p>
+      <table>
+        <thead><tr><th>Board type</th><th>What it adds</th></tr></thead>
+        <tbody>
+          <tr><td>LoRa boards</td><td>Hears mesh radios, LoRa trackers and 900 MHz jamming. Heltec V4, V3, Wireless Tracker, Tracker V2, T-Beam Supreme, T3-S3, T-Deck Plus.</td></tr>
+          <tr><td>Sub-GHz board</td><td>Hears key fobs, tire and 433 MHz sensors, and door and window sensors. LilyGO T-Embed CC1101 (coming soon).</td></tr>
+          <tr><td>Screen boards</td><td>A larger built-in screen. Freenove ESP32-S3 2.8" and 3.5", Elecrow CrowPanel 7".</td></tr>
+          <tr><td>Any ESP32-S3</td><td>The smallest option, no screen. Uses the app to show finds.</td></tr>
+        </tbody>
+      </table>
+      <div class="box tip"><h4>Recommended</h4><p>A <strong>Heltec V4 with its plug-and-play GNSS (GPS) module</strong> for the full kit, including offline texting. Or the <strong>LilyGO T-Embed CC1101</strong> for the broadest scanning, minus offline texting.</p></div>
+      <p>Shopping for a board? Search for “ESP32-S3” plus the board name, and check that the listing says ESP32-S3. Plain ESP32, ESP32-C3 and ESP32-C5 boards won't work.</p>
+
+      <h3 id="install">Install the firmware</h3>
+      <ol class="steps">
+        <li><b>1</b><div><p>Open the <a href="./">installer</a> in Chrome or Edge on a computer.</p></div></li>
+        <li><b>2</b><div><p>Plug the board in with the data cable. Press <strong>Find my board</strong> and choose its port, or pick your board from the list.</p></div></li>
+        <li><b>3</b><div><p>Press <strong>Install</strong> and choose the board's port. Choose <strong>erase</strong> for a fresh start. It takes about a minute.</p></div></li>
+        <li><b>4</b><div><p>When it's done, the board restarts on its own. Leave it plugged in or move it to any USB power source.</p></div></li>
+      </ol>
+      <div class="box note"><p>Once the Trail Dash app is out, it can also install the firmware from your phone with a USB cable, and keep it up to date over Bluetooth. See <a href="#updates">Updates from your phone</a>.</p></div>
+
+      <h3 id="first">First power-up</h3>
+      <p>The screen shows <strong>Dash Detector</strong> and its version, then the status page. It starts listening right away; there's nothing to set up on the board.</p>
+      <p>Boards without a screen show nothing. Use the app to see that it's running.</p>
+
+      <h3 id="pair">Pair your phone</h3>
+      <ol class="steps">
+        <li><b>1</b><div><p>Turn on Bluetooth and open <strong>Trail Dash</strong>. Stay within a few metres of the detector.</p></div></li>
+        <li><b>2</b><div><p>Go to <strong>Alerts → Detector</strong>. Your detector appears under <strong>Your detectors</strong>. Tap it to connect.</p></div></li>
+        <li><b>3</b><div><p>The first phone that connects becomes the detector's <strong>owner</strong>. The link is encrypted, and from then on the detector only answers that phone (and a guest the owner approves).</p></div></li>
+      </ol>
+      <p>After that the phone reconnects on its own whenever the detector is in range, even after the detector is turned off and on.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. USING THE DETECTOR -->
+<section class="band" id="use">
+  <div class="wrap part">
+    <aside class="side" aria-label="In this part"><div class="num">Part 2</div><ul><li><a href="#finds">What it finds</a></li><li><a href="#screen">The screen</a></li><li><a href="#button">The button</a></li><li><a href="#near">Near and far</a></li><li><a href="#trackers">Trackers</a></li><li><a href="#camp">Camp watch</a></li></ul></aside>
+    <div>
+      <h2>Using the detector</h2>
+
+      <h3 id="finds">What it finds</h3>
+      <p>Every board looks for:</p>
+      <ul class="chips"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>New phones near camp</li></ul>
+      <p>LoRa and sub-GHz boards add the finds listed in <a href="#board">Choose a board</a>. The detector only listens. Its LoRa radio sends only when you type a message and press Send.</p>
+
+      <h3 id="screen">The screen</h3>
+      <p>Boards with a screen show a few pages. Press the button to move to the next one.</p>
+      <table>
+        <thead><tr><th>Page</th><th>What it shows</th></tr></thead>
+        <tbody>
+          <tr><td>Status</td><td>Whether your phone is connected, how many things it has heard and how many alerts, and the newest find with how near it is.</td></tr>
+          <tr><td>Heard nearby</td><td>The latest finds by name, each with a near/far word. “Nothing yet” when it hasn't heard anything.</td></tr>
+          <tr><td>LoRa</td><td>On LoRa boards: mesh radios heard, and a warning if 900 MHz jamming is detected.</td></tr>
+          <tr><td>This detector</td><td>Its name, firmware version and connection details.</td></tr>
+        </tbody>
+      </table>
+      <p>To save power the screen dims after about 45 seconds and turns off after about 3 minutes. It wakes by itself for an alert.</p>
+
+      <h3 id="button">The button</h3>
+      <p>On most boards this is the <strong>BOOT</strong> or <strong>PRG</strong> button. <strong>RST</strong> is a hardware restart.</p>
+      <table>
+        <thead><tr><th>Do this</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Press</td><td>Next screen page (wakes the screen if it's off).</td></tr>
+          <tr><td>Hold 1 second</td><td>Screen off. Hold again to turn it back on.</td></tr>
+          <tr><td>Hold 10 seconds within 2 minutes of turning it on</td><td>Forgets the paired phone and any guest phones. The screen says “Phone pairing cleared”. Use this if you lose your phone or give the detector away.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="near">Near and far</h3>
+      <p>The detector and the app describe how strong a signal is in plain words instead of numbers:</p>
+      <div class="words" role="list"><div role="listitem"><b>Very close</b><span>a few steps</span></div><div role="listitem"><b>Close</b></div><div role="listitem"><b>Nearby</b></div><div role="listitem"><b>Far</b></div><div role="listitem"><b>Very far</b><span>edge of range</span></div></div>
+      <p>Signal strength is a guide, not a distance. Walls, vehicles, bodies and pockets all weaken a signal, so something close can still read as far.</p>
+
+      <h3 id="trackers">Trackers</h3>
+      <p>Each tracker gets an easy name made of a colour and an animal, such as “AirTag Teal Otter”, so you can tell them apart. Two notes matter most:</p>
+      <ul>
+        <li><strong>Owner not nearby</strong>: the tracker is away from the phone it belongs to. If one of these keeps showing up wherever you go, take it seriously.</li>
+        <li><strong>Owner nearby</strong>: its owner's phone is close, which is usual for someone else's keys or bag.</li>
+      </ul>
+      <p>Mark your own trackers as known in the app. They then show as “My …” and you can give them your own names, like “My Keys”.</p>
+
+      <h3 id="camp">Camp watch <span class="beta">Beta</span></h3>
+      <p>Camp watch alerts you when a phone you haven't seen before shows up near your camp or vehicle. Turn it on in the app under <strong>Alerts → Detector → Alerts and camp watch</strong>. After a drive, when you've been stopped for about 10 minutes, the app can start watching on its own; the alert says it was automatic and lets you turn it off.</p>
+      <p>Wi-Fi network names that phones look for are scrambled on the detector and never sent or stored.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. APP FEATURES -->
+<section class="band paper" id="app">
+  <div class="wrap part">
+    <aside class="side" aria-label="In this part"><div class="num">Part 3</div><ul><li><a href="#detectors">Your detectors</a></li><li><a href="#alerts">Alerts and the map</a></li><li><a href="#guest">Guest phone</a></li><li><a href="#messages">Detector messages</a></li><li><a href="#texting">Offline texting</a></li><li><a href="#mesh">Meshtastic</a></li><li><a href="#dual">Dual boot</a></li><li><a href="#updates">Updates from your phone</a></li></ul></aside>
+    <div>
+      <h2>App features</h2>
+      <p>These need the Trail Dash app. Use happens on <strong>Alerts → Detector</strong>; setup lives in <strong>Settings → Dash Detector</strong>.</p>
+
+      <h3 id="detectors">Your detectors</h3>
+      <p>The <strong>Your detectors</strong> list shows every detector you've paired, with a dot that's green while it's connected. You can pair more than one: the app decides which board does what, and if you forget your main detector, the next one takes over. Use <strong>Rescan for other detectors</strong> to add another.</p>
+
+      <h3 id="alerts">Alerts and the map</h3>
+      <ul>
+        <li><strong>Heard nearby</strong> lists everything the detector has heard, with signal bars and a near/far word. Tap one for its details.</li>
+        <li>Alerts say <strong>Near</strong>, <strong>Medium</strong> or <strong>Far</strong> in their title. Trackers that follow you or linger count on the Alerts badge in red.</li>
+        <li>Finds are pinned on the Trail map, so you can see where something was heard. Boards with GPS can pin finds even when your phone isn't with them.</li>
+      </ul>
+
+      <h3 id="guest">Guest phone <span class="beta">Beta</span></h3>
+      <p>A second person can connect their phone to your detector. When they ask to join, your phone asks you to approve them. Guests see finds, alerts and messages, but can't change settings or update the firmware. Forgetting the detector, or the 10-second button reset, removes guests too.</p>
+
+      <h3 id="messages">Detector messages <span class="beta">Beta</span></h3>
+      <p>The owner's phone and a guest phone can send each other short messages through the detector, with no mobile signal. The detector keeps the last 20, so a phone that was out of range can catch up.</p>
+
+      <h3 id="texting">Offline texting over LoRa <span class="beta">Beta</span></h3>
+      <p>On LoRa boards you can send and receive text messages over the detector's own LoRa radio, without mobile signal, including to Meshtastic users. The radio sends only when you type a message and press <strong>Send</strong>. You can share your position as a pin in a message, and send encrypted direct messages.</p>
+      <p>The LilyGO T-Embed CC1101 can't send on LoRa, so it has no offline texting.</p>
+
+      <h3 id="mesh">Meshtastic <span class="beta">Beta</span></h3>
+      <p>Trail Dash can connect to a separate <a href="https://meshtastic.org/">Meshtastic</a> radio over Bluetooth. Set it up in <strong>Settings → Meshtastic</strong>: region, preset, name, role and channels. The app can share your position and post detector alerts on your mesh channel (alerts are off until you turn them on).</p>
+
+      <h3 id="dual">Dual boot with Meshtastic <span class="beta">Beta</span></h3>
+      <p>ESP32-S3 boards have room for two firmwares. On the Heltec V4, V3, Wireless Tracker, Tracker V2, T-Beam Supreme and T-Deck Plus, the app can install <strong>both</strong> Dash Detector and stock Meshtastic, and switch between them.</p>
+      <ol class="steps">
+        <li><b>1</b><div><p>Connect the board to your phone with a USB cable.</p></div></li>
+        <li><b>2</b><div><p>In <strong>Settings → Dash Detector → Firmware</strong>, tap <strong>Flash</strong> and choose <strong>Dual boot</strong>.</p></div></li>
+        <li><b>3</b><div><p>To switch, use <strong>Start Meshtastic</strong>; from Meshtastic, use <strong>Back to Dash Detector</strong>.</p></div></li>
+      </ol>
+      <div class="box note"><p>While a board is set up for dual boot, update it by USB cable, not Bluetooth. Don't update Meshtastic from the Meshtastic app on a dual-boot board; use Trail Dash.</p></div>
+
+      <h3 id="updates">Updates from your phone <span class="beta">Beta</span></h3>
+      <p>Trail Dash carries the detector firmware inside the app; nothing is downloaded. In <strong>Settings → Dash Detector → Firmware</strong>:</p>
+      <ul>
+        <li><strong>Update by Bluetooth</strong>: for your paired detector. Updates are signed by Rockcat Labs and the detector checks the signature before installing anything. If an update fails, the old firmware keeps running.</li>
+        <li><strong>Install by USB</strong>: for any supported board, with a USB cable to the phone. Your pairing is kept.</li>
+      </ul>
+      <p>A board installed before firmware 2.20 needs one install by cable (from this site or the app) before Bluetooth updates work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. HELP AND SAFETY -->
+<section class="band" id="help">
+  <div class="wrap part">
+    <aside class="side" aria-label="In this part"><div class="num">Part 4</div><ul><li><a href="#fix">Fixing problems</a></li><li><a href="#privacy">Privacy and security</a></li><li><a href="#responsible">Using it responsibly</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact</a></li></ul></aside>
+    <div>
+      <h2>Help and safety</h2>
+
+      <h3 id="fix">Fixing problems</h3>
+      <details><summary>The Install button is grey, or the page says the browser can't reach USB</summary><p>Open the installer in Chrome or Edge on a computer. Firefox, Safari, phones and in-app browsers can't open USB ports.</p></details>
+      <details><summary>No port shows up when I plug the board in</summary><p>Try a different cable (it must carry data) and a different USB port. On Windows, the Heltec V3 and Wireless Tracker need the CP210x driver; the CrowPanel 7" needs the CH340 driver.</p></details>
+      <details><summary>It stops at “Connecting”</summary><p>Hold the board's <strong>BOOT</strong> button, press and release <strong>RST</strong> (or plug it in while holding BOOT), release BOOT, then press Install again.</p></details>
+      <details><summary>Find my board says it can't tell which board it is</summary><p>Boards that haven't had Dash Detector before can't name themselves. Check the model printed on the board and pick it from the list.</p></details>
+      <details><summary>The app says “Paired with another phone”</summary><p>The detector belongs to another phone. Forget it on that phone, or hold the detector's button for 10 seconds within 2 minutes of turning it on, then connect again.</p></details>
+      <details><summary>The app can't find my detector</summary><p>Check that Bluetooth is on and that you're within a few metres. Unplug the detector and plug it back in. If it still doesn't appear, tap <strong>Rescan for other detectors</strong>.</p></details>
+      <details><summary>The screen is dark</summary><p>It turns itself off after a few minutes to save power. Press the button once to wake it. If you held the button for a second, it's switched off: hold it again.</p></details>
+      <details><summary>A Bluetooth update failed</summary><p>The detector keeps running its old firmware. Move closer, keep the app open and try again, or install by USB cable.</p></details>
+
+      <h3 id="privacy">Privacy and security</h3>
+      <ul>
+        <li><strong>It stays with you.</strong> What the detector hears stays on the detector and your phone. The installer runs in your browser and uploads nothing.</li>
+        <li><strong>One owner.</strong> The detector belongs to the first phone that pairs with it, over an encrypted link. Other phones can't read it or change it unless you approve them as a guest.</li>
+        <li><strong>Signed updates.</strong> Bluetooth updates must carry Rockcat Labs' signature, or the detector refuses them.</li>
+        <li><strong>Listen first.</strong> The detector doesn't transmit to the things it finds. Its LoRa radio sends only your own messages, when you press Send.</li>
+      </ul>
+      <p>Read the full <a href="https://rockcatlabs.com/privacy.html">privacy policy</a>.</p>
+
+      <h3 id="responsible">Using it responsibly</h3>
+      <ul>
+        <li>The Dash Detector helps you notice things; it can't promise to find everything. Trackers and cameras can be silent, switched off or out of range.</li>
+        <li>It's not an emergency service. If you feel unsafe, contact local emergency services.</li>
+        <li>Follow local laws on radio use and on recording or monitoring others. Don't interfere with devices that belong to other people.</li>
+        <li>Features marked <span class="beta" style="margin:0">Beta</span> are new and haven't been fully tested on every board.</li>
+      </ul>
+
+      <h3 id="faq">Questions</h3>
+      <details><summary>Does it need the internet or mobile signal?</summary><p>No. The detector, its alerts, detector messages and offline texting all work without signal.</p></details>
+      <details><summary>Does it work without the app?</summary><p>Yes, on boards with a screen: finds and alerts show on the detector. The app adds the map, history, alerts on your phone and every feature in part 3.</p></details>
+      <details><summary>Can I go back to stock Meshtastic?</summary><p>Yes. Install Meshtastic the usual way, or use dual boot to keep both.</p></details>
+      <details><summary>What do Tested, Beta and Coming soon mean on the installer?</summary><p><strong>Tested</strong> boards have run this firmware on real hardware. <strong>Beta</strong> boards are built from the maker's published pins but haven't been confirmed yet. <strong>Coming soon</strong> boards aren't built yet.</p></details>
+
+      <h3 id="contact">Contact</h3>
+      <p>Questions, a board that won't work, or a find you can't explain: email <a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a>. Tell us the board, the firmware version (on the “This detector” page) and what you saw.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap"><div class="row"><a class="brand" href="https://rockcatlabs.com/"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a><a href="https://github.com/RatsJelly/trail-dash">GitHub</a><a href="https://rockcatlabs.com/privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div>
+<p>Dash Detector user manual. Meshtastic® is a registered trademark of Meshtastic LLC.</p></div></footer>
+</body>
+</html>
