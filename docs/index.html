@@ -125,7 +125,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
         <li><b>1</b><span>Pick your board below.</span></li>
         <li><b>2</b><span>Plug it into this computer with a USB data cable.</span></li>
         <li><b>3</b><span>Press <strong>Install</strong> and choose the board's port. It takes about a minute.</span></li>
-        <li><b>4</b><span>Pair your phone, then see <a href="#use">how to use it</a>.</span></li>
+        <li><b>4</b><span>Pair your phone. Then see <a href="#use">how to use it</a>.</span></li>
       </ol>
       <p class="meta" id="meta">Loading the board list…</p>
       <p class="notice" id="noserial">This browser can't reach USB devices. Open this page in <strong>Chrome</strong> or <strong>Edge</strong> on a computer (Windows, Mac, Linux or ChromeOS). Phones and Safari or Firefox can't install firmware.</p>
@@ -141,13 +141,13 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 <section class="band paper" id="boards">
   <div class="wrap">
     <h2>Pick your board</h2>
-    <p class="supnote">Supported: <b>ESP32-S3 based boards</b>. They have room to <b>dual boot</b> between Dash Detector and stock Meshtastic (switch from the Trail Dash app; most LoRa boards) and to take <b>more than one Bluetooth connection</b> (your phone plus a guest's). Both arrive with the next firmware. Shopping for one? Search for “ESP32-S3” plus the board name, and check the listing says ESP32-S3 (plain ESP32, C3 and C5 boards won't work).</p>
+    <p class="supnote">Works on <b>ESP32-S3 boards</b> only (not plain ESP32, C3 or C5). They have room for dual boot with Meshtastic and a second phone. Buying one? Search “ESP32-S3” plus the board name.</p>
     <div class="tiers">
       <div class="tier"><h3>On every board</h3><ul class="chips"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul></div>
-      <div class="tier plus"><h3>Added by certain boards</h3><ul class="adds"><li><b>LoRa boards</b> <span>Heltec V4, V4 touch kit, V3, Wireless Tracker, Tracker V2, T-Beam Supreme, T3-S3, T-Deck Plus</span><em>LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming</em></li><li><b>Sub-GHz boards</b> <span>LilyGO T-Embed CC1101 (coming soon)</span><em>Key fobs, tire and 433 MHz sensors, tripwires, 315 / 433 / 900 MHz activity and jamming</em></li></ul></div>
+      <div class="tier plus"><h3>Added by certain boards</h3><ul class="adds"><li><b>LoRa boards</b> <span>Heltec V4, V4 touch kit, V3, Wireless Tracker, Tracker V2; LilyGO T-Beam Supreme, T3-S3, T-Deck Plus</span><em>LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming</em></li><li><b>Sub-GHz boards</b> <span>LilyGO T-Embed CC1101 (coming soon)</span><em>Key fobs, tire and 433 MHz sensors, tripwires, 315 / 433 / 900 MHz activity and jamming</em></li></ul></div>
     </div>
     <div class="finder" id="finder" hidden>
-      <p>Not sure which board you have? Plug it in with a data USB cable and let the page find it.</p>
+      <p>Not sure which board you have? Plug it in with a USB data cable and let the page find it.</p>
       <button class="btn2" id="findBtn" type="button">Find my board</button>
       <p id="findMsg" role="status" aria-live="polite"></p>
     </div>
@@ -164,8 +164,8 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <div id="extras"></div>
       <ol class="how">
         <li>Use a USB <strong>data</strong> cable. Some cables only charge.</li>
-        <li>When asked, choose the port that appears when you plug the board in (often “USB Serial” or “CP210x”).</li>
-        <li>Choose <strong>erase</strong> for a fresh start. Keep it off to keep your Known devices and touch calibration.</li>
+        <li>When asked, choose the port that appears when you plug the board in (often “USB JTAG/serial” or “CP210x”).</li>
+        <li>Choose <strong>erase</strong> for a first install. Leave it off when updating to keep your settings.</li>
         <li>When it's done the board restarts and starts listening. Nothing to set up.</li>
       </ol>
     </div>
@@ -188,13 +188,13 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <p>It finds everything listed under <a href="#boards">On every board</a>. It only listens; LoRa sends only when you press Send.</p>
 
       <h3 id="screen">Screen</h3>
-      <p>Pages: <strong>Status</strong>, <strong>Heard nearby</strong>, <strong>LoRa</strong>, <strong>This detector</strong>. It dims after 45 s, turns off after 3 min, and wakes for alerts.</p>
+      <p>Pages: <strong>Status</strong>, <strong>Heard nearby</strong>, <strong>LoRa</strong>, <strong>This detector</strong>. It dims after 45 seconds, turns off after 3 minutes and wakes for alerts.</p>
 
       <h3 id="button">Button (BOOT / PRG)</h3>
       <table class="gtab"><tbody>
         <tr><td>Press</td><td>Next page</td></tr>
-        <tr><td>Hold 1 s</td><td>Screen off / on</td></tr>
-        <tr><td>Hold 10 s after power-up</td><td>Forget paired phones (within 2 min of turning it on)</td></tr>
+        <tr><td>Hold 1 second</td><td>Screen off or on</td></tr>
+        <tr><td>Hold 10 seconds</td><td>Forget paired phones (only in the first 2 minutes after turning it on)</td></tr>
       </tbody></table>
 
       <h3 id="near">Near and far</h3>
@@ -203,12 +203,12 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 
       <h3 id="trackers">Trackers</h3>
       <ul>
-        <li><strong>Owner not nearby:</strong> away from its owner. If it keeps following you, take it seriously.</li>
-        <li>Mark your own as known; they show as “My …”.</li>
+        <li><strong>Owner not nearby</strong> means a tracker is away from its owner. If one keeps following you, take it seriously.</li>
+        <li>Mark your own trackers as known; they show as “My …”.</li>
       </ul>
 
       <h3 id="camp">Camp watch <span class="beta">Beta</span></h3>
-      <p>Alerts you to new phones near camp. Turn on in <strong>Alerts → Detector</strong>. Can start by itself after you've been parked 10 min.</p>
+      <p>Alerts you when a new phone shows up near camp. Turn it on in <strong>Alerts → Detector</strong>. It can also start by itself after you've been parked for 10 minutes.</p>
     </div>
   </div>
 </section>
@@ -218,7 +218,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <aside class="side" aria-label="App features"><div class="num">Manual</div><ul><li><a href="#guest">Guest</a></li><li><a href="#texting">Texting</a></li><li><a href="#mesh">Meshtastic</a></li><li><a href="#dual">Dual boot</a></li><li><a href="#updates">Updates</a></li></ul></aside>
     <div>
       <h2>App features</h2>
-      <p>Use it in <strong>Alerts → Detector</strong>; set it up in <strong>Settings → Dash Detector</strong>. Pair more than one detector and the app shares the work. Finds show in <strong>Heard nearby</strong> and on the map.</p>
+      <p>Use the detector in <strong>Alerts → Detector</strong> and set it up in <strong>Settings → Dash Detector</strong>. Finds show in <strong>Heard nearby</strong> and on the map. With more than one detector, the app shares the work between them.</p>
 
       <h3 id="guest">Guest phone <span class="beta">Beta</span></h3>
       <p>Approve a second phone. Guests see finds and messages but can't change settings.</p>
@@ -226,17 +226,17 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <h3 id="texting">Messages and texting <span class="beta">Beta</span></h3>
       <ul>
         <li><strong>Detector messages:</strong> owner and guest phones chat through the detector.</li>
-        <li><strong>Offline texting:</strong> LoRa boards send texts with no signal, Meshtastic users included.</li>
+        <li><strong>Offline texting:</strong> LoRa boards send texts with no cell signal, including to Meshtastic users.</li>
       </ul>
 
       <h3 id="mesh">Meshtastic <span class="beta">Beta</span></h3>
       <p>Connect a Meshtastic radio in <strong>Settings → Meshtastic</strong> to share your position and alerts.</p>
 
       <h3 id="dual">Dual boot <span class="beta">Beta</span></h3>
-      <p>Run Dash Detector and Meshtastic on one board (most LoRa boards). By USB: <strong>Firmware → Flash → Dual boot</strong>. Switch with <strong>Start Meshtastic</strong> / <strong>Back to Dash Detector</strong>.</p>
+      <p>Run Dash Detector and Meshtastic on one board (most LoRa boards). Connect it by USB, then <strong>Firmware → Flash → Dual boot</strong>. Switch with <strong>Start Meshtastic</strong> and <strong>Back to Dash Detector</strong>.</p>
 
       <h3 id="updates">Updates <span class="beta">Beta</span></h3>
-      <p><strong>Firmware → Update by Bluetooth</strong> (signed) or <strong>Install by USB</strong>. A failed update keeps the old version.</p>
+      <p>In <strong>Firmware</strong>, choose <strong>Update by Bluetooth</strong> or <strong>Install by USB</strong>. Updates are signed, and a failed update leaves the old version running.</p>
     </div>
   </div>
 </section>
@@ -248,28 +248,28 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <h2>Help</h2>
 
       <h3 id="fix">Fixes</h3>
-      <details><summary>Install button is grey</summary><p>Use Chrome or Edge on a computer.</p></details>
-      <details><summary>No port shows up</summary><p>Try another data cable or USB port. Windows may need the CP210x (Heltec V3, Wireless Tracker) or CH340 (CrowPanel) driver.</p></details>
-      <details><summary>Stuck at “Connecting”</summary><p>Hold <strong>BOOT</strong>, tap <strong>RST</strong>, let go, then Install again.</p></details>
-      <details><summary>V4 touch kit: screen blank after installing</summary><p>A fresh kit may need two installs. Press <strong>Find my board</strong> again (Dash Detector now names the kit), pick <strong>Heltec V4 touch kit</strong> and install once more.</p></details>
-      <details><summary>Find my board can't tell</summary><p>Boards new to Dash Detector can't name themselves. Check the model printed on it and pick it.</p></details>
-      <details><summary>“Paired with another phone”</summary><p>Forget it on that phone, or hold the button 10 s right after power-up.</p></details>
-      <details><summary>App can't find it</summary><p>Bluetooth on, stay close, unplug and replug it.</p></details>
-      <details><summary>Screen is dark</summary><p>Press the button. If still dark, hold it 1 s.</p></details>
-      <details><summary>Tested, Beta, Coming soon</summary><p><strong>Tested</strong>: run on real hardware. <strong>Beta</strong>: built from the maker's pins, not yet confirmed. <strong>Coming soon</strong>: not built yet.</p></details>
+      <details><summary>The Install button is grey</summary><p>Use Chrome or Edge on a computer. Phones, Safari and Firefox can't install firmware.</p></details>
+      <details><summary>No port shows up</summary><p>Try another USB data cable or port. On Windows, the Heltec V3 and Wireless Tracker need the CP210x driver; the CrowPanel needs the CH340 driver.</p></details>
+      <details><summary>Stuck at “Connecting”</summary><p>Hold <strong>BOOT</strong>, tap <strong>RST</strong>, release BOOT, then press Install again.</p></details>
+      <details><summary>Heltec V4 touch kit: blank screen after installing</summary><p>A new kit may need two installs. Press <strong>Find my board</strong> again (the detector now names the kit), then install once more.</p></details>
+      <details><summary>Find my board can't tell which board it is</summary><p>A board that hasn't run Dash Detector yet can't name itself. Check the model printed on the board and pick it from the list.</p></details>
+      <details><summary>The app says “Paired with another phone”</summary><p>Forget the detector on that phone, or hold its button for 10 seconds within 2 minutes of turning it on.</p></details>
+      <details><summary>The app can't find the detector</summary><p>Turn on Bluetooth and stay close. Then unplug the detector and plug it back in.</p></details>
+      <details><summary>The screen is dark</summary><p>Press the button. If it stays dark, hold the button for 1 second.</p></details>
+      <details><summary>What Tested, Beta and Coming soon mean</summary><p><strong>Tested</strong>: confirmed on real hardware. <strong>Beta</strong>: built from the maker's published pins, not yet confirmed. <strong>Coming soon</strong>: not built yet.</p></details>
 
       <h3 id="privacy">Privacy</h3>
       <ul>
         <li>Finds stay on the detector and your phone. This page uploads nothing.</li>
-        <li>One owner, encrypted link, signed updates.</li>
+        <li>One owner phone, an encrypted link and signed updates.</li>
       </ul>
       <p>Full <a href="https://rockcatlabs.com/privacy.html">privacy policy</a>.</p>
 
       <h3 id="responsible">Use responsibly</h3>
-      <p>It can't find everything and isn't an emergency service. Follow local radio laws. <span class="beta" style="margin:0">Beta</span> features are still being tested.</p>
+      <p>The detector can't find everything and isn't an emergency service. Follow local radio laws. <span class="beta" style="margin:0">Beta</span> features are still being tested.</p>
 
       <h3 id="contact">Contact</h3>
-      <p><a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a>. Include your board and firmware version.</p>
+      <p>Email <a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a> with your board and firmware version.</p>
     </div>
   </div>
 </section>
@@ -292,9 +292,9 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   // 2026-11-30: the T-Embed CC1101 is recommended when offline messaging isn't a priority). Shown only once the board is built and live.
   // adds: what the board adds in Trail Dash on top of the standard features every board has (owner, 2026-11-30 1:48 AM: tier the features).
   const FEATURED = {
-    heltec_v4: { tag: "Recommended · add a GNSS (GPS) module", why: "Heltec V4 plus its plug-and-play GNSS (GPS) module: status screen, LoRa radio and its own position. The full kit, including offline texting.",
+    heltec_v4: { tag: "Recommended · add a GNSS (GPS) module", why: "With its plug-and-play GNSS (GPS) module: status screen, LoRa radio and its own position. The full kit, including offline texting.",
       adds: ["LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"] },
-    tembed_cc1101: { tag: "Recommended · broadest scanning, no offline texting", why: "Ready-made handheld with the broadest scanning. Senses 900 MHz but can't send, so no offline texting or Meshtastic alerts.",
+    tembed_cc1101: { tag: "Recommended · broadest scanning, no offline texting", why: "A ready-made handheld with the broadest scanning. It hears 900 MHz but can't send, so no offline texting or Meshtastic alerts.",
       adds: ["Key fobs, tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 / 900 MHz activity and jamming"] }
   };
   const render = () => {
@@ -302,7 +302,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     const feat = data.boards.filter(b => FEATURED[b.id]).map(b => {
       const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
       return `<button class="card big${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
-        <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span>${FEATURED[b.id].adds ? `<span class="app"><b>Adds in Trail Dash</b><ul>${FEATURED[b.id].adds.map(x => `<li class="only"><span>${esc(x)}</span></li>`).join("")}</ul></span>` : ""}<span class="s">${esc(b.model)} · ${esc(b.chip)} · ${esc(b.screen)}</span></span>
+        <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span>${FEATURED[b.id].adds ? `<span class="app"><b>Adds in Trail Dash</b><ul>${FEATURED[b.id].adds.map(x => `<li class="only"><span>${esc(x)}</span></li>`).join("")}</ul></span>` : ""}<span class="s">${esc(b.model)} · ${esc(b.screen)}</span></span>
         <span class="tags"><span class="tag t-rec">${esc(FEATURED[b.id].tag)}</span><span class="tag ${cls}">${t}</span></span></button>`;
     }).join("");
     fams.innerHTML = (feat ? `<section class="fam feat"><h3>Recommended</h3><p class="recnote">A <b>Heltec V4 with a plug-and-play GNSS (GPS) module</b>, or the <b>LilyGO T-Embed CC1101</b> for the broadest scanning, minus offline texting.</p><div class="grid">${feat}</div></section>` : "") + data.families.map(f => {
@@ -311,7 +311,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       return `<section class="fam"><h3>${esc(f.name)}</h3><div class="grid">${bs.map(b => {
         const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
         return `<button class="card${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
-          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.chip)} · ${esc(b.screen)}</span>${((extras.boards || {})[b.id] || {}).note ? `<span class="note">May need two installs</span>` : ""}
+          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.screen)}</span>${((extras.boards || {})[b.id] || {}).note ? `<span class="note">May need two installs</span>` : ""}
           <span class="tag ${cls}">${t}</span></button>`;
       }).join("")}</div></section>`;
     }).join("");
@@ -330,6 +330,8 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   };
 
   // Device links and printable cases, from board-extras.json (owned by the web flasher chat; the nightly build never touches it)
+  // "2.29 (2.49 for the Heltec V4 (OLED))" -> "2.29 · Heltec V4 (OLED): 2.49"
+  const fwText = v => String(v || "").replace(/^(\S+) \((\S+) for the (.+)\)$/, "$1 · $3: $2");
   let extras = { boards: {} };
   const amazonUrl = a => {
     if (!a || !a.url || !extras.amazonTag) return "";
@@ -455,9 +457,9 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     if (serialOk && extras.usb) document.getElementById("finder").hidden = false;
     const n = d.boards.filter(b => b.available && b.status !== "planned").length;
     document.getElementById("meta").textContent = live
-      ? `Firmware ${d.version}, built ${d.built}. Now available for ${n === 1 ? "one board" : n + " boards"}; more boards are on the way.`
-      : `Firmware ${d.version}, built ${d.built}. ${n} of ${d.boards.length} boards ready to install; more on the way.`;
-    document.getElementById("foot").textContent = `Dash Detector firmware ${d.version}. Installs with ESP Web Tools in your browser; nothing is uploaded anywhere.`;
+      ? `Firmware ${fwText(d.version)}. Ready for ${n === 1 ? "one board" : n + " boards"}; more are on the way.`
+      : `Firmware ${fwText(d.version)}. ${n} of ${d.boards.length} boards ready to install; more are on the way.`;
+    document.getElementById("foot").textContent = `Dash Detector firmware ${fwText(d.version)}. Installs in your browser with ESP Web Tools; nothing is uploaded.`;
     render();
   }).catch(() => { document.getElementById("meta").textContent = "Couldn't load the board list (boards.json)."; });
 }
