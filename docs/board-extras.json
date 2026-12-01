@@ -101,10 +101,13 @@
       "band": "Multiple versions available. Get the 863–928 MHz version."
     },
     "heltec_tracker": {
-      "band": "Multiple versions available. Get the HF (863–928 MHz) version."
+      "band": "Multiple versions available. Get the 863–928 MHz version (Heltec labels it “HF”)."
     },
     "heltec_tracker_v2": {
-      "band": "Multiple versions available. Get the HF (863–928 MHz) version."
+      "band": "Multiple versions available. Get the 863–928 MHz version (Heltec labels it “HF”)."
+    },
+    "tlora_pager": {
+      "band": "Multiple versions available. Get the 915 MHz SX1262 version for LoRa, or the CC1101 version for sub-GHz (not the LR1121)."
     }
   }
 }
