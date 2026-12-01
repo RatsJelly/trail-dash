@@ -58,9 +58,14 @@
       },
       "cases": [
         {
-          "name": "Detector V4 case",
-          "description": "Holds the Heltec V4 detector on its own, with its screen showing and an antenna jack.",
-          "files": []
+          "name": "Detector V4 case v1.23 (snap fit, GPS + coil)",
+          "description": "Two-part snap-fit case (base and top, no screws) for the Heltec V4 with its GNSS (GPS) module and coil antenna, screen showing. The top prints top-down.",
+          "files": [
+            {
+              "type": "3MF",
+              "url": "cases/DashDetector-V4-case-gps-coil-snapfit-v1.23.3mf"
+            }
+          ]
         },
         {
           "name": "Meshtastic V4 case",

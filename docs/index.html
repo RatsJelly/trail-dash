@@ -80,6 +80,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}details p,details ul{colo
 #findMsg{flex-basis:100%;color:var(--ink);max-width:none}#findMsg:empty{display:none}
 .card .note{font-size:13px;font-weight:600;color:#3A2E22;background:#F3E6CF;border-radius:6px;padding:4px 8px;margin-top:4px}
 .extras .note{font-weight:600;color:#3A2E22;background:#F3E6CF;border-radius:8px;padding:8px 10px}
+.casetag{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--accent);margin-top:4px}.casetag::before{content:"↓ "}
 .card.maybe{border-color:var(--accent);border-style:dashed}
 footer.band{background:var(--night);color:var(--nightmuted);padding-top:48px;padding-bottom:48px;font-size:15px}
 footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}footer .brand{margin-right:auto;font-size:18px}
@@ -269,7 +270,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     const feat = data.boards.filter(b => FEATURED[b.id]).map(b => {
       const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
       return `<button class="card big${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
-        <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span>${FEATURED[b.id].adds ? `<span class="app"><b>Adds in Trail Dash</b><ul>${FEATURED[b.id].adds.map(x => `<li class="only"><span>${esc(x)}</span></li>`).join("")}</ul></span>` : ""}<span class="s">${esc(b.model)} · ${esc(b.screen)}</span></span>
+        <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span>${FEATURED[b.id].adds ? `<span class="app"><b>Adds in Trail Dash</b><ul>${FEATURED[b.id].adds.map(x => `<li class="only"><span>${esc(x)}</span></li>`).join("")}</ul></span>` : ""}<span class="s">${esc(b.model)} · ${esc(b.screen)}</span>${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}</span>
         <span class="tags"><span class="tag t-rec">${esc(FEATURED[b.id].tag)}</span><span class="tag ${cls}">${t}</span></span></button>`;
     }).join("");
     fams.innerHTML = (feat ? `<section class="fam feat"><h3>Recommended</h3><p class="recnote">A <b>Heltec V4 with a plug-and-play GNSS (GPS) module</b>, or the <b>LilyGO T-Embed CC1101</b> for the broadest scanning, minus offline texting.</p><div class="grid">${feat}</div></section>` : "") + data.families.map(f => {
@@ -278,7 +279,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       return `<section class="fam"><h3>${esc(f.name)}</h3><div class="grid">${bs.map(b => {
         const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
         return `<button class="card${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
-          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.screen)}</span>${((extras.boards || {})[b.id] || {}).note ? `<span class="note">May need two installs</span>` : ""}
+          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.screen)}</span>${((extras.boards || {})[b.id] || {}).note ? `<span class="note">May need two installs</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}
           <span class="tag ${cls}">${t}</span></button>`;
       }).join("")}</div></section>`;
     }).join("");
@@ -304,6 +305,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     if (!a || !a.url || !extras.amazonTag) return "";
     try { const u = new URL(a.url); if (!/(^|\.)amazon\.[a-z.]+$/.test(u.hostname)) return ""; u.searchParams.set("tag", extras.amazonTag); return u.href; } catch { return ""; }
   };
+  const hasCase = id => (((extras.boards || {})[id] || {}).cases || []).some(c => (c.files || []).some(f => f.url));
   const anyAffiliate = () => Object.values(extras.boards || {}).some(b => amazonUrl(b.amazon));
   const showExtras = () => {
     const el = document.getElementById("extras"), x = (extras.boards || {})[picked] || {};
@@ -317,7 +319,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     if (list.length) {
       cs = list.map(c => {
         const files = (c.files || []).filter(f => f.url);
-        const dl = files.length ? " · " + files.map(f => `<a href="${esc(f.url)}" download>${esc(f.type)}</a>`).join(" · ") : " · coming soon";
+        const dl = files.length ? " · " + files.map(f => `<a href="${esc(f.url)}" download>Download ${esc(f.type)}</a>`).join(" · ") : " · coming soon";
         return `<p><span class="lbl">Case:</span><strong>${esc(c.name)}</strong>${dl}</p>${c.description ? `<p>${esc(c.description)}</p>` : ""}`;
       }).join("") + `<p class="fit">${esc(extras.fitNote || "")}</p>`;
     }
