@@ -8,6 +8,9 @@
     "heltec_tracker_v2",
     "tbeam_supreme",
     "t3s3",
+    "vision_t190",
+    "tbeam_1w",
+    "tlora_pager",
     "tdeckplus",
     "fnk0104",
     "fnk0104n",
@@ -29,7 +32,9 @@
       "fnk0104",
       "fnk0104n",
       "tembed_cc1101",
-      "headless_s3"
+      "headless_s3",
+      "tbeam_1w",
+      "tlora_pager"
     ],
     "10c4:ea60": [
       "heltec_v3",
