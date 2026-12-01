@@ -15,7 +15,7 @@
    PICTURE the Heltec V4 in its printed case, sitting on the white page with a soft shadow
    COLOUR  white and warm stone, charcoal ink, brand tan for the mark, bronze for links, buttons' accents and tags
    TYPE    Inter throughout, tight headings, generous measure
-   LAYOUT  masthead, hero (title, steps, device panel), board picker by family, install panel with help, dark footer */
+   LAYOUT  masthead, hero (title, 3-step map, device panel), step 1 board picker, step 2 install, step 3 pair, what each board finds, help, dark footer */
 :root{color-scheme:light;--bg:#FFFFFF;--paper:#F5F2ED;--ink:#1A1714;--muted:#5C5348;--line:#E3DDD3;--accent:#8A6A43;--tan:#E8D0A6;--night:#141110;--nightink:#F3E6CF;--nightmuted:#BFB3A2;--good:#3F6B4A;--goodbg:#E7EFE7;
   --mdc-theme-primary:#8A6A43;--mdc-theme-on-primary:#fff;--esp-tools-button-color:#8A6A43;--esp-tools-button-text-color:#fff}
 *{box-sizing:border-box;min-width:0}
@@ -98,7 +98,8 @@ footer p{max-width:none;margin:16px 0 0;font-size:14px}
 .adds em{grid-column:1/-1;font-style:normal;font-size:14px;font-weight:600;color:var(--ink);background:#F3E6CF;border-radius:6px;padding:4px 9px;justify-self:start}
 @media(max-width:860px){.tiers{grid-template-columns:minmax(0,1fr)}}
 esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:not(:defined) [slot=not-allowed]{display:none}
-.sechead{max-width:720px;margin-bottom:28px}.sechead p{color:var(--muted)}
+.sechead{max-width:720px;margin-bottom:28px}.narrow>*{max-width:760px}#install .minor2{margin-top:28px}#install .how{margin-top:8px}.more{margin:22px 0 0;color:var(--muted);max-width:none}
+.hero .steps{margin-top:26px}.hero .steps strong{color:var(--ink)}.hero .steps div{color:var(--muted);padding-top:3px}.sechead p{color:var(--muted)}
 .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px}
 .info h3{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:17px;margin:12px 0 6px}.info h3 .sub{font-size:13px;font-weight:500;color:var(--muted)}
@@ -120,7 +121,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="https://rockcatlabs.com/"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><nav aria-label="On this page"><a href="#features">Features</a><a href="https://rockcatlabs.com/detector.html#use">How to use</a><a href="#boards">Install</a><a href="#help">Help</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="https://rockcatlabs.com/"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><nav aria-label="On this page"><a href="#boards">Install</a><a href="#pair">Pair</a><a href="#features">What it finds</a><a href="#help">Help</a><a href="https://rockcatlabs.com/detector.html#use">How to use</a></nav></div></header>
 <div class="strip" role="note"><div class="wrap"><p><b>Coming soon.</b> The Trail Dash app is not yet available. Dash Detector firmware can be installed here for testing.</p></div></div>
 <main>
 <section class="band hero">
@@ -129,7 +130,8 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <div class="eyebrow">Rockcat Labs · Wireless threat detector</div>
       <h1>Dash Detector</h1>
       <p class="lede">Turn an inexpensive ESP32-S3 based board into a tracker, drone, camera and police-gear detector that shows on its own screen and in the Trail Dash app.</p>
-      <div class="ctas"><a class="btn" href="#boards">Install now</a><a class="btn btn-case btn-plain" href="#features">See what it does</a></div>
+      <div class="ctas"><a class="btn" href="#boards">Install now</a></div>
+      <ol class="steps"><li><b>1</b><div><strong>Pick your board.</strong> Or plug it in and let the page find it.</div></li><li><b>2</b><div><strong>Install.</strong> One click in Chrome or Edge on a computer.</div></li><li><b>3</b><div><strong>Pair your phone</strong> in the Trail Dash app.</div></li></ol>
       <p class="meta" id="meta">Loading the board list…</p>
       <p class="notice" id="noserial">This browser can't reach USB devices. Open this page in <strong>Chrome</strong> or <strong>Edge</strong> on a computer (Windows, Mac, Linux or ChromeOS). Phones and Safari or Firefox can't install firmware.</p>
     </div>
@@ -151,19 +153,9 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 
 
 
-<section class="band paper" id="features">
-  <div class="wrap">
-    <div class="sechead"><div class="eyebrow">Features</div><h2>What it does</h2><p>Every board finds the threats on the left. Some boards hear more of the spectrum.</p></div>
-    <div class="tiers">
-      <div class="tier"><h3>On every board</h3><ul class="chips"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul></div>
-      <div class="tier plus"><h3>Added by certain boards</h3><ul class="adds"><li><b>LoRa boards</b> <span>Heltec V4, V4 touch kit, V3, Wireless Tracker, Tracker V2, Vision Master T190; LilyGO T-Beam Supreme, T-Beam 1W, T3-S3, T-Deck Plus, T-Lora Pager</span><em>LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming</em></li><li><b>Sub-GHz boards</b> <span>LilyGO T-Embed CC1101 (coming soon)</span><em>Key fobs, tire and 433 MHz sensors, tripwires, 315 / 433 / 900 MHz activity and jamming</em></li></ul></div>
-    </div>
-    <p class="sechead sub" style="margin-top:28px">How it works in the Trail Dash app, and how to use it: see the <a href="https://rockcatlabs.com/detector.html#app">Dash Detector page</a>.</p>
-  </div>
-</section>
 <section class="band paper" id="boards">
   <div class="wrap">
-    <div class="eyebrow">Step 1</div>
+    <div class="eyebrow">Step 1 of 3</div>
     <h2>Pick your board</h2>
     <p class="supnote">Works on <b>ESP32-S3 boards</b> only (not plain ESP32, C3 or C5). They have room for dual boot with Meshtastic and a second phone. Buying one? Search “ESP32-S3” plus the board name.</p>
     <div class="finder" id="finder" hidden>
@@ -175,13 +167,14 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   </div>
 </section>
 <section class="band" id="install">
-  <div class="wrap panel">
+  <div class="wrap narrow">
     <div>
-      <div class="eyebrow">Step 2</div>
+      <div class="eyebrow">Step 2 of 3</div>
       <h2>Install</h2>
       <p class="pick" id="picked">No board picked yet. Pick one above.</p>
       <div id="action"></div>
       <div id="extras"></div>
+      <h3 class="minor2">Tips</h3>
       <ol class="how">
         <li>Use a USB <strong>data</strong> cable. Some cables only charge.</li>
         <li>When asked, choose the port that appears when you plug the board in (often “USB JTAG/serial” or “CP210x”).</li>
@@ -189,14 +182,27 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
         <li>When it's done the board restarts and starts listening. Nothing to set up.</li>
       </ol>
     </div>
-    <div>
-      <h3 style="margin-bottom:12px" id="pair">Pair your phone</h3>
-      <ol class="pair">
-        <li><b>1</b><div>Open Trail Dash, go to <strong>Alerts → Detector</strong>.</div></li>
-        <li><b>2</b><div>Tap your detector under <strong>Your detectors</strong>.</div></li>
-      </ol>
-      <p class="pick">The first phone to pair owns it. It reconnects by itself after that. Trouble? See <a href="#fix">Fixes</a>.</p>
+  </div>
+</section>
+<section class="band paper" id="pair">
+  <div class="wrap narrow">
+    <div class="eyebrow">Step 3 of 3</div>
+    <h2>Pair your phone</h2>
+    <ol class="pair">
+      <li><b>1</b><div>Open Trail Dash, go to <strong>Alerts → Detector</strong>.</div></li>
+      <li><b>2</b><div>Tap your detector under <strong>Your detectors</strong>.</div></li>
+    </ol>
+    <p class="pick">The first phone to pair owns it. It reconnects by itself after that. Trouble? See <a href="#fix">Fixes</a>.</p>
+  </div>
+</section>
+<section class="band" id="features">
+  <div class="wrap">
+    <div class="sechead"><div class="eyebrow">Reference</div><h2>What each board finds</h2><p>Every board covers the list on the left. LoRa and Sub-GHz boards add the finds on the right.</p></div>
+    <div class="tiers">
+      <div class="tier"><h3>On every board</h3><ul class="chips"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul></div>
+      <div class="tier plus"><h3>Added by certain boards</h3><ul class="adds"><li><b>LoRa boards</b> <span>Heltec V4, V4 touch kit, V3, Wireless Tracker, Tracker V2, Vision Master T190; LilyGO T-Beam Supreme, T-Beam 1W, T3-S3, T-Deck Plus, T-Lora Pager</span><em>LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming</em></li><li><b>Sub-GHz boards</b> <span>LilyGO T-Embed CC1101 (coming soon)</span><em>Key fobs, tire and 433 MHz sensors, tripwires, 315 / 433 / 900 MHz activity and jamming</em></li></ul></div>
     </div>
+    <p class="more">Using the Detector and what it does in the Trail Dash app: see the <a href="https://rockcatlabs.com/detector.html#app">Dash Detector page</a>.</p>
   </div>
 </section>
 <section class="band paper" id="help">
