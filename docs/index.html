@@ -156,6 +156,26 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 @media(max-width:600px){.cards3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hero .wrap,.panel{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* compact board cards (owner, 2026-12-01 5:17 AM) */
+#families .grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+#families .feat .grid{grid-template-columns:minmax(0,1fr)}
+#families .card{min-height:0;padding:13px 15px 10px;gap:2px}
+#families .card .n{font-size:15.5px}
+#families .card .m{font-size:13.5px;line-height:1.35}
+#families .card .s{font-size:12px}
+#families .card .radio{font-size:11.5px;margin-top:3px;line-height:1.35}
+#families .card .note{font-size:11.5px;line-height:1.4;padding:5px 8px;margin-top:4px}
+#families .card .tag{font-size:12px;padding:2px 9px;margin-top:auto}#families .card:not(.big){padding-bottom:12px}#families .card:not(.big)>.s,#families .card:not(.big)>.radio,#families .card:not(.big)>.note{margin-bottom:0}#families .card:not(.big)>.tag{position:relative;top:4px}
+#families .card.big{padding:16px 18px 12px;gap:6px 18px}
+#families .card.big .n{font-size:18px}#families .card.big .why{font-size:14.5px;line-height:1.45}
+#families .finds{margin:0 15px 11px;padding-top:8px}
+#families .cw:has(>.card.big) .finds{margin:0 18px 12px}
+#families .finds summary{min-height:30px;font-size:12.5px;padding:3px 11px;gap:6px}
+#families .finds summary::after{width:6px;height:6px}
+#families .cw{border-radius:14px}
+#families .fbody{left:-16px;right:-16px}
+@media(max-width:560px){#families .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
