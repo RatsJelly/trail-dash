@@ -142,7 +142,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <p class="supnote">Supported: <b>ESP32-S3 based boards</b>. They have room to <b>dual boot</b> between Dash Detector and stock Meshtastic (switch from the Trail Dash app; most LoRa boards) and to take <b>more than one Bluetooth connection</b> (your phone plus a guest's). Both arrive with the next firmware. Shopping for one? Search for “ESP32-S3” plus the board name, and check the listing says ESP32-S3 (plain ESP32, C3 and C5 boards won't work).</p>
     <div class="tiers">
       <div class="tier"><h3>On every board</h3><ul class="chips"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul></div>
-      <div class="tier plus"><h3>Added by certain boards</h3><ul class="adds"><li><b>LoRa boards</b> <span>Heltec V4, V3, Wireless Tracker, Tracker V2, T-Beam Supreme, T3-S3, T-Deck Plus</span><em>LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming</em></li><li><b>Sub-GHz boards</b> <span>LilyGO T-Embed CC1101 (coming soon)</span><em>Key fobs, tire and 433 MHz sensors, tripwires, 315 / 433 / 900 MHz activity and jamming</em></li></ul></div>
+      <div class="tier plus"><h3>Added by certain boards</h3><ul class="adds"><li><b>LoRa boards</b> <span>Heltec V4, V4 touch kit, V3, Wireless Tracker, Tracker V2, T-Beam Supreme, T3-S3, T-Deck Plus</span><em>LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming</em></li><li><b>Sub-GHz boards</b> <span>LilyGO T-Embed CC1101 (coming soon)</span><em>Key fobs, tire and 433 MHz sensors, tripwires, 315 / 433 / 900 MHz activity and jamming</em></li></ul></div>
     </div>
     <div class="finder" id="finder" hidden>
       <p>Not sure which board you have? Plug it in with a data USB cable and let the page find it.</p>
@@ -367,7 +367,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   const hex4 = n => (n ?? 0).toString(16).padStart(4, "0");
   const findMsg = t => { document.getElementById("findMsg").textContent = t; };
   // Step 2 (fw 2.19+): a board already running the Trail Dash Detector answers BOARD? over USB with
-  // TDD1,board,<board id>,<fw version>[,<1 if it takes Bluetooth updates>] (5th field from fw 2.20), read only as a whole line. The page sends only that question and reads only that answer, for 2.5 s at most.
+  // TDD1,board,<board id>,<fw version>[,<1 if it takes Bluetooth updates>] (5th field from fw 2.20; later fields such as add-on radios or the running build, fw 2.36+/2.52, are allowed and ignored), read only as a whole line. The page sends only that question and reads only that answer, for 2.5 s at most.
   const askBoard = async port => {
     let reader, writer;
     try {
@@ -384,7 +384,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
         pending = null;
         if (r.done) break;
         buf = (buf + dec.decode(r.value, { stream: true })).slice(-2000);
-        const m = buf.match(/TDD1,board,([a-z0-9_]{1,32}),([0-9][0-9.]{0,9})(?:,[01])?\r?\n/);
+        const m = buf.match(/TDD1,board,([a-z0-9_]{1,32}),([0-9][0-9.]{0,9})(?:,[a-z0-9_+.]{0,40}){0,4}\r?\n/);
         if (m) return { id: m[1], fw: m[2] };
       }
     } catch {}
