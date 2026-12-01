@@ -66,7 +66,9 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .supnote{margin:-6px 0 18px;color:var(--muted)}.supnote b{color:var(--ink)}
 .pick{color:var(--muted)}.pick strong{color:var(--ink)}
 .btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:10px;background:var(--ink);color:#fff;font:600 17px Inter,system-ui,sans-serif;cursor:pointer}
-.btn:hover{opacity:.88}.btn[disabled]{background:var(--line);color:var(--muted);cursor:default;opacity:1}
+.btn:hover{opacity:.88}
+.actrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.btn-case{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:0 22px;text-decoration:none}.btn-case::before{content:"↓";margin-right:8px}.btn[disabled]{background:var(--line);color:var(--muted);cursor:default;opacity:1}
 .how{margin:22px 0 0;padding-left:20px;color:var(--muted)}.how li{margin:6px 0}.how strong{color:var(--ink)}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600;min-height:28px}details p,details ul{color:var(--muted);margin:10px 0 2px;font-size:16px}
@@ -289,12 +291,16 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     const b = data.boards.find(x => x.id === picked), act = document.getElementById("action"), p = document.getElementById("picked");
     if (!b) return;
     p.innerHTML = `Board: <strong>${esc(b.name)}</strong> (${esc(b.model)}, ${esc(b.chip)})${b.status === "beta" ? " · Beta: not yet confirmed on this board" : ""}`;
-    if (!serialOk) { act.innerHTML = `<button class="btn" disabled>Install needs Chrome or Edge on a computer</button>`; return; }
-    act.innerHTML = `<esp-web-install-button manifest="manifest/${encodeURIComponent(b.id)}.json">
+    // printable case files for this board sit beside the Install button (owner, 2026-11-30 6:59 PM)
+    const files = (((extras.boards || {})[b.id] || {}).cases || []).flatMap(c => (c.files || []).filter(f => f.url));
+    const caseBtns = files.map(f => `<a class="btn btn-case" href="${esc(f.url)}" download>Download case (${esc(f.type || "file")})</a>`).join("");
+    const install = !serialOk ? `<button class="btn" disabled>Install needs Chrome or Edge on a computer</button>`
+      : `<esp-web-install-button manifest="manifest/${encodeURIComponent(b.id)}.json">
         <button class="btn" slot="activate">Install on ${esc(b.name)}</button>
         <span slot="unsupported">This browser can't reach USB devices. Use Chrome or Edge on a computer.</span>
         <span slot="not-allowed">Installing needs the page to be opened over https.</span>
       </esp-web-install-button>`;
+    act.innerHTML = `<div class="actrow">${install}${caseBtns}</div>`;
   };
 
   // Device links and printable cases, from board-extras.json (owned by the web flasher chat; the nightly build never touches it)
@@ -319,7 +325,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     if (list.length) {
       cs = list.map(c => {
         const files = (c.files || []).filter(f => f.url);
-        const dl = files.length ? " · " + files.map(f => `<a href="${esc(f.url)}" download>Download ${esc(f.type)}</a>`).join(" · ") : " · coming soon";
+        const dl = files.length ? "" : " · coming soon";
         return `<p><span class="lbl">Case:</span><strong>${esc(c.name)}</strong>${dl}</p>${c.description ? `<p>${esc(c.description)}</p>` : ""}`;
       }).join("") + `<p class="fit">${esc(extras.fitNote || "")}</p>`;
     }
