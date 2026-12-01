@@ -83,7 +83,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}details p,details ul{colo
 .finder .btn2:hover{opacity:.8}
 #findMsg{flex-basis:100%;color:var(--ink);max-width:none}#findMsg:empty{display:none}
 .card .radio{font-size:12.5px;color:var(--ink);font-weight:500;margin-top:4px;line-height:1.4}
-.card .note{font-size:13px;font-weight:600;color:#3A2E22;background:#F3E6CF;border-radius:6px;padding:4px 8px;margin-top:4px}
+.card .note{font-size:13px;font-weight:500;line-height:1.45;color:#3A2E22;background:#F3E6CF;border-radius:6px;padding:7px 10px;margin-top:6px}
 .extras .note{font-weight:600;color:#3A2E22;background:#F3E6CF;border-radius:8px;padding:8px 10px}
 .casetag{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--accent);margin-top:4px}.casetag::before{content:"↓ "}
 .card.maybe{border-color:var(--accent);border-style:dashed}
@@ -268,7 +268,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       return `<section class="fam"><h3>${esc(f.name)}</h3><div class="grid">${bs.map(b => {
         const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
         return `<button class="card${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
-          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.screen)}</span>${band(b.id) ? `<span class="radio">${esc(band(b.id))}</span>` : ""}${((extras.boards || {})[b.id] || {}).note ? `<span class="note">May need two installs</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}
+          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.screen)}</span>${band(b.id) ? `<span class="radio">${esc(band(b.id))}</span>` : ""}${((extras.boards || {})[b.id] || {}).note ? `<span class="note">${esc(extras.boards[b.id].note)}</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}
           <span class="tag ${cls}">${t}</span></button>`;
       }).join("")}</div></section>`;
     }).join("");
