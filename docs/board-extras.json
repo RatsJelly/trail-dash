@@ -77,14 +77,16 @@
           "description": "For the separate mesh unit: a second Heltec V4 running Meshtastic, installed with the official Meshtastic web flasher (flasher.meshtastic.org), not this page.",
           "files": []
         }
-      ]
+      ],
+      "band": "Get the high-band 863–928 MHz version, standard V4 (not the V4-R8). Not the low-band 433–510 MHz version."
     },
     "heltec_v4_tft": {
       "link": {
         "label": "Heltec WiFi LoRa 32 Expansion Kit with the 2.8\" touch screen (heltec.org)",
         "url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-expansion-kit/usage-guide"
       },
-      "note": "A new kit may need two installs. If the screen stays blank after the first, press Find my board again (the detector now names the kit) and install once more."
+      "note": "A new kit may need two installs. If the screen stays blank after the first, press Find my board again (the detector now names the kit) and install once more.",
+      "band": "Pick the 863–928 MHz option with the standard V4 board (not the V4-R8). Not the 433 or 470–510 MHz options."
     },
     "tbeam_supreme": {
       "band": "Get the 915 MHz version (SX1262). Not the 433 or 868 MHz or 2.4 GHz versions."
@@ -97,6 +99,15 @@
     },
     "tembed_cc1101": {
       "band": "One version. Its CC1101 radio covers 315, 433 and 915 MHz, so there is no frequency to choose."
+    },
+    "heltec_v3": {
+      "band": "Get the 863–928 MHz version. Not the 433 or 470–510 MHz versions."
+    },
+    "heltec_tracker": {
+      "band": "Get the HF version (863–928 MHz). Not the LF version (470–510 MHz)."
+    },
+    "heltec_tracker_v2": {
+      "band": "Get the HF version (863–928 MHz). Not the LF version (470–510 MHz)."
     }
   }
 }
