@@ -88,7 +88,8 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .t-tested{color:var(--good);background:var(--goodbg);border-color:#CFE0CF}.t-beta{color:var(--accent);border-color:#D8C6AA}.t-planned{color:var(--muted)}
 .t-rec{background:var(--night);color:var(--tan);border-color:var(--night)}
 .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
-.supnote{margin:-6px 0 18px;color:var(--muted)}.supnote b{color:var(--ink)}
+.supnote{margin:-6px 0 18px;color:var(--muted)}
+.facts{margin:10px 0 18px;max-width:760px;display:grid;gap:0;border-top:1px solid var(--line)}.facts>div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.facts dt{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#8A6A43;padding-top:2px}.facts dd{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}.facts b{color:var(--ink)}@media(max-width:560px){.facts>div{grid-template-columns:1fr;gap:4px}}.supnote b{color:var(--ink)}
 .pick{color:var(--muted)}.pick strong{color:var(--ink)}
 .btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:10px;background:var(--ink);color:#fff;font:600 17px Inter,system-ui,sans-serif;cursor:pointer}
 .btn:hover{opacity:.88}.btn-alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:0 24px}.btn[hidden]{display:none}
@@ -183,9 +184,11 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   <div class="wrap">
     <div class="eyebrow">Step 1 of 3</div>
     <h2>Pick your board</h2>
-    <p class="supnote">Works on <b>ESP32-S3 boards</b> only (not plain ESP32, C3 or C5). They have room for dual boot with Meshtastic and a second phone. Buying one? Search “ESP32-S3” plus the board name.</p>
-    <p class="supnote">LoRa boards come in multiple versions. Each card says which one to get.</p>
-    <p class="supnote">Open <b>What it finds</b> under any board to see its coverage.</p>
+    <dl class="facts">
+      <div><dt>Compatibility</dt><dd>Dash Detector runs on <b>ESP32-S3</b> boards, which have the memory for Meshtastic dual boot and a second phone. Standard ESP32, C3 and C5 boards are not supported. When buying, search “ESP32-S3” with the board name.</dd></div>
+      <div><dt>Radio version</dt><dd>LoRa boards are sold in several frequency versions. Each card lists the one to order.</dd></div>
+      <div><dt>Coverage</dt><dd>Select <b>What it finds</b> on any card to see that board’s detection coverage.</dd></div>
+    </dl>
     <div class="legend" aria-hidden="true"><span><i style="border:1px solid #D9D4CC;background:#fff"></i>Every board</span><span><i style="background:#F3E6CF;border-color:#D8C6AA"></i>Added by LoRa boards</span><span><i style="background:#E3EBDD;border-color:#BFCFB5"></i>Added by sub-GHz boards</span></div>
     <div class="finder" id="finder" hidden>
       <p>Not sure which board you have? Plug it in with a USB data cable and let the page find it.</p>
