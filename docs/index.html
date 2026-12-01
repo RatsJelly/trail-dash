@@ -93,20 +93,23 @@ footer p{max-width:none;margin:16px 0 0;font-size:14px}
 .adds em{grid-column:1/-1;font-style:normal;font-size:14px;font-weight:600;color:var(--ink);background:#F3E6CF;border-radius:6px;padding:4px 9px;justify-self:start}
 @media(max-width:860px){.tiers{grid-template-columns:minmax(0,1fr)}}
 esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:not(:defined) [slot=not-allowed]{display:none}
-.part{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
-.side{position:sticky;top:96px;font-size:14px}.side .num{font-weight:600;color:var(--accent);margin-bottom:8px}
-.side ul{list-style:none;padding:0;margin:0}.side a{display:block;padding:5px 0;color:var(--muted);text-decoration:none}.side a:hover{color:var(--ink)}
-.part h3{margin:28px 0 8px}.part ul{padding-left:22px;max-width:64ch}.part li{margin:5px 0}
-.gtab{border-collapse:collapse;width:100%;max-width:64ch;margin:10px 0 16px;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.gtab td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}.gtab tr:last-child td{border-bottom:0}.gtab td:first-child{font-weight:600;white-space:nowrap}
-.words{display:flex;max-width:64ch;margin:10px 0 14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-.words div{flex:1 1 0;padding:10px 6px;text-align:center;font-size:14px;font-weight:600;border-right:1px solid var(--line)}.words div:last-child{border-right:0}
+.sechead{max-width:720px;margin-bottom:28px}.sechead p{color:var(--muted)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.info h3{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:17px;margin:12px 0 6px}.info h3 .sub{font-size:13px;font-weight:500;color:var(--muted)}
+.info p{font-size:15.5px;line-height:1.6;color:var(--muted);margin:0}.info p strong{color:var(--ink);font-weight:600}
+.ic{width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:6px 0 0;font-size:15px}.kv dt{font-weight:600}.kv dd{margin:0;color:var(--muted)}
+.helpgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.helpgrid .stack{display:grid;gap:16px}.minor{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0;margin:0 0 12px}
+.words{display:flex;margin:8px 0 10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.words div{flex:1 1 0;padding:8px 1px;text-align:center;font-size:11.5px;white-space:nowrap;letter-spacing:-.01em;font-weight:600;border-right:1px solid var(--line)}.words div:last-child{border-right:0}
 .words div:nth-child(1){background:#F3E6CF}.words div:nth-child(2){background:#F7EEDD}.words div:nth-child(3){background:#FAF5EC}
-.beta{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);border:1px solid #D8C6AA;border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:2px;letter-spacing:0}
+.beta{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);border:1px solid #D8C6AA;border-radius:99px;padding:0 8px;letter-spacing:0;line-height:1.6}
 .pair{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:12px}.pair li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:start}
 .pair b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--night);color:var(--tan);font-size:15px;font-weight:650}
-@media(max-width:960px){.part{grid-template-columns:minmax(0,1fr)}.side{position:static}.side ul{display:flex;flex-wrap:wrap;gap:0 18px}}
-@media(max-width:520px){.gtab td:first-child{white-space:normal}}
+@media(max-width:960px){.cards3{grid-template-columns:repeat(2,minmax(0,1fr))}.helpgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cards3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hero .wrap,.panel{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
@@ -140,6 +143,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 
 <section class="band paper" id="boards">
   <div class="wrap">
+    <div class="eyebrow">Step 1</div>
     <h2>Pick your board</h2>
     <p class="supnote">Works on <b>ESP32-S3 boards</b> only (not plain ESP32, C3 or C5). They have room for dual boot with Meshtastic and a second phone. Buying one? Search “ESP32-S3” plus the board name.</p>
     <div class="tiers">
@@ -158,6 +162,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 <section class="band" id="install">
   <div class="wrap panel">
     <div>
+      <div class="eyebrow">Step 2</div>
       <h2>Install</h2>
       <p class="pick" id="picked">No board picked yet. Pick one above.</p>
       <div id="action"></div>
@@ -181,95 +186,57 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 </section>
 
 <section class="band paper" id="use">
-  <div class="wrap part">
-    <aside class="side" aria-label="Using it"><div class="num">How to use</div><ul><li><a href="#screen">Screen</a></li><li><a href="#button">Button</a></li><li><a href="#near">Near and far</a></li><li><a href="#trackers">Trackers</a></li><li><a href="#camp">Camp watch</a></li></ul></aside>
-    <div>
-      <h2>Using it</h2>
-      <p>It finds everything listed under <a href="#boards">On every board</a>. It only listens; LoRa sends only when you press Send.</p>
-
-      <h3 id="screen">Screen</h3>
-      <p>Pages: <strong>Status</strong>, <strong>Heard nearby</strong>, <strong>LoRa</strong>, <strong>This detector</strong>. It dims after 45 seconds, turns off after 3 minutes and wakes for alerts.</p>
-
-      <h3 id="button">Button (BOOT / PRG)</h3>
-      <table class="gtab"><tbody>
-        <tr><td>Press</td><td>Next page</td></tr>
-        <tr><td>Hold 1 second</td><td>Screen off or on</td></tr>
-        <tr><td>Hold 10 seconds</td><td>Forget paired phones (only in the first 2 minutes after turning it on)</td></tr>
-      </tbody></table>
-
-      <h3 id="near">Near and far</h3>
-      <div class="words" role="list"><div role="listitem">Very close</div><div role="listitem">Close</div><div role="listitem">Nearby</div><div role="listitem">Far</div><div role="listitem">Very far</div></div>
-      <p>A guide, not a distance. Walls and pockets weaken signals.</p>
-
-      <h3 id="trackers">Trackers</h3>
-      <ul>
-        <li><strong>Owner not nearby</strong> means a tracker is away from its owner. If one keeps following you, take it seriously.</li>
-        <li>Mark your own trackers as known; they show as “My …”.</li>
-      </ul>
-
-      <h3 id="camp">Camp watch <span class="beta">Beta</span></h3>
-      <p>Alerts you when a new phone shows up near camp. Turn it on in <strong>Alerts → Detector</strong>. It can also start by itself after you've been parked for 10 minutes.</p>
+  <div class="wrap">
+    <div class="sechead"><div class="eyebrow">How to use</div><h2>Using the detector</h2><p>It finds everything listed under <a href="#boards">On every board</a>. It only listens; its LoRa radio sends only when you press Send.</p></div>
+    <div class="cards3">
+      <article class="info" id="screen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Screen</h3><p>Four pages: <strong>Status</strong>, <strong>Heard nearby</strong>, <strong>LoRa</strong> and <strong>This detector</strong>. It dims after 45 seconds, turns off after 3 minutes and wakes for alerts.</p></article>
+      <article class="info" id="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><h3>Button <span class="sub">BOOT / PRG</span></h3>
+        <dl class="kv"><dt>Press</dt><dd>Next page</dd><dt>Hold 1 second</dt><dd>Screen off or on</dd><dt>Hold 10 seconds</dt><dd>Forget paired phones (first 2 minutes after power-up only)</dd></dl></article>
+      <article class="info" id="near"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18v-2M9.5 18v-5M14 18v-8M18.5 18V6"/></svg><h3>Near and far</h3>
+        <div class="words" role="list"><div role="listitem">Very close</div><div role="listitem">Close</div><div role="listitem">Nearby</div><div role="listitem">Far</div><div role="listitem">Very far</div></div>
+        <p>A guide, not a distance. Walls and pockets weaken signals.</p></article>
+      <article class="info" id="trackers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-10a6 6 0 0 1 12 0c0 4.4-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg><h3>Trackers</h3><p><strong>Owner not nearby</strong> means a tracker is away from its owner. If one keeps following you, take it seriously. Mark your own trackers as known; they show as “My …”.</p></article>
+      <article class="info" id="camp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M12 4 4 20M12 4l8 16M12 13l-3 7M12 13l3 7"/></svg><h3>Camp watch <span class="beta">Beta</span></h3><p>Alerts you when a new phone shows up near camp. Turn it on in <strong>Alerts → Detector</strong>, or let it start by itself after you've been parked for 10 minutes.</p></article>
+      <article class="info" id="pairing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><h3>In the app</h3><p>Use the detector in <strong>Alerts → Detector</strong> and set it up in <strong>Settings → Dash Detector</strong>. Finds show in <strong>Heard nearby</strong> and on the map.</p></article>
     </div>
   </div>
 </section>
 
 <section class="band" id="app">
-  <div class="wrap part">
-    <aside class="side" aria-label="App features"><div class="num">How to use</div><ul><li><a href="#guest">Guest</a></li><li><a href="#texting">Texting</a></li><li><a href="#mesh">Meshtastic</a></li><li><a href="#dual">Dual boot</a></li><li><a href="#updates">Updates</a></li></ul></aside>
-    <div>
-      <h2>App features</h2>
-      <p>Use the detector in <strong>Alerts → Detector</strong> and set it up in <strong>Settings → Dash Detector</strong>. Finds show in <strong>Heard nearby</strong> and on the map. With more than one detector, the app shares the work between them.</p>
-
-      <h3 id="guest">Guest phone <span class="beta">Beta</span></h3>
-      <p>Approve a second phone. Guests see finds and messages but can't change settings.</p>
-
-      <h3 id="texting">Messages and texting <span class="beta">Beta</span></h3>
-      <ul>
-        <li><strong>Detector messages:</strong> owner and guest phones chat through the detector.</li>
-        <li><strong>Offline texting:</strong> LoRa boards send texts with no cell signal, including to Meshtastic users.</li>
-      </ul>
-
-      <h3 id="mesh">Meshtastic <span class="beta">Beta</span></h3>
-      <p>Connect a Meshtastic radio in <strong>Settings → Meshtastic</strong> to share your position and alerts.</p>
-
-      <h3 id="dual">Dual boot <span class="beta">Beta</span></h3>
-      <p>Run Dash Detector and Meshtastic on one board (most LoRa boards). Connect it by USB, then <strong>Firmware → Flash → Dual boot</strong>. Switch with <strong>Start Meshtastic</strong> and <strong>Back to Dash Detector</strong>.</p>
-
-      <h3 id="updates">Updates <span class="beta">Beta</span></h3>
-      <p>In <strong>Firmware</strong>, choose <strong>Update by Bluetooth</strong> or <strong>Install by USB</strong>. Updates are signed, and a failed update leaves the old version running.</p>
+  <div class="wrap">
+    <div class="sechead"><div class="eyebrow">Trail Dash app</div><h2>App features</h2><p>Arriving with the Trail Dash app. Features marked <span class="beta" style="margin:0">Beta</span> are still being tested.</p></div>
+    <div class="cards3">
+      <article class="info" id="guest"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0M17 7v6M14 10h6"/></svg><h3>Guest phone <span class="beta">Beta</span></h3><p>Approve a second phone. Guests see finds and messages but can't change settings.</p></article>
+      <article class="info" id="texting"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Messages <span class="beta">Beta</span></h3><p>Owner and guest phones chat through the detector. LoRa boards also text with no cell signal, including to Meshtastic users.</p></article>
+      <article class="info" id="mesh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 11l10-4M7 13l10 4M19 8v8"/></svg><h3>Meshtastic <span class="beta">Beta</span></h3><p>Connect a Meshtastic radio in <strong>Settings → Meshtastic</strong> to share your position and alerts.</p></article>
+      <article class="info" id="dual"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg><h3>Dual boot <span class="beta">Beta</span></h3><p>Dash Detector and Meshtastic on one board (most LoRa boards). Over USB: <strong>Firmware → Flash → Dual boot</strong>.</p></article>
+      <article class="info" id="updates"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><h3>Updates <span class="beta">Beta</span></h3><p>In <strong>Firmware</strong>, update by Bluetooth or install by USB. Updates are signed; a failed one keeps the old version.</p></article>
+      <article class="info" id="fleet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="7" height="10" rx="1.5"/><rect x="14" y="7" width="7" height="10" rx="1.5"/><path d="M10 12h4"/></svg><h3>More than one detector</h3><p>Pair several and the app shares the work between them.</p></article>
     </div>
   </div>
 </section>
 
 <section class="band paper" id="help">
-  <div class="wrap part">
-    <aside class="side" aria-label="Help"><div class="num">How to use</div><ul><li><a href="#fix">Fixes</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#responsible">Use responsibly</a></li><li><a href="#contact">Contact</a></li></ul></aside>
-    <div>
-      <h2>Help</h2>
-
-      <h3 id="fix">Fixes</h3>
-      <details><summary>The Install button is grey</summary><p>Use Chrome or Edge on a computer. Phones, Safari and Firefox can't install firmware.</p></details>
-      <details><summary>No port shows up</summary><p>Try another USB data cable or port. On Windows, the Heltec V3 and Wireless Tracker need the CP210x driver; the CrowPanel needs the CH340 driver.</p></details>
-      <details><summary>Stuck at “Connecting”</summary><p>Hold <strong>BOOT</strong>, tap <strong>RST</strong>, release BOOT, then press Install again.</p></details>
-      <details><summary>Heltec V4 touch kit: blank screen after installing</summary><p>A new kit may need two installs. Press <strong>Find my board</strong> again (the detector now names the kit), then install once more.</p></details>
-      <details><summary>Find my board can't tell which board it is</summary><p>A board that hasn't run Dash Detector yet can't name itself. Check the model printed on the board and pick it from the list.</p></details>
-      <details><summary>The app says “Paired with another phone”</summary><p>Forget the detector on that phone, or hold its button for 10 seconds within 2 minutes of turning it on.</p></details>
-      <details><summary>The app can't find the detector</summary><p>Turn on Bluetooth and stay close. Then unplug the detector and plug it back in.</p></details>
-      <details><summary>The screen is dark</summary><p>Press the button. If it stays dark, hold the button for 1 second.</p></details>
-      <details><summary>What Tested, Beta and Coming soon mean</summary><p><strong>Tested</strong>: confirmed on real hardware. <strong>Beta</strong>: built from the maker's published pins, not yet confirmed. <strong>Coming soon</strong>: not built yet.</p></details>
-
-      <h3 id="privacy">Privacy</h3>
-      <ul>
-        <li>Finds stay on the detector and your phone. This page uploads nothing.</li>
-        <li>One owner phone, an encrypted link and signed updates.</li>
-      </ul>
-      <p>Full <a href="https://rockcatlabs.com/privacy.html">privacy policy</a>.</p>
-
-      <h3 id="responsible">Use responsibly</h3>
-      <p>The detector can't find everything and isn't an emergency service. Follow local radio laws. <span class="beta" style="margin:0">Beta</span> features are still being tested.</p>
-
-      <h3 id="contact">Contact</h3>
-      <p>Email <a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a> with your board and firmware version.</p>
+  <div class="wrap">
+    <div class="sechead"><div class="eyebrow">Support</div><h2>Help</h2></div>
+    <div class="helpgrid">
+      <div id="fix">
+        <h3 class="minor">Fixes</h3>
+        <details><summary>The Install button is grey</summary><p>Use Chrome or Edge on a computer. Phones, Safari and Firefox can't install firmware.</p></details>
+        <details><summary>No port shows up</summary><p>Try another USB data cable or port. On Windows, the Heltec V3 and Wireless Tracker need the CP210x driver; the CrowPanel needs the CH340 driver.</p></details>
+        <details><summary>Stuck at “Connecting”</summary><p>Hold <strong>BOOT</strong>, tap <strong>RST</strong>, release BOOT, then press Install again.</p></details>
+        <details><summary>Heltec V4 touch kit: blank screen after installing</summary><p>A new kit may need two installs. Press <strong>Find my board</strong> again (the detector now names the kit), then install once more.</p></details>
+        <details><summary>Find my board can't tell which board it is</summary><p>A board that hasn't run Dash Detector yet can't name itself. Check the model printed on the board and pick it from the list.</p></details>
+        <details><summary>The app says “Paired with another phone”</summary><p>Forget the detector on that phone, or hold its button for 10 seconds within 2 minutes of turning it on.</p></details>
+        <details><summary>The app can't find the detector</summary><p>Turn on Bluetooth and stay close. Then unplug the detector and plug it back in.</p></details>
+        <details><summary>The screen is dark</summary><p>Press the button. If it stays dark, hold the button for 1 second.</p></details>
+        <details><summary>What Tested, Beta and Coming soon mean</summary><p><strong>Tested</strong>: confirmed on real hardware. <strong>Beta</strong>: built from the maker's published pins, not yet confirmed. <strong>Coming soon</strong>: not built yet.</p></details>
+      </div>
+      <div class="stack">
+        <article class="info" id="privacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><h3>Privacy</h3><p>Finds stay on the detector and your phone, and this page uploads nothing. One owner phone, an encrypted link and signed updates. <a href="https://rockcatlabs.com/privacy.html">Privacy policy</a></p></article>
+        <article class="info" id="responsible"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><h3>Use responsibly</h3><p>The detector can't find everything and isn't an emergency service. Follow local radio laws.</p></article>
+        <article class="info" id="contact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><h3>Contact</h3><p>Email <a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a> with your board and firmware version.</p></article>
+      </div>
     </div>
   </div>
 </section>
