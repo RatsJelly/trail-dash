@@ -82,6 +82,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}details p,details ul{colo
 .finder .btn2{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;border:1.5px solid var(--ink);color:var(--ink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
 .finder .btn2:hover{opacity:.8}
 #findMsg{flex-basis:100%;color:var(--ink);max-width:none}#findMsg:empty{display:none}
+.card .radio{font-size:12.5px;color:var(--ink);font-weight:500;margin-top:4px;line-height:1.4}
 .card .note{font-size:13px;font-weight:600;color:#3A2E22;background:#F3E6CF;border-radius:6px;padding:4px 8px;margin-top:4px}
 .extras .note{font-weight:600;color:#3A2E22;background:#F3E6CF;border-radius:8px;padding:8px 10px}
 .casetag{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--accent);margin-top:4px}.casetag::before{content:"↓ "}
@@ -158,6 +159,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <div class="eyebrow">Step 1 of 3</div>
     <h2>Pick your board</h2>
     <p class="supnote">Works on <b>ESP32-S3 boards</b> only (not plain ESP32, C3 or C5). They have room for dual boot with Meshtastic and a second phone. Buying one? Search “ESP32-S3” plus the board name.</p>
+    <p class="supnote">LoRa boards: get the <b>915 MHz</b> version. Dash Detector listens on the US 902–928 MHz band, and LilyGO sells most boards in several radio versions; each LilyGO card says which one works.</p>
     <div class="finder" id="finder" hidden>
       <p>Not sure which board you have? Plug it in with a USB data cable and let the page find it.</p>
       <button class="btn2" id="findBtn" type="button">Find my board</button>
@@ -257,7 +259,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     const feat = data.boards.filter(b => FEATURED[b.id]).map(b => {
       const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
       return `<button class="card big${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
-        <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span>${FEATURED[b.id].adds ? `<span class="app"><b>Adds in Trail Dash</b><ul>${FEATURED[b.id].adds.map(x => `<li class="only"><span>${esc(x)}</span></li>`).join("")}</ul></span>` : ""}<span class="s">${esc(b.model)} · ${esc(b.screen)}</span>${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}</span>
+        <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span>${FEATURED[b.id].adds ? `<span class="app"><b>Adds in Trail Dash</b><ul>${FEATURED[b.id].adds.map(x => `<li class="only"><span>${esc(x)}</span></li>`).join("")}</ul></span>` : ""}<span class="s">${esc(b.model)} · ${esc(b.screen)}</span>${band(b.id) ? `<span class="radio">${esc(band(b.id))}</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}</span>
         <span class="tags"><span class="tag t-rec">${esc(FEATURED[b.id].tag)}</span><span class="tag ${cls}">${t}</span></span></button>`;
     }).join("");
     fams.innerHTML = (feat ? `<section class="fam feat"><h3>Recommended</h3><p class="recnote">A <b>Heltec V4 with a plug-and-play GNSS (GPS) module</b>, or the <b>LilyGO T-Embed CC1101</b> for the broadest scanning, minus offline texting.</p><div class="grid">${feat}</div></section>` : "") + data.families.map(f => {
@@ -266,7 +268,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       return `<section class="fam"><h3>${esc(f.name)}</h3><div class="grid">${bs.map(b => {
         const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
         return `<button class="card${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
-          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.screen)}</span>${((extras.boards || {})[b.id] || {}).note ? `<span class="note">May need two installs</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}
+          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.screen)}</span>${band(b.id) ? `<span class="radio">${esc(band(b.id))}</span>` : ""}${((extras.boards || {})[b.id] || {}).note ? `<span class="note">May need two installs</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}
           <span class="tag ${cls}">${t}</span></button>`;
       }).join("")}</div></section>`;
     }).join("");
@@ -296,6 +298,8 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     if (!a || !a.url || !extras.amazonTag) return "";
     try { const u = new URL(a.url); if (!/(^|\.)amazon\.[a-z.]+$/.test(u.hostname)) return ""; u.searchParams.set("tag", extras.amazonTag); return u.href; } catch { return ""; }
   };
+  // LilyGO boards come in several radio versions; the firmware listens on the US 902-928 MHz band with an SX1262 (owner, 2026-11-30 8:24 PM)
+  const band = id => ((extras.boards || {})[id] || {}).band || "";
   const hasCase = id => (((extras.boards || {})[id] || {}).cases || []).some(c => (c.files || []).some(f => f.url));
   const anyAffiliate = () => Object.values(extras.boards || {}).some(b => amazonUrl(b.amazon));
   const showExtras = () => {
@@ -314,7 +318,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
         return `<p><span class="lbl">Case:</span><strong>${esc(c.name)}</strong>${dl}</p>${c.description ? `<p>${esc(c.description)}</p>` : ""}`;
       }).join("") + `<p class="fit">${esc(extras.fitNote || "")}</p>`;
     }
-    el.innerHTML = `<div class="extras">${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}${link}${cs}</div>`;
+    el.innerHTML = `<div class="extras">${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}${x.band ? `<p><span class="lbl">Radio version:</span>${esc(x.band)}</p>` : ""}${link}${cs}</div>`;
   };
 
   const choose = id => {

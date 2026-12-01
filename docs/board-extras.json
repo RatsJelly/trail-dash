@@ -85,6 +85,18 @@
         "url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-expansion-kit/usage-guide"
       },
       "note": "A new kit may need two installs. If the screen stays blank after the first, press Find my board again (the detector now names the kit) and install once more."
+    },
+    "tbeam_supreme": {
+      "band": "Get the 915 MHz version (SX1262). Not the 433 or 868 MHz or 2.4 GHz versions."
+    },
+    "tdeckplus": {
+      "band": "Get the 915 MHz version. Not the 433 or 868 MHz versions."
+    },
+    "t3s3": {
+      "band": "Get the 915 MHz SX1262 version. Not the SX1276, SX1278 (433 MHz), SX1280 (2.4 GHz) or LR1121 versions."
+    },
+    "tembed_cc1101": {
+      "band": "One version. Its CC1101 radio covers 315, 433 and 915 MHz, so there is no frequency to choose."
     }
   }
 }
