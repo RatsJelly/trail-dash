@@ -176,6 +176,17 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 #families .cw{border-radius:14px}
 #families .fbody{left:-16px;right:-16px}
 @media(max-width:560px){#families .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* colour dots beside What it finds */
+.frow{display:flex;align-items:center;gap:10px;position:relative;margin:0 20px 14px;padding-top:10px;border-top:1px solid var(--line)}
+.cw:has(>.card.big) .frow{margin:0 24px 16px}
+#families .frow{margin:0 15px 11px;padding-top:8px}#families .cw:has(>.card.big) .frow{margin:0 18px 12px}
+.frow .finds,.frow .finds[open],#families .frow .finds,#families .cw:has(>.card.big) .frow .finds{margin:0;padding:0;border:0;position:static}
+.frow .fbody{left:-1px;right:-1px}
+#families .cw:has(>.card.big) .frow .fbody{right:auto;width:min(640px,100%)}
+.fdots{display:inline-flex;gap:5px;align-items:center}
+.fdots i{width:14px;height:14px;border-radius:99px;display:inline-block;border:1px solid #D9D4CC;background:#fff}
+.fdots .d-lora{background:#F3E6CF;border-color:#D8C6AA}.fdots .d-sub{background:#E3EBDD;border-color:#BFCFB5}
 </style>
 </head>
 <body>
@@ -315,7 +326,9 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
   const finds = b => {
     const extra = SUBGHZ.has(b.id) ? ["sub", "Sub-GHz radio adds", FINDS_SUB] : b.family === "lora" ? ["lora", "LoRa radio adds", FINDS_LORA] : null;
     const chips = (list, cls) => `<ul class="fchips ${cls}">${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
-    return `<details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p>${chips(FINDS_ALL, "f-all")}${extra ? `<p class="flbl">${extra[1]}</p>${chips(extra[2], "f-" + extra[0])}` : ""}</div></details>`;
+    // colour dots beside the button for a quick glance (owner, 2026-12-01 5:25 AM): same colours as the legend
+    const dots = `<span class="fdots" role="img" aria-label="${extra ? (extra[0] === "lora" ? "Every board's finds plus LoRa" : "Every board's finds plus sub-GHz") : "Every board's finds"}"><i class="d-all"></i>${extra ? `<i class="d-${extra[0]}"></i>` : ""}</span>`;
+    return `<div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p>${chips(FINDS_ALL, "f-all")}${extra ? `<p class="flbl">${extra[1]}</p>${chips(extra[2], "f-" + extra[0])}` : ""}</div></details>${dots}</div>`;
   };
   const render = () => {
     const fams = document.getElementById("families");
