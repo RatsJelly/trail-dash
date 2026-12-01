@@ -78,6 +78,8 @@ summary{cursor:pointer;font-weight:600;min-height:28px}details p,details ul{colo
 .finder .btn2{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;border:1.5px solid var(--ink);color:var(--ink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
 .finder .btn2:hover{opacity:.8}
 #findMsg{flex-basis:100%;color:var(--ink);max-width:none}#findMsg:empty{display:none}
+.card .note{font-size:13px;font-weight:600;color:#3A2E22;background:#F3E6CF;border-radius:6px;padding:4px 8px;margin-top:4px}
+.extras .note{font-weight:600;color:#3A2E22;background:#F3E6CF;border-radius:8px;padding:8px 10px}
 .card.maybe{border-color:var(--accent);border-style:dashed}
 footer.band{background:var(--night);color:var(--nightmuted);padding-top:48px;padding-bottom:48px;font-size:15px}
 footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}footer .brand{margin-right:auto;font-size:18px}
@@ -249,6 +251,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <details><summary>Install button is grey</summary><p>Use Chrome or Edge on a computer.</p></details>
       <details><summary>No port shows up</summary><p>Try another data cable or USB port. Windows may need the CP210x (Heltec V3, Wireless Tracker) or CH340 (CrowPanel) driver.</p></details>
       <details><summary>Stuck at “Connecting”</summary><p>Hold <strong>BOOT</strong>, tap <strong>RST</strong>, let go, then Install again.</p></details>
+      <details><summary>V4 touch kit: screen blank after installing</summary><p>A fresh kit may need two installs. Press <strong>Find my board</strong> again (Dash Detector now names the kit), pick <strong>Heltec V4 touch kit</strong> and install once more.</p></details>
       <details><summary>Find my board can't tell</summary><p>Boards new to Dash Detector can't name themselves. Check the model printed on it and pick it.</p></details>
       <details><summary>“Paired with another phone”</summary><p>Forget it on that phone, or hold the button 10 s right after power-up.</p></details>
       <details><summary>App can't find it</summary><p>Bluetooth on, stay close, unplug and replug it.</p></details>
@@ -308,7 +311,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       return `<section class="fam"><h3>${esc(f.name)}</h3><div class="grid">${bs.map(b => {
         const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
         return `<button class="card${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
-          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.chip)} · ${esc(b.screen)}</span>
+          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.chip)} · ${esc(b.screen)}</span>${((extras.boards || {})[b.id] || {}).note ? `<span class="note">May need two installs</span>` : ""}
           <span class="tag ${cls}">${t}</span></button>`;
       }).join("")}</div></section>`;
     }).join("");
@@ -349,7 +352,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
         return `<p><span class="lbl">Case:</span><strong>${esc(c.name)}</strong>${dl}</p>${c.description ? `<p>${esc(c.description)}</p>` : ""}`;
       }).join("") + `<p class="fit">${esc(extras.fitNote || "")}</p>`;
     }
-    el.innerHTML = `<div class="extras">${link}${cs}</div>`;
+    el.innerHTML = `<div class="extras">${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}${link}${cs}</div>`;
   };
 
   const choose = id => {

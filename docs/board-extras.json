@@ -73,7 +73,8 @@
       "link": {
         "label": "Heltec WiFi LoRa 32 Expansion Kit with the 2.8\" touch screen (heltec.org)",
         "url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-expansion-kit/usage-guide"
-      }
+      },
+      "note": "Fresh install may take two installs. If the screen stays blank after the first, press Find my board again (it now names the touch kit) and install once more."
     }
   }
 }
