@@ -119,6 +119,7 @@ footer.band{background:var(--night);color:var(--nightmuted);padding-top:48px;pad
 footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}footer .brand{margin-right:auto;font-size:18px}
 footer a{color:var(--nightmuted)}footer a:hover{color:var(--nightink)}
 footer p{max-width:none;margin:16px 0 0;font-size:14px}
+footer p.tm{margin-top:6px;font-size:12px;opacity:.75}
 .tiers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:6px 0 20px}
 .tier{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}.tier h3{font-size:15px;font-weight:600;letter-spacing:0;margin-bottom:12px}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.chips li{font-size:14px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
@@ -298,7 +299,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 </section>
 </main>
 <footer class="band"><div class="wrap"><div class="row"><a class="brand" href="https://rockcatlabs.com/"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a><a href="https://github.com/RatsJelly/trail-dash">GitHub</a><a href="https://rockcatlabs.com/detector.html#use">How to use</a><a href="https://rockcatlabs.com/privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div>
-<p id="foot">Dash Detector firmware. Installs with ESP Web Tools in your browser; nothing is uploaded anywhere.</p><p id="aff" hidden>As an Amazon Associate, Rockcat Labs earns from qualifying purchases.</p></div></footer>
+<p id="foot">Dash Detector firmware. Installs with ESP Web Tools in your browser; nothing is uploaded anywhere.</p><p class="tm">Meshtastic® is a registered trademark of Meshtastic LLC. Rockcat Labs is not affiliated with or endorsed by Meshtastic.</p><p id="aff" hidden>As an Amazon Associate, Rockcat Labs earns from qualifying purchases.</p></div></footer>
 
 <script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
 <script>
@@ -403,7 +404,10 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
         return `<p><span class="lbl">Case:</span><strong>${esc(c.name)}</strong>${dl}</p>${c.description ? `<p>${esc(c.description)}</p>` : ""}`;
       }).join("") + `<p class="fit">${esc(extras.fitNote || "")}</p>`;
     }
-    el.innerHTML = `<div class="extras">${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}${x.band ? `<p><span class="lbl">Version:</span>${esc(x.band)}</p>` : ""}${link}${cs}</div>`;
+    // Stock Meshtastic: link out to Meshtastic's own flasher (it can't preselect a board for stable releases, so name the entry to pick); dual boot is done from the app
+    const mesh = (x.mesh ? `<p><span class="lbl">Stock Meshtastic®:</span>Use the <a href="https://flasher.meshtastic.org/" target="_blank" rel="noopener">Meshtastic Web Flasher</a> and choose “${esc(x.mesh)}”.</p>` : "")
+      + (x.dual ? `<p><span class="lbl">Dual boot:</span>Install Dash Detector here, then in Trail Dash open Settings → Dash Detector → Firmware → Flash.</p>` : "");
+    el.innerHTML = `<div class="extras">${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}${x.band ? `<p><span class="lbl">Version:</span>${esc(x.band)}</p>` : ""}${link}${mesh}${cs}</div>`;
   };
 
   const choose = id => {
