@@ -230,7 +230,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     <div class="eyebrow">Step 1 of 3</div>
     <h2>Pick your board</h2>
     <dl class="facts">
-      <div><dt>Compatibility</dt><dd>Dash Detector runs on <b>ESP32-S3</b> boards, which have the memory for Meshtastic dual boot and a second phone. Standard ESP32, C3 and C5 boards are not supported. When buying, search “ESP32-S3” with the board name.</dd></div>
+      <div><dt>Compatibility</dt><dd>Dash Detector runs on <b>ESP32-S3</b> boards, which have the memory it needs, including room for a second phone. Standard ESP32, C3 and C5 boards are not supported. When buying, search “ESP32-S3” with the board name.</dd></div>
       <div><dt>Radio version</dt><dd>LoRa boards are sold in several frequency versions. Each card lists the one to order.</dd></div>
       <div><dt>Coverage</dt><dd>Select <b>What it finds</b> on any card to see that board’s detection coverage.</dd></div>
     </dl>
@@ -404,9 +404,8 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
         return `<p><span class="lbl">Case:</span><strong>${esc(c.name)}</strong>${dl}</p>${c.description ? `<p>${esc(c.description)}</p>` : ""}`;
       }).join("") + `<p class="fit">${esc(extras.fitNote || "")}</p>`;
     }
-    // Stock Meshtastic: link out to Meshtastic's own flasher (it can't preselect a board for stable releases, so name the entry to pick); dual boot is done from the app
-    const mesh = (x.mesh ? `<p><span class="lbl">Stock Meshtastic®:</span>Use the <a href="https://flasher.meshtastic.org/" target="_blank" rel="noopener">Meshtastic Web Flasher</a> and choose “${esc(x.mesh)}”.</p>` : "")
-      + (x.dual ? `<p><span class="lbl">Dual boot:</span>Install Dash Detector here, then in Trail Dash open Settings → Dash Detector → Firmware → Flash.</p>` : "");
+    // Stock Meshtastic: link out to Meshtastic's own flasher (it can't preselect a board for stable releases, so name the entry to pick)
+    const mesh = (x.mesh ? `<p><span class="lbl">Stock Meshtastic®:</span>Use the <a href="https://flasher.meshtastic.org/" target="_blank" rel="noopener">Meshtastic Web Flasher</a> and choose “${esc(x.mesh)}”.</p>` : "");
     el.innerHTML = `<div class="extras">${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}${x.band ? `<p><span class="lbl">Version:</span>${esc(x.band)}</p>` : ""}${link}${mesh}${cs}</div>`;
   };
 
