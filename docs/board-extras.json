@@ -19,7 +19,8 @@
     "headless_s3"
   ],
   "tested": [
-    "heltec_v4"
+    "heltec_v4",
+    "heltec_v4_tft"
   ],
   "usb": {
     "303a:1001": [
