@@ -279,8 +279,8 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
         <h3 class="minor">Fixes</h3>
         <div class="fixgrid">
         <details><summary>The Install button is gray</summary><p>Use Chrome or Edge on a computer. Phones, Safari and Firefox can't install firmware.</p></details>
-        <details><summary>No port shows up</summary><p>Try another USB data cable or port. On Windows, the Heltec V3 and Wireless Tracker need the CP210x driver; the CrowPanel needs the CH340 driver.</p></details>
-        <details><summary>Stuck at “Connecting”</summary><p>Hold <strong>BOOT</strong>, tap <strong>RST</strong>, release BOOT, then press Install again.</p></details>
+        <details><summary>No port shows up</summary><p><strong>Heltec V4 or touch kit:</strong> unplug it, hold <strong>PRG</strong>, plug in the USB cable, wait 2 seconds, then release PRG and press Install. Press <strong>RST</strong> when it finishes.</p><p>Otherwise, try another USB data cable or port. On Windows, the Heltec V3 and Wireless Tracker need the CP210x driver; the CrowPanel needs the CH340 driver.</p></details>
+        <details><summary>Stuck at “Connecting”</summary><p>Hold <strong>BOOT</strong> (<strong>PRG</strong> on Heltec boards), tap <strong>RST</strong>, release BOOT, then press Install again.</p></details>
         <details><summary>Heltec V4 touch kit: blank screen after installing</summary><p>A new kit may need two installs. Press <strong>Find my board</strong> again (the detector now names the kit), then install once more.</p></details>
         <details><summary>Find my board can't tell which board it is</summary><p>A board that hasn't run Dash Detector yet can't name itself. Check the model printed on the board and pick it from the list.</p></details>
         <details><summary>The app says “Paired with another phone”</summary><p>Forget the detector on that phone, or hold its button for 10 seconds within 2 minutes of turning it on.</p></details>
@@ -406,7 +406,8 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     }
     // Stock Meshtastic: link out to Meshtastic's own flasher (it can't preselect a board for stable releases, so name the entry to pick)
     const mesh = (x.mesh ? `<p><span class="lbl">Stock Meshtastic®:</span>Use the <a href="https://flasher.meshtastic.org/" target="_blank" rel="noopener">Meshtastic Web Flasher</a> and choose “${esc(x.mesh)}”.</p>` : "");
-    el.innerHTML = `<div class="extras">${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}${x.band ? `<p><span class="lbl">Version:</span>${esc(x.band)}</p>` : ""}${link}${mesh}${cs}</div>`;
+    // Boards that may need install (download) mode by hand: shown first, as a highlighted tip (owner, 2026-12-01 5:20 PM)
+    el.innerHTML = `<div class="extras">${x.boot ? `<p class="note"><strong>Install mode.</strong> ${esc(x.boot)}</p>` : ""}${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}${x.band ? `<p><span class="lbl">Version:</span>${esc(x.band)}</p>` : ""}${link}${mesh}${cs}</div>`;
   };
 
   const choose = id => {

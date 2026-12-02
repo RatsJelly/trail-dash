@@ -79,7 +79,8 @@
         }
       ],
       "band": "Multiple versions available. Get the 863–928 MHz standard V4.",
-      "mesh": "Heltec V4"
+      "mesh": "Heltec V4",
+      "boot": "Not detected when you press Install? Put it in install mode: unplug it, hold PRG (the button that isn't RST), plug in the USB cable, wait 2 seconds, then release PRG and press Install. When the install finishes, press RST."
     },
     "heltec_v4_tft": {
       "link": {
@@ -87,7 +88,8 @@
         "url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-expansion-kit/usage-guide"
       },
       "note": "A new kit may need two installs. If the screen stays blank after the first, press Find my board again (the detector now names the kit) and install once more.",
-      "band": "Multiple versions available. Get the 863–928 MHz kit with the standard V4."
+      "band": "Multiple versions available. Get the 863–928 MHz kit with the standard V4.",
+      "boot": "Not detected when you press Install? Put it in install mode: unplug it, hold PRG (the button that isn't RST), plug in the USB cable, wait 2 seconds, then release PRG and press Install. When the install finishes, press RST."
     },
     "tbeam_supreme": {
       "band": "Multiple versions available. Get the 915 MHz version.",
