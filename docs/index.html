@@ -190,6 +190,8 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 .fdots{display:inline-flex;gap:5px;align-items:center}
 .fdots i{width:14px;height:14px;border-radius:99px;display:inline-block;border:1px solid #D9D4CC;background:#fff}
 .fdots .d-lora{background:#F3E6CF;border-color:#D8C6AA}.fdots .d-sub{background:#E3EBDD;border-color:#BFCFB5}
+.cases{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}.cases th,.cases td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid #e7e1d8;vertical-align:top}.cases thead th{font-size:12px;font-weight:600;color:#6b625a;text-transform:uppercase;letter-spacing:.04em}.cases tbody th{font-weight:600}.cases small{display:block;font-weight:400;color:#6b625a;font-size:13px;margin-top:2px}.cases td{white-space:nowrap}.casewrap{overflow-x:auto}
+@media(max-width:600px){.cases thead{display:none}.cases tr{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding:10px 0;border-bottom:1px solid #e7e1d8}.cases th,.cases td{border:0;padding:0}.cases tbody th{grid-column:1/-1}.cases td:nth-child(2)::before{content:"GPS: ";color:#6b625a}.cases td:nth-child(3)::before{content:"Battery: ";color:#6b625a}.cases td:nth-child(4),.cases td:nth-child(5){grid-column:1/-1}.cases td:nth-child(4)::before{content:"Size: ";color:#6b625a}}
 </style>
 </head>
 <body>
@@ -400,11 +402,13 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     const list = x.cases || (x.case ? [x.case] : []);
     let cs = `<p><span class="lbl">Case:</span>No case yet.</p>`;
     if (list.length) {
-      cs = list.map(c => {
+      // a small table: what each case holds (GPS, battery) and its size, with its download (owner, 2026-12-03: no version numbers)
+      const rows = list.map(c => {
         const files = (c.files || []).filter(f => f.url);
-        const dl = files.length ? files.map(f => ` · <a href="${esc(f.url)}" download>Download ${esc(f.type || "file")}</a>`).join("") : " · coming soon";
-        return `<p><span class="lbl">Case:</span><strong>${esc(c.name)}</strong>${dl}</p>${c.description ? `<p>${esc(c.description)}</p>` : ""}`;
-      }).join("") + `<p class="fit">${esc(extras.fitNote || "")}</p>`;
+        const dl = files.length ? files.map(f => `<a href="${esc(f.url)}" download>Download ${esc(f.type || "file")}</a>`).join(" ") : "Coming soon";
+        return `<tr><th scope="row">${esc(c.name)}${c.description ? `<small>${esc(c.description)}</small>` : ""}</th><td>${esc(c.gps || "")}</td><td>${esc(c.battery || "")}</td><td>${esc(c.size || "")}</td><td>${dl}</td></tr>`;
+      }).join("");
+      cs = `<p><span class="lbl">Printable cases:</span>${esc(extras.caseNote || "")}</p><div class="casewrap"><table class="cases"><thead><tr><th>Case</th><th>GPS</th><th>Battery</th><th>Size</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p class="fit">${esc(extras.fitNote || "")}</p>`;
     }
     // Stock Meshtastic: link out to Meshtastic's own flasher (it can't preselect a board for stable releases, so name the entry to pick)
     const mesh = (x.mesh ? `<p><span class="lbl">Stock Meshtastic®:</span>Use the <a href="https://flasher.meshtastic.org/" target="_blank" rel="noopener">Meshtastic Web Flasher</a> and choose “${esc(x.mesh)}”.</p>` : "");

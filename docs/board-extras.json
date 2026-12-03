@@ -64,48 +64,56 @@
       },
       "cases": [
         {
-          "name": "V4 coil case v1.4 (snap fit, smallest)",
-          "short": "Coil case",
-          "description": "The smallest case: Heltec V4 with its coil antenna, no GPS or battery. 61.2 × 29.6 × 13.8 mm. Base and top, no screws; the top prints top-down. Printed and fitted.",
+          "name": "Compact",
+          "description": "The smallest case. Coil antenna inside.",
           "files": [
             {
               "type": "3MF",
               "url": "cases/DashDetector-V4-case-coil-snapfit-v1.4.3mf"
             }
-          ]
+          ],
+          "gps": "No",
+          "battery": "No",
+          "size": "61 × 30 × 14 mm"
         },
         {
-          "name": "V4 GPS + coil case v1.23 (snap fit)",
-          "description": "Heltec V4 with its GNSS (GPS) module under the board and the coil antenna, screen showing. 61.2 × 29.6 × 18.35 mm. Base and top, no screws; the top prints top-down. Printed and fitted.",
+          "name": "GPS",
+          "description": "GPS module under the board, coil antenna inside.",
           "files": [
             {
               "type": "3MF",
               "url": "cases/DashDetector-V4-case-gps-coil-snapfit-v1.23.3mf"
             }
           ],
-          "short": "GPS + coil case"
+          "gps": "Yes",
+          "battery": "No",
+          "size": "61 × 30 × 18 mm"
         },
         {
-          "name": "V4 1100 mAh GPS case v1.11 (snap fit, battery)",
-          "short": "1100 mAh case",
-          "description": "Heltec V4 on a 1100 mAh LiPo cell (LP102540, about 9.5 × 25 × 40 mm), with the GPS module and coil antenna. 65.4 × 29.6 × 23.75 mm. Base and top, no screws. Printed and fitted.",
+          "name": "1100 mAh battery",
+          "description": "For an LP102540 LiPo cell (about 9.5 × 25 × 40 mm). GPS and coil antenna inside.",
           "files": [
             {
               "type": "3MF",
               "url": "cases/DashDetector-V4-case-1100mAh-GPS-snapfit-v1.11.3mf"
             }
-          ]
+          ],
+          "gps": "Yes",
+          "battery": "1100 mAh",
+          "size": "65 × 30 × 24 mm"
         },
         {
-          "name": "V4 3000 mAh GPS case v1.4 (snap fit, battery)",
-          "short": "3000 mAh case",
-          "description": "Heltec V4 on a 3000 mAh LiPo cell (LP103665, about 9.6 × 36 × 63 mm), GPS flat at the far end and the coil antenna beside the board. 74.8 × 40.4 × 23.15 mm. Base and top, no screws. Printed and fitted.",
+          "name": "3000 mAh battery",
+          "description": "For an LP103665 LiPo cell (about 9.6 × 36 × 63 mm). GPS and coil antenna inside.",
           "files": [
             {
               "type": "3MF",
               "url": "cases/DashDetector-V4-case-3000mAh-GPS-snapfit-v1.4.3mf"
             }
-          ]
+          ],
+          "gps": "Yes",
+          "battery": "3000 mAh",
+          "size": "75 × 40 × 23 mm"
         }
       ],
       "band": "Multiple versions available. Get the 863–928 MHz standard V4.",
@@ -155,5 +163,6 @@
     "tbeam_1w": {
       "mesh": "LilyGo T-Beam 1W"
     }
-  }
+  },
+  "caseNote": "Every case is a two-part snap fit (base and top, no screws or supports), printed and fitted on the Heltec V4. The top prints upside down."
 }
