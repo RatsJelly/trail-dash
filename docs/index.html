@@ -253,6 +253,30 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 #setups .alt-b .alt-s .pill{margin:0}
 @media(prefers-reduced-motion:reduce){#setups .alt summary::after{transition:none}}
 @media(max-width:600px){header.top nav{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}header.top nav::-webkit-scrollbar{display:none}header.top nav a,header.top nav .navgrp{white-space:nowrap;flex:none}}
+/* compact layout (owner, 2026-12-03 15:21: "too much unused space and makes you scroll a lot. try to compress some") */
+.band{padding:clamp(28px,4vw,52px) max(5vw,20px)}
+.band.hero{padding-top:clamp(18px,2.6vw,34px);padding-bottom:clamp(18px,2.6vw,34px)}
+h1{font-size:clamp(32px,4vw,46px);margin-bottom:10px}h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:10px}
+.eyebrow{margin-bottom:6px}.lede{font-size:clamp(16.5px,1.6vw,19px);margin-bottom:14px}
+.hero .steps{margin-top:12px;gap:8px}.hero .ctas{margin:18px 0 8px}.meta{margin-top:10px}
+.hero .wrap>.device{max-width:360px;margin-top:0}
+@media(max-width:860px){.hero .wrap{gap:12px}.hero .wrap>.device{max-width:230px}}
+.sechead{margin-bottom:14px}.sechead.sub{margin:22px 0 12px}.fam{margin-top:22px}.fam h3{margin-bottom:10px}.recnote{margin:-2px 0 10px}
+.facts{margin:6px 0 12px}.facts>div{padding:7px 0;gap:12px}.facts dd{font-size:15px}
+.finder{margin:12px 0 4px;padding:12px 16px}.finder .btn2{min-height:42px}
+.grid{gap:12px}
+.card{min-height:0;padding:14px 16px 10px;gap:2px}.card.big{padding:14px 18px}.card .note{margin-top:4px;padding:6px 9px}
+.finds,.finds[open]{margin:0 16px 10px;padding-top:8px}.cw:has(>.card.big) .finds{margin:0 18px 12px}
+.finds summary{min-height:30px;padding:3px 12px;font-size:13.5px}
+#setups h2{margin-bottom:8px}#setups .setups-note{margin-bottom:10px}#setups .picks{gap:12px}
+#setups .pick{padding:14px 16px;gap:4px}#setups .pick .pills{padding-top:2px}
+#setups.band{padding-top:clamp(10px,1.5vw,18px)}#setups .pick .frow{margin:6px 0 0;padding-top:8px}#setups .pick .pills{padding-top:0}#setups .finds summary{min-height:30px;padding:3px 12px;font-size:13.5px}
+#install .minor2{margin-top:16px}.how{margin-top:10px}.how li{margin:3px 0}
+details{padding:10px 14px;margin-bottom:8px}
+.cards3{gap:12px}.info{padding:14px 16px}.info h3{margin:6px 0 4px}.ic{width:22px;height:22px}
+footer.band{padding-top:28px;padding-bottom:28px}
+@media(min-width:861px){.facts{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;border-top:0}.facts>div{display:block;padding:8px 0;border-bottom:0;border-top:2px solid var(--line)}.facts dt{margin-bottom:2px}#families .feat .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#families .card.big .tags{margin-left:0;flex-wrap:wrap}}
+@media(max-width:860px){.hero .wrap>.device{max-width:190px}}
 </style>
 </head>
 <body>
