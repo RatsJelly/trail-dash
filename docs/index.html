@@ -252,10 +252,11 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 #setups .alt-b .alt-s{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #setups .alt-b .alt-s .pill{margin:0}
 @media(prefers-reduced-motion:reduce){#setups .alt summary::after{transition:none}}
+@media(max-width:600px){header.top nav{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}header.top nav::-webkit-scrollbar{display:none}header.top nav a{white-space:nowrap;flex:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="https://rockcatlabs.com/"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><nav aria-label="On this page"><a href="#boards">Install</a><a href="#pair">Pair</a><a href="#help">Help</a><a href="https://rockcatlabs.com/detector.html#use">How to use</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="https://rockcatlabs.com/"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><nav aria-label="Main"><a href="https://rockcatlabs.com/trail-dash.html">Trail Dash</a><a href="https://rockcatlabs.com/detector.html">Dash Detector</a><a href="https://rockcatlabs.com/trail-dash/" aria-current="page">Installer</a><a href="https://rockcatlabs.com/radios.html">Radios</a><a href="https://rockcatlabs.com/support.html">Support</a><a href="https://rockcatlabs.com/privacy.html">Privacy</a><a href="https://rockcatlabs.com/versions.html">About</a></nav></div></header>
 <div class="strip" role="note"><div class="wrap"><p><b>Coming soon.</b> The Trail Dash app is not yet available. Dash Detector firmware can be installed here for testing.</p></div></div>
 <main>
 <section class="band hero">
