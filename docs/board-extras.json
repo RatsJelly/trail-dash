@@ -69,7 +69,7 @@
           "files": [
             {
               "type": "3MF",
-              "url": "cases/DashDetector-V4-case-coil-snapfit-v1.4.3mf"
+              "url": "cases/DashDetector-V4-case-coil-snapfit-v1.4a.3mf"
             }
           ],
           "gps": "No",
@@ -82,7 +82,7 @@
           "files": [
             {
               "type": "3MF",
-              "url": "cases/DashDetector-V4-case-gps-coil-snapfit-v1.23.3mf"
+              "url": "cases/DashDetector-V4-case-gps-coil-snapfit-v1.23a.3mf"
             }
           ],
           "gps": "Yes",
@@ -95,7 +95,7 @@
           "files": [
             {
               "type": "3MF",
-              "url": "cases/DashDetector-V4-case-1100mAh-GPS-snapfit-v1.11.3mf"
+              "url": "cases/DashDetector-V4-case-1100mAh-GPS-snapfit-v1.11a.3mf"
             }
           ],
           "gps": "Yes",
@@ -108,7 +108,7 @@
           "files": [
             {
               "type": "3MF",
-              "url": "cases/DashDetector-V4-case-3000mAh-GPS-snapfit-v1.4.3mf"
+              "url": "cases/DashDetector-V4-case-3000mAh-GPS-snapfit-v1.4a.3mf"
             }
           ],
           "gps": "Yes",
