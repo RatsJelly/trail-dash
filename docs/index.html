@@ -359,7 +359,9 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     p.innerHTML = `Board: <strong>${esc(b.name)}</strong> (${esc(b.model)}, ${esc(b.chip)})${b.status === "beta" ? " · Beta: not yet confirmed on this board" : ""}`;
     // printable case files for this board sit beside the Install button (owner, 2026-11-30 6:59 PM)
     const files = (((extras.boards || {})[b.id] || {}).cases || []).flatMap(c => (c.files || []).filter(f => f.url));
-    const caseBtns = files.map(f => `<a class="btn btn-case" href="${esc(f.url)}" download>Download case (${esc(f.type || "file")})</a>`).join("");
+    // one case: its download sits beside Install; several: one button to the case list below, each with its own download (owner, 2026-12-03)
+    const caseBtns = files.length === 1 ? `<a class="btn btn-case" href="${esc(files[0].url)}" download>Download case (${esc(files[0].type || "file")})</a>`
+      : files.length > 1 ? `<a class="btn btn-case" href="#extras">Printable cases (${files.length})</a>` : "";
     const install = !serialOk ? `<button class="btn" disabled>Install needs Chrome or Edge on a computer</button>`
       : `<esp-web-install-button manifest="manifest/${encodeURIComponent(b.id)}.json">
         <button class="btn" slot="activate">Install on ${esc(b.name)}</button>
@@ -400,7 +402,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     if (list.length) {
       cs = list.map(c => {
         const files = (c.files || []).filter(f => f.url);
-        const dl = files.length ? "" : " · coming soon";
+        const dl = files.length ? files.map(f => ` · <a href="${esc(f.url)}" download>Download ${esc(f.type || "file")}</a>`).join("") : " · coming soon";
         return `<p><span class="lbl">Case:</span><strong>${esc(c.name)}</strong>${dl}</p>${c.description ? `<p>${esc(c.description)}</p>` : ""}`;
       }).join("") + `<p class="fit">${esc(extras.fitNote || "")}</p>`;
     }
