@@ -292,13 +292,13 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
       <div class="stack">
         <article class="info" id="privacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><h3>Privacy</h3><p>Finds stay on the detector and your phone, and this page uploads nothing. One owner phone, an encrypted link and signed updates. <a href="https://rockcatlabs.com/privacy.html">Privacy policy</a></p></article>
         <article class="info" id="responsible"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><h3>Use responsibly</h3><p>The detector can't find everything and isn't an emergency service. Follow local radio laws.</p></article>
-        <article class="info" id="contact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><h3>Contact</h3><p>Email <a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a> with your board and firmware version.</p></article>
+        <article class="info" id="contact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><h3>Contact</h3><p>Email <a href="mailto:support@rockcatlabs.com">support@rockcatlabs.com</a> with your board and firmware version.</p></article>
       </div>
     </div>
   </div>
 </section>
 </main>
-<footer class="band"><div class="wrap"><div class="row"><a class="brand" href="https://rockcatlabs.com/"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a><a href="https://github.com/RatsJelly/trail-dash">GitHub</a><a href="https://rockcatlabs.com/detector.html#use">How to use</a><a href="https://rockcatlabs.com/privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div>
+<footer class="band"><div class="wrap"><div class="row"><a class="brand" href="https://rockcatlabs.com/"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><a href="mailto:support@rockcatlabs.com">support@rockcatlabs.com</a><a href="https://github.com/RatsJelly/trail-dash">GitHub</a><a href="https://rockcatlabs.com/detector.html#use">How to use</a><a href="https://rockcatlabs.com/privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div>
 <p id="foot">Dash Detector firmware. Installs with ESP Web Tools in your browser; nothing is uploaded anywhere.</p><p class="tm">Meshtastic® is a registered trademark of Meshtastic LLC. Rockcat Labs is not affiliated with or endorsed by Meshtastic.</p><p id="aff" hidden>As an Amazon Associate, Rockcat Labs earns from qualifying purchases.</p></div></footer>
 
 <script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
@@ -497,7 +497,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     } else {
       findMsg(info.usbVendorId == null
         ? "That port doesn't report a USB ID, so the page can't tell which board it is. Pick yours below."
-        : `This board isn't one the page knows yet (USB ${key}). Pick yours below, or ask at rockcatlabs@gmail.com.`);
+        : `This board isn't one the page knows yet (USB ${key}). Pick yours below, or ask at support@rockcatlabs.com.`);
     }
   };
   document.getElementById("findBtn").addEventListener("click", findBoard);
