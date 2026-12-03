@@ -454,7 +454,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
         pending = null;
         if (r.done) break;
         buf = (buf + dec.decode(r.value, { stream: true })).slice(-2000);
-        const m = buf.match(/TDD1,board,([a-z0-9_]{1,32}),([0-9][0-9.]{0,9})(?:,[a-z0-9_+.]{0,40}){0,4}\r?\n/);
+        const m = buf.match(/TDD1,board,([a-z0-9_]{1,32}),([0-9][0-9.]{0,9}[ab]?)(?:,[a-z0-9_+.]{0,40}){0,4}\r?\n/);
         if (m) return { id: m[1], fw: m[2] };
       }
     } catch {}
@@ -465,6 +465,10 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     }
     return null;
   };
+  // Version stages (owner, 2026-12-03): everything before Dec 3 is alpha (old two-part numbers like 3.04, or ending in "a");
+  // beta numbers end in "b" (0.0.1b on). Alpha boards can't take beta over Bluetooth, so their first beta install is here.
+  const isAlpha = fw => /a$/.test(fw) || !/[ab]$/.test(fw) && fw.split(".").length < 3;
+  const fwShow = fw => /[ab]$/.test(fw) ? fw : (isAlpha(fw) ? fw + "a" : fw);
   const findBoard = async () => {
     let port;
     try { port = await navigator.serial.requestPort(); }
@@ -478,14 +482,14 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     const named = said && shownB.find(b => b.id === said.id);
     if (named) {
       document.querySelectorAll(".card.maybe").forEach(c => c.classList.remove("maybe"));
-      findMsg(`Found it: ${named.name}, running Dash Detector ${said.fw}. When you click Install, choose the same port again.`);
+      findMsg(`Found it: ${named.name}, running Dash Detector ${fwShow(said.fw)}. ${isAlpha(said.fw) ? "That is an alpha version: install here once to move it to beta; after that it updates over Bluetooth. " : ""}When you click Install, choose the same port again.`);
       choose(named.id);
       return;
     }
     if (said) {   // the board named itself, but it isn't one this page offers: don't guess another board from the USB chip
       document.querySelectorAll(".card.maybe").forEach(c => c.classList.remove("maybe"));
       const all = (data.allBoards || []).find(b => b.id === said.id);
-      findMsg(`This board says it's ${all ? `a ${all.name}` : `"${said.id}"`} (Dash Detector ${said.fw}), which isn't offered on this page yet.`);
+      findMsg(`This board says it's ${all ? `a ${all.name}` : `"${said.id}"`} (Dash Detector ${fwShow(said.fw)}), which isn't offered on this page yet.`);
       return;
     }
     const key = `${hex4(info.usbVendorId)}:${hex4(info.usbProductId)}`;
