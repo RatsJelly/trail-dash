@@ -527,9 +527,9 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
     if (serialOk && extras.usb) { document.getElementById("finder").hidden = false; document.getElementById("heroFind").hidden = false; }
     const n = d.boards.filter(b => b.available && b.status !== "planned").length;
     document.getElementById("meta").textContent = live
-      ? `Firmware ${fwText(d.version)}. Ready for ${n === 1 ? "one board" : n + " boards"}; more are on the way.`
-      : `Firmware ${fwText(d.version)}. ${n} of ${d.boards.length} boards ready to install; more are on the way.`;
-    document.getElementById("foot").textContent = `Dash Detector firmware ${fwText(d.version)}. Installs in your browser with ESP Web Tools; nothing is uploaded.`;
+      ? `Latest Dash Detector firmware. Ready for ${n === 1 ? "one board" : n + " boards"}; more are on the way.`
+      : `Latest Dash Detector firmware. ${n} of ${d.boards.length} boards ready to install; more are on the way.`;
+    document.getElementById("foot").textContent = `Latest Dash Detector firmware. Installs in your browser with ESP Web Tools; nothing is uploaded.`;
     render();
   }).catch(() => { document.getElementById("meta").textContent = "Couldn't load the board list (boards.json)."; });
 }
