@@ -370,9 +370,18 @@ footer.band{padding-top:28px;padding-bottom:28px}
     <div class="col" id="pair">
       <div class="eyebrow">Step 3 of 3</div>
       <h2>Pair your phone</h2>
+      <div id="pairbtn" hidden>
+      <p class="pick" style="margin:6px 0 10px"><strong>First, on the <span id="pbname">board</span>:</strong> it only opens pairing when you ask, so it isn't always waiting for a phone.</p>
+      <ol class="pair">
+      <li><b>A</b><div>After installing, the screen shows the controls. <span data-t="tap the button twice" data-k="press the knob" data-up="1">Tap the button twice</span> for OK.</div></li>
+      <li><b>B</b><div>It shows <strong>No phone paired yet · Menu &gt; Pair a phone</strong>. <span data-t="tap twice" data-k="press the knob" data-up="1">Tap twice</span> again.</div></li>
+      <li><b>C</b><div><span data-t="tap until you reach" data-k="turn the knob to" data-up="1">Tap until you reach</span> the <strong>Menu</strong> icon, <span data-t="tap twice" data-k="press the knob">tap twice</span>, and pick <strong>Pair a phone</strong>. Pairing stays open for 2 minutes and shows a 6-digit code.</div></li>
+      </ol>
+      <p class="pick" style="margin:0 0 10px">Then in Trail Dash:</p>
+      </div>
       <ol class="pair">
       <li><b>1</b><div>In Trail Dash, open <strong>⋮ Settings → Dash Detector</strong> (or the welcome step <strong>Have a Dash Detector?</strong>).</div></li>
-      <li><b>2</b><div>Tap your Dash Detector under <strong>Your detectors</strong>. It then has its own <strong>Detector</strong> tab.</div></li>
+      <li><b>2</b><div>Tap your Dash Detector under <strong>Your detectors</strong>.<span class="pb-pin" hidden> When your phone asks for a <strong>PIN</strong>, type the 6-digit code on the board's screen.</span> It then has its own <strong>Detector</strong> tab.</div></li>
     </ol>
       <p class="pick">The first phone to pair owns it. It reconnects by itself after that. Trouble? See <a href="#fix">Fixes</a>.</p>
       <p class="more">Next: <a href="https://rockcatlabs.com/detector.html#use">how to use the Dash Detector</a> and its features in Trail Dash.</p>
@@ -477,7 +486,26 @@ footer.band{padding-top:28px;padding-bottom:28px}
         <span slot="not-allowed">Installing needs the page to be opened over https.</span>
       </esp-web-install-button>`;
     act.innerHTML = `<div class="actrow">${install}${caseBtns}</div>`;
+    pairFor(b);
   };
+  // One-button boards open pairing only from the board's Menu > Pair a phone, from Dash Detector firmware 0.0.17b
+  // (APP hand-off claude/pair-window-handoff.md, 2026-12-04). Shown only when this board's published firmware is 0.0.17b or newer.
+  function pairFor(b) {
+    const ONEBTN = {heltec_v4: 0, heltec_v3: 0, heltec_tracker: 0, tbeam_supreme: 0, t3s3: 0, tembed_cc1101: 1};
+    const vk = v => { v = String(v || "").trim(); return [/b$/.test(v) ? 1 : 0, ...(v.match(/\d+/g) || []).map(Number)]; };
+    const vge = (x, y) => { x = vk(x); y = vk(y); for (let i = 0; i < Math.max(x.length, y.length); i++) { const p = x[i] || 0, q = y[i] || 0; if (p !== q) return p > q; } return true; };
+    const box = document.getElementById("pairbtn"), pin = document.querySelector(".pb-pin");
+    const show = on => { box.hidden = !on; pin.hidden = !on; };
+    show(false);
+    if (!(b.id in ONEBTN)) return;
+    fetch("manifest/" + encodeURIComponent(b.id) + ".json", {cache: "no-store"}).then(r => r.json()).then(m => {
+      if (!vge(m.version, "0.0.17b")) return;
+      document.getElementById("pbname").textContent = b.name;
+      const knob = ONEBTN[b.id] === 1, cap = (t, up) => up ? t[0].toUpperCase() + t.slice(1) : t;
+      document.querySelectorAll("#pairbtn [data-t]").forEach(e => e.textContent = cap(knob ? e.dataset.k : e.dataset.t, e.dataset.up === "1"));
+      show(true);
+    }).catch(() => {});
+  }
 
   // Device links and printable cases, from board-extras.json (owned by the web flasher chat; the nightly build never touches it)
   // "2.29 (2.49 for the Heltec V4 (OLED))" -> "2.29 · Heltec V4 (OLED): 2.49"
