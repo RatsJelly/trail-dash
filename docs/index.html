@@ -282,18 +282,18 @@ footer.band{padding-top:28px;padding-bottom:28px}
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="https://rockcatlabs.com/"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><nav aria-label="Main"><a href="https://rockcatlabs.com/trail-dash.html">Trail Dash</a><span class="navgrp"><a href="https://rockcatlabs.com/detector.html">Dash Detector</a><a class="sub" href="https://rockcatlabs.com/trail-dash/" aria-current="page">Installer</a></span><a href="https://rockcatlabs.com/radios.html">Radios</a><a href="https://rockcatlabs.com/support.html">Support</a><a href="https://rockcatlabs.com/privacy.html">Privacy</a><a href="https://rockcatlabs.com/versions.html">About</a></nav></div></header>
-<div class="strip" role="note"><div class="wrap"><p><b>Coming soon.</b> The Trail Dash app is not yet available. Dash Detector firmware can be installed here for testing.</p></div></div>
+<div class="strip" role="note"><div class="wrap"><p><b>Coming soon.</b> The Trail Dash app isn&rsquo;t out yet. You can install Dash Detector here for testing.</p></div></div>
 <main>
 <section class="band hero">
   <div class="wrap">
     <div>
       <div class="eyebrow">Rockcat Labs · Wireless threat detector</div>
       <h1>Dash Detector</h1>
-      <p class="lede">Turn an inexpensive ESP32-S3 board into a tracker, drone, camera and police-gear detector that shows on its own screen and in the Trail Dash app.</p>
-      <ol class="steps"><li><b>1</b><div><strong>Pick your board.</strong> Or plug it in and let the page find it.</div></li><li><b>2</b><div><strong>Install.</strong> One click in Chrome or Edge on a computer.</div></li><li><b>3</b><div><strong>Pair your phone</strong> in the Trail Dash app.</div></li></ol>
+      <p class="lede">Turn a low-cost board into a detector for trackers, drones, hidden cameras and police gear. Alerts show on its screen and in Trail Dash.</p>
+      <ol class="steps"><li><b>1</b><div><strong>Pick your board</strong>, or let the page find it.</div></li><li><b>2</b><div><strong>Install</strong> in Chrome or Edge on a computer.</div></li><li><b>3</b><div><strong>Pair your phone</strong> in the Trail Dash app.</div></li></ol>
       <div class="ctas"><a class="btn" href="#boards">Install now</a><button class="btn btn-alt" id="heroFind" type="button" hidden>Find my board</button></div>
       <p class="meta" id="meta">Loading the board list…</p>
-      <p class="notice" id="noserial">This browser can't reach USB devices. Open this page in <strong>Chrome</strong> or <strong>Edge</strong> on a computer (Windows, Mac, Linux or ChromeOS). Phones and Safari or Firefox can't install firmware.</p>
+      <p class="notice" id="noserial">This browser can&rsquo;t install firmware. Use <strong>Chrome</strong> or <strong>Edge</strong> on a computer (not a phone, Safari or Firefox).</p>
     </div>
     <div class="device"><svg class="board" viewBox="22 30 460 292" role="img" aria-label="A Heltec V4 running Dash Detector in its 3D-printed snap-fit case"><defs>
 <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
@@ -315,24 +315,24 @@ footer.band{padding-top:28px;padding-bottom:28px}
 
 <section class="band" id="setups">
 <div class="wrap"><h2>Recommended setups</h2>
-<p class="setups-note"><b>Start with one; add more later.</b> Pair more than one and Trail Dash shares the work between them, so you can mix boards to hear more. Every LoRa board can text on Meshtastic or MeshCore.</p>
+<p class="setups-note"><b>Start with one board.</b> Add more later and Trail Dash splits the work between them. Any LoRa board can also text over Meshtastic or MeshCore.</p>
 <div class="legend" aria-hidden="true"><span><i class="d-all"></i>Every board</span><span><i class="d-lora"></i>Added by LoRa boards</span><span><i class="d-sub"></i>Added by sub-GHz boards</span></div>
 <div class="picks">
 <div class="pick"><div class="pk-l">Best all-in-one handheld</div><h3>LilyGO T&#8209;Deck Plus</h3>
-<p>Ready-made: LoRa radio, GPS, 2.8&Prime; touch screen, keyboard, microSD slot and battery in one finished case. Nothing to solder or print. The keyboard lets you text from the device itself.</p>
-<p class="pk-p">Get the 915&nbsp;MHz version. It installs our earlier firmware today; the newest features (Detector Fleet, built-in Meshtastic and MeshCore texting) are on the Heltec V4 and T&#8209;Embed for now.</p><details class="alt"><summary><span class="alt-l">Alternative</span><span class="alt-n">LilyGO T&#8209;Lora Pager</span></summary><div class="alt-b"><ul><li>Handheld with keyboard, GPS and LoRa</li><li>2.33&Prime; color screen</li><li>LoRa finds and offline texting</li></ul><p class="alt-g">Get the 915&nbsp;MHz SX1262 Pager (not the CC1101 or LR1121).</p><p class="alt-s"><span class="pill">Beta</span><span class="fdots" aria-hidden="true"><i class="d-all"></i><i class="d-lora"></i></span></p></div></details><div class="pills"><span class="pill">Beta</span></div><div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p><ul class="fchips f-all"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul><p class="flbl">LoRa radio adds</p><ul class="fchips f-lora"><li>Mesh radios</li><li>LoRa trackers</li><li>900 MHz jamming</li><li>Built-in Meshtastic messaging (Beta)</li></ul></div></details><span class="fdots" role="img" aria-label="Every board's finds plus LoRa"><i class="d-all"></i><i class="d-lora"></i></span></div></div>
-<div class="pick"><div class="pk-l">Best vehicle dash hub</div><h3>Heltec V4 touch kit</h3>
-<p>Heltec&rsquo;s V4 in a finished case with a 2.8&Prime; touch screen: a strong LoRa radio, a GPS option and 16&nbsp;MB of storage, made to sit on the dash. Trail Dash can switch it to stock Meshtastic or MeshCore over USB.</p>
-<p class="pk-p">Get the 863–928&nbsp;MHz kit with the standard V4 (not the V4-R8) and the L76K GNSS option. It installs our earlier firmware today; the newest firmware, with Trail Dash gauges on its screen, comes to the touch kit soon.</p><details class="alt"><summary><span class="alt-l">Alternative</span><span class="alt-n">Heltec V4 (OLED) for a smaller unit</span></summary><div class="alt-b"><ul><li>Pocket size, 0.96&Prime; screen, or tuck it out of sight</li><li>Runs the newest firmware today</li><li>Add Heltec&rsquo;s L76K GNSS module for GPS</li></ul><p class="alt-g">Get the 863–928&nbsp;MHz standard V4 (not the V4-R8).</p><p class="alt-s"><span class="pill ok">Tested</span><span class="fdots" aria-hidden="true"><i class="d-all"></i><i class="d-lora"></i></span></p></div></details><div class="pills"><span class="pill ok">Tested</span></div><div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p><ul class="fchips f-all"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul><p class="flbl">LoRa radio adds</p><ul class="fchips f-lora"><li>Mesh radios</li><li>LoRa trackers</li><li>900 MHz jamming</li><li>Built-in Meshtastic messaging (Beta)</li></ul></div></details><span class="fdots" role="img" aria-label="Every board's finds plus LoRa"><i class="d-all"></i><i class="d-lora"></i></span></div></div>
+<p>LoRa, GPS, touch screen, keyboard and battery in one finished case. Nothing to build.</p>
+<p class="pk-p">Get the 915&nbsp;MHz version. Runs our older firmware for now.</p><details class="alt"><summary><span class="alt-l">Alternative</span><span class="alt-n">LilyGO T&#8209;Lora Pager</span></summary><div class="alt-b"><ul><li>Keyboard, GPS and LoRa</li><li>2.33&Prime; color screen</li></ul><p class="alt-g">Get the 915&nbsp;MHz SX1262 version.</p><p class="alt-s"><span class="pill">Beta</span><span class="fdots" aria-hidden="true"><i class="d-all"></i><i class="d-lora"></i></span></p></div></details><div class="pills"><span class="pill">Beta</span></div><div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p><ul class="fchips f-all"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul><p class="flbl">LoRa radio adds</p><ul class="fchips f-lora"><li>Mesh radios</li><li>LoRa trackers</li><li>900 MHz jamming</li><li>Built-in Meshtastic messaging (Beta)</li></ul></div></details><span class="fdots" role="img" aria-label="Every board's finds plus LoRa"><i class="d-all"></i><i class="d-lora"></i></span></div></div>
+<div class="pick"><div class="pk-l">Best for the dash</div><h3>Heltec V4 touch kit</h3>
+<p>The V4 in a finished case with a 2.8&Prime; touch screen. Strong LoRa radio, optional GPS.</p>
+<p class="pk-p">Get the 863–928&nbsp;MHz kit with the L76K GPS option. Older firmware for now; dash gauges coming.</p><details class="alt"><summary><span class="alt-l">Alternative</span><span class="alt-n">Heltec V4 (small screen)</span></summary><div class="alt-b"><ul><li>Pocket size</li><li>Newest firmware today</li><li>Add the L76K GPS module</li></ul><p class="alt-g">Get the 863–928&nbsp;MHz standard V4.</p><p class="alt-s"><span class="pill ok">Tested</span><span class="fdots" aria-hidden="true"><i class="d-all"></i><i class="d-lora"></i></span></p></div></details><div class="pills"><span class="pill ok">Tested</span></div><div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p><ul class="fchips f-all"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul><p class="flbl">LoRa radio adds</p><ul class="fchips f-lora"><li>Mesh radios</li><li>LoRa trackers</li><li>900 MHz jamming</li><li>Built-in Meshtastic messaging (Beta)</li></ul></div></details><span class="fdots" role="img" aria-label="Every board's finds plus LoRa"><i class="d-all"></i><i class="d-lora"></i></span></div></div>
 <div class="pick"><div class="pk-l">Best for sub-GHz, NFC and IR</div><h3>LilyGO T&#8209;Embed CC1101</h3>
-<p>A finished handheld with a sub-GHz radio, an NFC reader, an IR receiver, a dial and screen, microSD and a battery. No wiring. It adds tire sensors, 315 / 433 / 915&nbsp;MHz remotes, jamming alerts and sub-GHz tripwires, and Trail Dash shows its Sub-GHz, NFC and IR card on the Detector tab.</p>
-<p class="pk-p">No LoRa radio: on its own it can&rsquo;t text on Meshtastic or MeshCore or join the fleet over LoRa. Pair it with a LoRa board (see the combo below).</p><div class="pills"><span class="pill">Beta</span></div><div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p><ul class="fchips f-all"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul><p class="flbl">Sub-GHz radio adds</p><ul class="fchips f-sub"><li>Key fobs</li><li>Tire and 433 MHz sensors</li><li>Tripwires on door and window sensors</li><li>315 / 433 / 900 MHz activity and jamming</li><li>NFC tags and cards (T-Embed)</li><li>IR remotes (T-Embed)</li></ul></div></details><span class="fdots" role="img" aria-label="Every board's finds plus sub-GHz"><i class="d-all"></i><i class="d-sub"></i></span></div></div>
-<div class="pick"><div class="pk-l">Best DIY build</div><h3>Heltec WiFi LoRa 32 V4 + GNSS module</h3>
-<p>Our tested board and the cheapest full-feature build: the bare V4 with Heltec&rsquo;s plug-in L76K GNSS module, in a printed case: <a href="https://rockcatlabs.com/trail-dash/cases/DashDetector-V4-case-gps-coil-snapfit-v1.23a.3mf" download>download the 3MF file</a>.</p>
-<p class="pk-p">Get the 863–928&nbsp;MHz standard V4 (not the V4-R8).</p><details class="alt"><summary><span class="alt-l">Alternative</span><span class="alt-n">LilyGO T&#8209;Beam Supreme</span></summary><div class="alt-b"><ul><li>GPS built in: no module to fit</li><li>1.3&Prime; OLED screen</li><li>LoRa finds and offline texting</li></ul><p class="alt-g">Get the 915&nbsp;MHz version (SX1262).</p><p class="alt-s"><span class="pill">Beta</span><span class="fdots" aria-hidden="true"><i class="d-all"></i><i class="d-lora"></i></span></p></div></details><div class="pills"><span class="pill ok">Tested</span></div><div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p><ul class="fchips f-all"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul><p class="flbl">LoRa radio adds</p><ul class="fchips f-lora"><li>Mesh radios</li><li>LoRa trackers</li><li>900 MHz jamming</li><li>Built-in Meshtastic messaging (Beta)</li></ul></div></details><span class="fdots" role="img" aria-label="Every board's finds plus LoRa"><i class="d-all"></i><i class="d-lora"></i></span></div></div>
-<div class="pick"><div class="pk-l">Best off-the-shelf combo</div><h3>Heltec V4 + LilyGO T&#8209;Embed CC1101</h3>
-<p>No overlap. The V4 covers Bluetooth and Wi-Fi finds, GPS, Detector Fleet and Meshtastic or MeshCore texting; the T&#8209;Embed adds sub-GHz, NFC and IR with no soldering. Keep the V4 as your main detector: when the T&#8209;Embed connects, its Sub-GHz, NFC and IR card appears on the Detector tab by itself.</p>
-<p class="pk-p">Get the 863–928&nbsp;MHz standard V4 and Heltec&rsquo;s L76K GNSS module for GPS.</p><details class="alt"><summary><span class="alt-l">Alternative</span><span class="alt-n">Swap the V4 for a LilyGO T&#8209;Deck Plus</span></summary><div class="alt-b"><ul><li>Keyboard, GPS and LoRa built in</li><li>2.8&Prime; touch screen in a finished case</li><li>Earlier firmware for now (see above)</li></ul><p class="alt-g">Get the 915&nbsp;MHz version.</p><p class="alt-s"><span class="pill">Beta</span><span class="fdots" aria-hidden="true"><i class="d-all"></i><i class="d-lora"></i></span></p></div></details><div class="pills"><span class="pill">Most coverage</span></div><div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p><ul class="fchips f-all"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul><p class="flbl">LoRa radio adds</p><ul class="fchips f-lora"><li>Mesh radios</li><li>LoRa trackers</li><li>900 MHz jamming</li><li>Built-in Meshtastic messaging (Beta)</li></ul><p class="flbl">Sub-GHz radio adds</p><ul class="fchips f-sub"><li>Key fobs</li><li>Tire and 433 MHz sensors</li><li>Tripwires on door and window sensors</li><li>315 / 433 / 900 MHz activity and jamming</li><li>NFC tags and cards (T-Embed)</li><li>IR remotes (T-Embed)</li></ul></div></details><span class="fdots" role="img" aria-label="Every board's finds plus LoRa plus sub-GHz"><i class="d-all"></i><i class="d-lora"></i><i class="d-sub"></i></span></div></div>
+<p>Finished handheld with a sub-GHz radio, NFC and IR. Picks up tire sensors, key fobs, remotes and sub-GHz tripwires.</p>
+<p class="pk-p">No LoRa, so no texting on its own. Pair it with a LoRa board.</p><div class="pills"><span class="pill">Beta</span></div><div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p><ul class="fchips f-all"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul><p class="flbl">Sub-GHz radio adds</p><ul class="fchips f-sub"><li>Key fobs</li><li>Tire and 433 MHz sensors</li><li>Tripwires on door and window sensors</li><li>315 / 433 / 900 MHz activity and jamming</li><li>NFC tags and cards (T-Embed)</li><li>IR remotes (T-Embed)</li></ul></div></details><span class="fdots" role="img" aria-label="Every board's finds plus sub-GHz"><i class="d-all"></i><i class="d-sub"></i></span></div></div>
+<div class="pick"><div class="pk-l">Best DIY build</div><h3>Heltec V4 + GPS module</h3>
+<p>Our tested board and the cheapest full build: a bare V4 with Heltec&rsquo;s plug-in GPS, in a printed case (<a href="https://rockcatlabs.com/trail-dash/cases/DashDetector-V4-case-gps-coil-snapfit-v1.23a.3mf" download>3MF file</a>).</p>
+<p class="pk-p">Get the 863–928&nbsp;MHz standard V4 and the L76K GPS module.</p><details class="alt"><summary><span class="alt-l">Alternative</span><span class="alt-n">LilyGO T&#8209;Beam Supreme</span></summary><div class="alt-b"><ul><li>GPS built in</li><li>1.3&Prime; screen</li></ul><p class="alt-g">Get the 915&nbsp;MHz version.</p><p class="alt-s"><span class="pill">Beta</span><span class="fdots" aria-hidden="true"><i class="d-all"></i><i class="d-lora"></i></span></p></div></details><div class="pills"><span class="pill ok">Tested</span></div><div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p><ul class="fchips f-all"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul><p class="flbl">LoRa radio adds</p><ul class="fchips f-lora"><li>Mesh radios</li><li>LoRa trackers</li><li>900 MHz jamming</li><li>Built-in Meshtastic messaging (Beta)</li></ul></div></details><span class="fdots" role="img" aria-label="Every board's finds plus LoRa"><i class="d-all"></i><i class="d-lora"></i></span></div></div>
+<div class="pick"><div class="pk-l">Best combo</div><h3>Heltec V4 + LilyGO T&#8209;Embed CC1101</h3>
+<p>The V4 covers Bluetooth, Wi&#8209;Fi, GPS and texting. The T&#8209;Embed adds sub-GHz, NFC and IR; its controls show up on the Detector tab.</p>
+<p class="pk-p">Get the 863–928&nbsp;MHz standard V4 and the L76K GPS module.</p><details class="alt"><summary><span class="alt-l">Alternative</span><span class="alt-n">Swap the V4 for a LilyGO T&#8209;Deck Plus</span></summary><div class="alt-b"><ul><li>Keyboard, GPS and LoRa built in</li><li>Older firmware for now</li></ul><p class="alt-g">Get the 915&nbsp;MHz version.</p><p class="alt-s"><span class="pill">Beta</span><span class="fdots" aria-hidden="true"><i class="d-all"></i><i class="d-lora"></i></span></p></div></details><div class="pills"><span class="pill">Most coverage</span></div><div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p><ul class="fchips f-all"><li>Trackers that follow you</li><li>Drones and hidden cameras</li><li>Wi-Fi attacks and jamming</li><li>Card skimmers</li><li>Police and surveillance gear</li><li>Camp watch</li><li>SOS and off-grid messages via Meshtastic</li><li>Updates from your phone</li></ul><p class="flbl">LoRa radio adds</p><ul class="fchips f-lora"><li>Mesh radios</li><li>LoRa trackers</li><li>900 MHz jamming</li><li>Built-in Meshtastic messaging (Beta)</li></ul><p class="flbl">Sub-GHz radio adds</p><ul class="fchips f-sub"><li>Key fobs</li><li>Tire and 433 MHz sensors</li><li>Tripwires on door and window sensors</li><li>315 / 433 / 900 MHz activity and jamming</li><li>NFC tags and cards (T-Embed)</li><li>IR remotes (T-Embed)</li></ul></div></details><span class="fdots" role="img" aria-label="Every board's finds plus LoRa plus sub-GHz"><i class="d-all"></i><i class="d-lora"></i><i class="d-sub"></i></span></div></div>
 </div></div>
 
 </section>
@@ -341,14 +341,14 @@ footer.band{padding-top:28px;padding-bottom:28px}
     <div class="eyebrow">Step 1 of 3</div>
     <h2>Pick your board</h2>
     <dl class="facts">
-      <div><dt>Compatibility</dt><dd>Dash Detector runs on <b>ESP32-S3</b> boards, which have the memory it needs, including room for a second phone. Standard ESP32, C3 and C5 boards are not supported. When buying, search “ESP32-S3” with the board name. We list the boards we&rsquo;ve built for and are testing now; more will come back as they pass real-world testing.</dd></div>
-      <div><dt>Radio version</dt><dd>LoRa boards are sold in several frequency versions. Each card lists the one to order.</dd></div>
-      <div><dt>Coverage</dt><dd>Select <b>What it finds</b> on any card to see that board’s detection coverage.</dd></div>
+      <div><dt>Compatibility</dt><dd>Needs an <b>ESP32-S3</b> board (plain ESP32, C3 and C5 won&rsquo;t work). We list only the boards we&rsquo;re testing; more will be added after real-world testing.</dd></div>
+      <div><dt>Radio version</dt><dd>LoRa boards come in several frequencies. Each card says which to buy.</dd></div>
+      <div><dt>Coverage</dt><dd>Tap <b>What it finds</b> on a card to see what it detects.</dd></div>
     </dl>
     <div class="legend" aria-hidden="true"><span><i style="border:1px solid #D9D4CC;background:#fff"></i>Every board</span><span><i style="background:#F3E6CF;border-color:#D8C6AA"></i>Added by LoRa boards</span><span><i style="background:#E3EBDD;border-color:#BFCFB5"></i>Added by sub-GHz boards</span></div>
     <div class="finder" id="finder" hidden>
       <button class="btn2" id="findBtn" type="button">Find my board</button>
-      <p>Not sure which board you have? Plug it in with a USB data cable and let the page find it.</p>
+      <p>Not sure which board you have? Plug it in and let the page check.</p>
       <p id="findMsg" role="status" aria-live="polite"></p>
     </div>
     <div id="families"></div>
@@ -364,30 +364,30 @@ footer.band{padding-top:28px;padding-bottom:28px}
       <div id="extras"></div>
       <h3 class="minor2">Tips</h3>
       <ol class="how">
-        <li>Use a USB <strong>data</strong> cable. Some cables only charge.</li>
-        <li>When asked, choose the port that appears when you plug the board in (often “USB JTAG/serial” or “CP210x”).</li>
-        <li>Choose <strong>erase</strong> for a first install. Leave it off when updating to keep your settings.</li>
-        <li>When it finishes, the board restarts and starts listening. There is nothing to set up.</li>
+        <li>Use a USB <strong>data</strong> cable (some only charge).</li>
+        <li>Pick the port that appears when you plug in (often “USB JTAG/serial” or “CP210x”).</li>
+        <li>First install: choose <strong>erase</strong>. Updates: leave it off to keep your settings.</li>
+        <li>When done, the board restarts and starts listening. Nothing to set up.</li>
       </ol>
     </div>
     <div class="col" id="pair">
       <div class="eyebrow">Step 3 of 3</div>
       <h2>Pair your phone</h2>
       <div id="pairbtn" hidden>
-      <p class="pick" style="margin:6px 0 10px"><strong>First, on the <span id="pbname">board</span>:</strong> it only opens pairing when you ask, so it isn't always waiting for a phone.</p>
+      <p class="pick" style="margin:6px 0 10px"><strong>First, on the <span id="pbname">board</span>:</strong> it only accepts a phone when you ask.</p>
       <ol class="pair">
-      <li><b>A</b><div>After installing, the screen shows the controls. <span data-t="tap the button twice" data-h="hold the button for 1 second" data-k="press the knob" data-up="1">Tap the button twice</span> for OK.</div></li>
-      <li><b>B</b><div>It shows <strong>No phone paired yet · Menu &gt; Pair a phone</strong>. <span data-t="tap twice" data-h="hold it for 1 second" data-k="press the knob" data-up="1">Tap twice</span> again.</div></li>
-      <li><b>C</b><div><span data-t="tap until you reach" data-k="turn the knob to" data-up="1">Tap until you reach</span> the <strong>Menu</strong> icon, <span data-t="tap twice" data-h="hold for 1 second" data-k="press the knob">tap twice</span>, and pick <strong>Pair a phone</strong>. Pairing stays open for 2 minutes and shows a 6-digit code.</div></li>
+      <li><b>A</b><div>The screen shows the controls. <span data-t="tap the button twice" data-h="hold the button for 1 second" data-k="press the knob" data-up="1">Tap the button twice</span> for OK.</div></li>
+      <li><b>B</b><div>At <strong>No phone paired yet</strong>, <span data-t="tap twice" data-h="hold it for 1 second" data-k="press the knob" data-up="0">tap twice</span> again.</div></li>
+      <li><b>C</b><div><span data-t="tap until you reach" data-k="turn the knob to" data-up="1">Tap until you reach</span> the <strong>Menu</strong> icon, <span data-t="tap twice" data-h="hold for 1 second" data-k="press the knob">tap twice</span>, and pick <strong>Pair a phone</strong>. It shows a 6-digit code for 2 minutes.</div></li>
       </ol>
       <p class="pick" style="margin:0 0 10px">Then in Trail Dash:</p>
       </div>
       <ol class="pair">
-      <li><b>1</b><div>In Trail Dash, open <strong>⋮ Settings → Dash Detector</strong> (or the welcome step <strong>Have a Dash Detector?</strong>).</div></li>
-      <li><b>2</b><div>Tap your Dash Detector under <strong>Your detectors</strong>.<span class="pb-pin" hidden> When your phone asks for a <strong>PIN</strong>, type the 6-digit code on the board's screen.</span> It then has its own <strong>Detector</strong> tab.</div></li>
+      <li><b>1</b><div>Open <strong>⋮ Settings → Dash Detector</strong>.</div></li>
+      <li><b>2</b><div>Tap your detector under <strong>Your detectors</strong>.<span class="pb-pin" hidden> When asked for a <strong>PIN</strong>, type the code on the board&rsquo;s screen.</span> It gets its own <strong>Detector</strong> tab.</div></li>
     </ol>
-      <p class="pick">The first phone to pair owns it. It reconnects by itself after that. Trouble? See <a href="#fix">Fixes</a>.</p>
-      <p class="more">Next: <a href="https://rockcatlabs.com/detector.html#use">how to use the Dash Detector</a> and its features in Trail Dash.</p>
+      <p class="pick">The first phone to pair owns it and reconnects by itself. Trouble? See <a href="#fix">Fixes</a>.</p>
+      <p class="more">Next: <a href="https://rockcatlabs.com/detector.html#use">using the Dash Detector</a>.</p>
     </div>
   </div>
 </section>
@@ -398,20 +398,20 @@ footer.band{padding-top:28px;padding-bottom:28px}
       <div id="fix">
         <h3 class="minor">Fixes</h3>
         <div class="fixgrid">
-        <details><summary>The Install button is gray</summary><p>Use Chrome or Edge on a computer. Phones, Safari and Firefox can't install firmware.</p></details>
-        <details><summary>No port shows up</summary><p><strong>Heltec V4 or touch kit:</strong> unplug it, hold <strong>PRG</strong>, plug in the USB cable, wait 2 seconds, then release PRG and press Install. Press <strong>RST</strong> when it finishes.</p><p>Otherwise, try another USB data cable or port. On Windows, the Heltec V3 needs the CP210x driver.</p></details>
-        <details><summary>Stuck at “Connecting”</summary><p>Hold <strong>BOOT</strong> (<strong>PRG</strong> on Heltec boards), tap <strong>RST</strong>, release BOOT, then press Install again.</p></details>
-        <details><summary>Heltec V4 touch kit: blank screen after installing</summary><p>A new kit may need two installs. Press <strong>Find my board</strong> again (the detector now names the kit), then install once more.</p></details>
-        <details><summary>Find my board can't tell which board it is</summary><p>A board that hasn't run Dash Detector yet can't name itself. Check the model printed on the board and pick it from the list.</p></details>
+        <details><summary>The Install button is gray</summary><p>Use Chrome or Edge on a computer.</p></details>
+        <details><summary>No port shows up</summary><p><strong>Heltec V4 or touch kit:</strong> unplug, hold <strong>PRG</strong>, plug in, wait 2 seconds, release PRG and press Install. Press <strong>RST</strong> when done.</p><p>Otherwise try another data cable or port. Heltec V3 on Windows: install the CP210x driver.</p></details>
+        <details><summary>Stuck at “Connecting”</summary><p>Hold <strong>BOOT</strong> (<strong>PRG</strong> on Heltec boards), tap <strong>RST</strong>, release BOOT and press Install again.</p></details>
+        <details><summary>Heltec V4 touch kit: blank screen after installing</summary><p>A new kit may need two installs. Press <strong>Find my board</strong> again, then install once more.</p></details>
+        <details><summary>Find my board can't tell which board it is</summary><p>A new board can&rsquo;t name itself yet. Check the model printed on it and pick it from the list.</p></details>
         <details><summary>The app says “Paired with another phone”</summary><p>Forget the detector on that phone, or turn the detector off and on and, within 1 minute, hold its button for 5 seconds. Then pair again: Menu &gt; Pair a phone.</p></details>
-        <details><summary>The app can't find the detector</summary><p>Turn on Bluetooth and stay close. Then unplug the detector and plug it back in.</p></details>
+        <details><summary>The app can't find the detector</summary><p>Turn on Bluetooth, stay close, then unplug and replug the detector.</p></details>
         <details><summary>The screen is dark</summary><p>Tap the button to wake it.</p></details>
-        <details><summary>What Tested, Beta and Coming soon mean</summary><p><strong>Tested</strong>: confirmed on real hardware. <strong>Beta</strong>: built from the maker's published pins, not yet confirmed. <strong>Coming soon</strong>: not built yet.</p></details>
+        <details><summary>What Tested, Beta and Coming soon mean</summary><p><strong>Tested</strong>: confirmed on real hardware. <strong>Beta</strong>: built, not yet confirmed. <strong>Coming soon</strong>: not built yet.</p></details>
         </div>
       </div>
       <div class="stack">
-        <article class="info" id="privacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><h3>Privacy</h3><p>Finds stay on the detector and your phone, and this page uploads nothing. One owner phone, an encrypted link and signed updates. <a href="https://rockcatlabs.com/privacy.html">Privacy policy</a></p></article>
-        <article class="info" id="responsible"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><h3>Use responsibly</h3><p>The detector can't find everything and isn't an emergency service. Follow local radio laws.</p></article>
+        <article class="info" id="privacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><h3>Privacy</h3><p>Finds stay on the detector and your phone; this page uploads nothing. One owner phone, encrypted link, signed updates. <a href="https://rockcatlabs.com/privacy.html">Privacy policy</a></p></article>
+        <article class="info" id="responsible"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><h3>Use responsibly</h3><p>It can&rsquo;t catch everything and isn&rsquo;t an emergency service. Follow local radio laws.</p></article>
         <article class="info" id="contact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><h3>Contact</h3><p>Email <a href="mailto:support@rockcatlabs.com">support@rockcatlabs.com</a> with your board and firmware version.</p></article>
       </div>
     </div>
@@ -435,9 +435,9 @@ footer.band{padding-top:28px;padding-bottom:28px}
   // 2026-11-30: the T-Embed CC1101 is recommended when offline messaging isn't a priority). Shown only once the board is built and live.
   // adds: what the board adds in Trail Dash on top of the standard features every board has (owner, 2026-11-30 1:48 AM: tier the features).
   const FEATURED = {
-    heltec_v4: { tag: "Recommended · add a GNSS (GPS) module", why: "With its plug-and-play GNSS (GPS) module: status screen, LoRa radio and its own position. Every feature, including offline texting.",
+    heltec_v4: { tag: "Recommended · add a GNSS (GPS) module", why: "With the plug-in GPS module: every feature, including offline texting.",
       adds: ["LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"] },
-    tembed_cc1101: { tag: "Recommended · broadest scanning, no offline texting", why: "A ready-made handheld with the broadest scanning. It hears 900 MHz but can't send, so no offline texting or Meshtastic alerts.",
+    tembed_cc1101: { tag: "Recommended · broadest scanning, no offline texting", why: "Ready-made handheld with the widest scanning. No LoRa, so no offline texting.",
       adds: ["Key fobs, tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 / 900 MHz activity and jamming"] }
   };
   // What each board finds, shown in a dropdown under its card (owner, 2026-12-01 5:04 AM: replaces the "What each board finds" section;
@@ -461,7 +461,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
         <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span><span class="s">${esc(b.model)} · ${esc(b.screen)}</span>${band(b.id) ? `<span class="radio">${esc(band(b.id))}</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}</span>
         <span class="tags"><span class="tag t-rec">${esc(FEATURED[b.id].tag)}</span><span class="tag ${cls}">${t}</span></span></button>${finds(b)}</div>`;
     }).join("");
-    fams.innerHTML = (feat ? `<section class="fam feat"><h3>Recommended</h3><p class="recnote">A <b>Heltec V4 with a plug-and-play GNSS (GPS) module</b>, or the <b>LilyGO T-Embed CC1101</b> for the broadest scanning, minus offline texting.</p><div class="grid">${feat}</div></section>` : "") + data.families.map(f => {
+    fams.innerHTML = (feat ? `<section class="fam feat"><h3>Recommended</h3><p class="recnote">A <b>Heltec V4 with the GPS module</b>, or the <b>LilyGO T-Embed CC1101</b> for the widest scanning (no texting).</p><div class="grid">${feat}</div></section>` : "") + data.families.map(f => {
       const bs = data.boards.filter(b => b.family === f.id && !FEATURED[b.id]);
       if (!bs.length) return "";
       return `<section class="fam"><h3>${esc(f.name)}</h3><div class="grid">${bs.map(b => {
@@ -529,7 +529,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
   };
   // LilyGO boards come in several radio versions; the firmware listens on the US 902-928 MHz band with an SX1262 (owner, 2026-11-30 8:24 PM)
   // phones: drop the "Multiple versions available." lead-in so board cards stay short (owner, 2026-12-03 15:25)
-  const band = id => { const t = ((extras.boards || {})[id] || {}).band || ""; return matchMedia("(max-width:560px)").matches ? t.replace(/^Multiple versions available\.\s*/, "") : t; };
+  const band = id => { const t = ((extras.boards || {})[id] || {}).band || ""; return t.replace(/^Multiple versions available\.\s*/, ""); }; // trimmed everywhere (owner 2026-12-05 10:49 "trim the wording a ton")
   const hasCase = id => (((extras.boards || {})[id] || {}).cases || []).some(c => (c.files || []).some(f => f.url));
   const anyAffiliate = () => Object.values(extras.boards || {}).some(b => amazonUrl(b.amazon));
   const showExtras = () => {
@@ -553,7 +553,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
     // Stock Meshtastic: link out to Meshtastic's own flasher (it can't preselect a board for stable releases, so name the entry to pick)
     const mesh = (x.mesh ? `<p><span class="lbl">Stock Meshtastic®:</span>Use the <a href="https://flasher.meshtastic.org/" target="_blank" rel="noopener">Meshtastic Web Flasher</a> and choose “${esc(x.mesh)}”.</p>` : "");
     // Stock MeshCore (APP hand-off claude/stock-meshcore-handoff.md, 2026-12-04): link out to MeshCore's own flasher, Companion (Bluetooth) only
-    const mcore = (x.meshcore ? `<p><span class="lbl">Stock MeshCore (Companion, Bluetooth):</span>Use the <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">MeshCore Web Flasher</a>, pick your board and choose “Companion Bluetooth”.</p>` : "");
+    const mcore = (x.meshcore ? `<p><span class="lbl">Stock MeshCore (Companion, Bluetooth):</span>Use the <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">MeshCore Web Flasher</a>, pick your board, then “Companion Bluetooth”.</p>` : "");
     // Boards that may need install (download) mode by hand: shown first, as a highlighted tip (owner, 2026-12-01 5:20 PM)
     el.innerHTML = `<div class="extras">${x.boot ? `<p class="note"><strong>Install mode.</strong> ${esc(x.boot)}</p>` : ""}${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}${x.band ? `<p><span class="lbl">Version:</span>${esc(x.band)}</p>` : ""}${link}${mesh}${mcore}${cs}</div>`;
   };
@@ -614,7 +614,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
   const findBoard = async () => {
     let port;
     try { port = await navigator.serial.requestPort(); }
-    catch { findMsg("No port picked. Plug the board in, then try again and choose it from the list."); return; }
+    catch { findMsg("No port picked. Plug the board in and try again."); return; }
     const info = port.getInfo ? port.getInfo() : {};
     findMsg("Checking the board…");
     let said = await askBoard(port);
@@ -643,13 +643,13 @@ footer.band{padding-top:28px;padding-bottom:28px}
       findMsg(`Found it: ${b.name}. When you click Install, choose the same port again.`);
       choose(b.id);
     } else if (ids.length > 1) {
-      findMsg(`It's one of the ${ids.length} boards outlined below. Check the model printed on your board and pick it.`);
+      findMsg(`It's one of the ${ids.length} boards outlined below. Check the model printed on it and pick it.`);
       ids.forEach(id => document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.classList.add("maybe"));
       document.querySelector(".card.maybe")?.scrollIntoView({ block: "center" });
     } else {
       findMsg(info.usbVendorId == null
-        ? "That port doesn't report a USB ID, so the page can't tell which board it is. Pick yours below."
-        : `This board isn't one the page knows yet (USB ${key}). Pick yours below, or ask at support@rockcatlabs.com.`);
+        ? "The page can't tell which board this is. Pick yours below."
+        : `The page doesn't know this board (USB ${key}). Pick yours below or email support@rockcatlabs.com.`);
     }
   };
   document.getElementById("findBtn").addEventListener("click", findBoard);
@@ -675,7 +675,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
     document.getElementById("meta").textContent = live
       ? `Latest Dash Detector firmware. Ready for ${n === 1 ? "one board" : n + " boards"}; more are on the way.`
       : `Latest Dash Detector firmware. ${n} of ${d.boards.length} boards ready to install; more are on the way.`;
-    document.getElementById("foot").textContent = `Latest Dash Detector firmware. Installs in your browser with ESP Web Tools; nothing is uploaded.`;
+    document.getElementById("foot").textContent = `Latest Dash Detector firmware. Installs in your browser; nothing is uploaded.`;
     render();
   }).catch(() => { document.getElementById("meta").textContent = "Couldn't load the board list (boards.json)."; });
 }
