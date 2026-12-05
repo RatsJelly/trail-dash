@@ -494,7 +494,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
   // One-button boards open pairing only from the board's Menu > Pair a phone, from Dash Detector firmware 0.0.17b
   // (APP hand-off claude/pair-window-handoff.md, 2026-12-04). Shown only when this board's published firmware is 0.0.17b or newer.
   function pairFor(b) {
-    const ONEBTN = {heltec_v4: 0, heltec_v3: 0, tbeam_supreme: 0, tembed_cc1101: 1};
+    const ONEBTN = {heltec_v4: 0, heltec_v4r8: 0, heltec_v3: 0, tbeam_supreme: 0, tembed_cc1101: 1};
     const vk = v => { v = String(v || "").trim(); return [/b$/.test(v) ? 1 : 0, ...(v.match(/\d+/g) || []).map(Number)]; };
     const vge = (x, y) => { x = vk(x); y = vk(y); for (let i = 0; i < Math.max(x.length, y.length); i++) { const p = x[i] || 0, q = y[i] || 0; if (p !== q) return p > q; } return true; };
     const box = document.getElementById("pairbtn"), pin = document.querySelector(".pb-pin");

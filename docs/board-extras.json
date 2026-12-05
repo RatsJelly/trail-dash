@@ -3,6 +3,8 @@
   "liveBoards": [
     "heltec_v4",
     "heltec_v4_tft",
+    "heltec_v4r8",
+    "heltec_v4r8_tft",
     "heltec_v3",
     "tbeam_supreme",
     "vision_t190",
@@ -23,7 +25,9 @@
       "tdeckplus",
       "tembed_cc1101",
       "tbeam_1w",
-      "tlora_pager"
+      "tlora_pager",
+      "heltec_v4r8",
+      "heltec_v4r8_tft"
     ],
     "10c4:ea60": [
       "heltec_v3"
@@ -145,6 +149,26 @@
     },
     "tbeam_1w": {
       "mesh": "LilyGo T-Beam 1W"
+    },
+    "heltec_v4r8": {
+      "link": {
+        "label": "Heltec WiFi LoRa 32 V4-R8 (heltec.org). It has its own install: pick this card, not the standard V4",
+        "url": "https://heltec.org/project/wifi-lora-32-v4/"
+      },
+      "band": "Multiple versions available. Get the 863–928 MHz V4-R8.",
+      "mesh": "Heltec LoRa32 V4-R8",
+      "meshcore": true,
+      "boot": "Not detected when you press Install? Put it in install mode: unplug it, hold PRG (the button that isn't RST), plug in the USB cable, wait 2 seconds, then release PRG and press Install. When the install finishes, press RST."
+    },
+    "heltec_v4r8_tft": {
+      "link": {
+        "label": "Heltec WiFi LoRa 32 Expansion Kit with the V4-R8 (heltec.org). It has its own install: pick this card, not the standard touch kit",
+        "url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-expansion-kit/usage-guide"
+      },
+      "note": "A new kit may need two installs. If the screen stays blank after the first, press Find my board again (the detector now names the kit) and install once more.",
+      "band": "Multiple versions available. Get the 863–928 MHz kit with the V4-R8.",
+      "meshcore": true,
+      "boot": "Not detected when you press Install? Put it in install mode: unplug it, hold PRG (the button that isn't RST), plug in the USB cable, wait 2 seconds, then release PRG and press Install. When the install finishes, press RST."
     }
   },
   "caseNote": "Every case is a two-part snap fit (base and top, no screws or supports), printed and fitted on the Heltec V4. The top prints upside down."
