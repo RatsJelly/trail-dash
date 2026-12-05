@@ -459,7 +459,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
   const loadFw = () => Promise.all(data.boards.filter(b => b.available && b.status !== "planned").map(b =>
     fetch("manifest/" + encodeURIComponent(b.id) + ".json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(m => { if (m && m.version) FWV[b.id] = String(m.version); }).catch(() => {})
   )).then(() => { render(); if (picked) { const b = data.boards.find(x => x.id === picked); if (b) { const il = document.getElementById("installsLine"); if (il) il.innerHTML = installsText(b); } } });
-  const installsText = b => `The button installs <strong>Dash Detector firmware${FWV[b.id] ? " " + esc(FWV[b.id]) : ""}</strong> made for the <strong>${esc(b.name)}</strong>.`;
+  const installsText = b => `Installs <strong>Dash Detector firmware${FWV[b.id] ? " " + esc(FWV[b.id]) : ""}</strong>`;  // owner's wording 2026-12-05
   const render = () => {
     const fams = document.getElementById("families");
     const feat = data.boards.filter(b => FEATURED[b.id]).map(b => {
