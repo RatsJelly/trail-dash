@@ -416,7 +416,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
 </section>
 </main>
 <footer class="band"><div class="wrap"><div class="row"><a class="brand" href="https://rockcatlabs.com/"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><a href="mailto:support@rockcatlabs.com">support@rockcatlabs.com</a><a href="https://github.com/RatsJelly/trail-dash">GitHub</a><a href="https://rockcatlabs.com/detector.html#use">How to use</a><a href="https://rockcatlabs.com/privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div>
-<p id="foot">Dash Detector firmware. Installs with ESP Web Tools in your browser; nothing is uploaded anywhere.</p><p class="tm">Meshtastic® is a registered trademark of Meshtastic LLC. Rockcat Labs is not affiliated with or endorsed by Meshtastic.</p><p id="aff" hidden>As an Amazon Associate, Rockcat Labs earns from qualifying purchases.</p></div></footer>
+<p id="foot">Dash Detector firmware. Installs with ESP Web Tools in your browser; nothing is uploaded anywhere.</p><p class="tm">Meshtastic® is a registered trademark of Meshtastic LLC. Rockcat Labs is not affiliated with or endorsed by Meshtastic.</p><p class="tm">MeshCore is free software under the MIT licence. Trail Dash only links to it.</p><p id="aff" hidden>As an Amazon Associate, Rockcat Labs earns from qualifying purchases.</p></div></footer>
 
 <script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
 <script>
@@ -549,8 +549,10 @@ footer.band{padding-top:28px;padding-bottom:28px}
     }
     // Stock Meshtastic: link out to Meshtastic's own flasher (it can't preselect a board for stable releases, so name the entry to pick)
     const mesh = (x.mesh ? `<p><span class="lbl">Stock Meshtastic®:</span>Use the <a href="https://flasher.meshtastic.org/" target="_blank" rel="noopener">Meshtastic Web Flasher</a> and choose “${esc(x.mesh)}”.</p>` : "");
+    // Stock MeshCore (APP hand-off claude/stock-meshcore-handoff.md, 2026-12-04): link out to MeshCore's own flasher, Companion (Bluetooth) only
+    const mcore = (x.meshcore ? `<p><span class="lbl">Stock MeshCore (Companion, Bluetooth):</span>Use the <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">MeshCore Web Flasher</a>, pick your board and choose “Companion Bluetooth”.</p>` : "");
     // Boards that may need install (download) mode by hand: shown first, as a highlighted tip (owner, 2026-12-01 5:20 PM)
-    el.innerHTML = `<div class="extras">${x.boot ? `<p class="note"><strong>Install mode.</strong> ${esc(x.boot)}</p>` : ""}${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}${x.band ? `<p><span class="lbl">Version:</span>${esc(x.band)}</p>` : ""}${link}${mesh}${cs}</div>`;
+    el.innerHTML = `<div class="extras">${x.boot ? `<p class="note"><strong>Install mode.</strong> ${esc(x.boot)}</p>` : ""}${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}${x.band ? `<p><span class="lbl">Version:</span>${esc(x.band)}</p>` : ""}${link}${mesh}${mcore}${cs}</div>`;
   };
 
   const choose = id => {
