@@ -373,9 +373,9 @@ footer.band{padding-top:28px;padding-bottom:28px}
       <div id="pairbtn" hidden>
       <p class="pick" style="margin:6px 0 10px"><strong>First, on the <span id="pbname">board</span>:</strong> it only opens pairing when you ask, so it isn't always waiting for a phone.</p>
       <ol class="pair">
-      <li><b>A</b><div>After installing, the screen shows the controls. <span data-t="tap the button twice" data-k="press the knob" data-up="1">Tap the button twice</span> for OK.</div></li>
-      <li><b>B</b><div>It shows <strong>No phone paired yet · Menu &gt; Pair a phone</strong>. <span data-t="tap twice" data-k="press the knob" data-up="1">Tap twice</span> again.</div></li>
-      <li><b>C</b><div><span data-t="tap until you reach" data-k="turn the knob to" data-up="1">Tap until you reach</span> the <strong>Menu</strong> icon, <span data-t="tap twice" data-k="press the knob">tap twice</span>, and pick <strong>Pair a phone</strong>. Pairing stays open for 2 minutes and shows a 6-digit code.</div></li>
+      <li><b>A</b><div>After installing, the screen shows the controls. <span data-t="tap the button twice" data-h="hold the button for 1 second" data-k="press the knob" data-up="1">Tap the button twice</span> for OK.</div></li>
+      <li><b>B</b><div>It shows <strong>No phone paired yet · Menu &gt; Pair a phone</strong>. <span data-t="tap twice" data-h="hold it for 1 second" data-k="press the knob" data-up="1">Tap twice</span> again.</div></li>
+      <li><b>C</b><div><span data-t="tap until you reach" data-k="turn the knob to" data-up="1">Tap until you reach</span> the <strong>Menu</strong> icon, <span data-t="tap twice" data-h="hold for 1 second" data-k="press the knob">tap twice</span>, and pick <strong>Pair a phone</strong>. Pairing stays open for 2 minutes and shows a 6-digit code.</div></li>
       </ol>
       <p class="pick" style="margin:0 0 10px">Then in Trail Dash:</p>
       </div>
@@ -402,7 +402,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
         <details><summary>Find my board can't tell which board it is</summary><p>A board that hasn't run Dash Detector yet can't name itself. Check the model printed on the board and pick it from the list.</p></details>
         <details><summary>The app says “Paired with another phone”</summary><p>Forget the detector on that phone, or hold its button for 10 seconds within 2 minutes of turning it on.</p></details>
         <details><summary>The app can't find the detector</summary><p>Turn on Bluetooth and stay close. Then unplug the detector and plug it back in.</p></details>
-        <details><summary>The screen is dark</summary><p>Press the button. If it stays dark, hold the button for 1 second.</p></details>
+        <details><summary>The screen is dark</summary><p>Tap the button to wake it.</p></details>
         <details><summary>What Tested, Beta and Coming soon mean</summary><p><strong>Tested</strong>: confirmed on real hardware. <strong>Beta</strong>: built from the maker's published pins, not yet confirmed. <strong>Coming soon</strong>: not built yet.</p></details>
         </div>
       </div>
@@ -500,9 +500,11 @@ footer.band{padding-top:28px;padding-bottom:28px}
     if (!(b.id in ONEBTN)) return;
     fetch("manifest/" + encodeURIComponent(b.id) + ".json", {cache: "no-store"}).then(r => r.json()).then(m => {
       if (!vge(m.version, "0.0.17b")) return;
+      // from 0.0.19b a one-button board selects with Hold 1 s (Tap x2 is Back): FLSH hand-off claude/pair-hold-1s-handoff.md, 2026-12-04
+      const hold = vge(m.version, "0.0.19b");
       document.getElementById("pbname").textContent = b.name;
       const knob = ONEBTN[b.id] === 1, cap = (t, up) => up ? t[0].toUpperCase() + t.slice(1) : t;
-      document.querySelectorAll("#pairbtn [data-t]").forEach(e => e.textContent = cap(knob ? e.dataset.k : e.dataset.t, e.dataset.up === "1"));
+      document.querySelectorAll("#pairbtn [data-t]").forEach(e => e.textContent = cap(knob ? e.dataset.k : (hold && e.dataset.h) || e.dataset.t, e.dataset.up === "1"));
       show(true);
     }).catch(() => {});
   }
