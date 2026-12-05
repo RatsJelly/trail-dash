@@ -38,7 +38,7 @@
   "boards": {
     "heltec_v4": {
       "link": {
-        "label": "Heltec WiFi LoRa 32 V4 (heltec.org). Get the standard V4, not the V4-R8",
+        "label": "Heltec WiFi LoRa 32 V4 (heltec.org). Have a V4-R8? Pick its own card",
         "url": "https://heltec.org/project/wifi-lora-32-v4/"
       },
       "amazon": {
@@ -158,7 +158,8 @@
       "band": "Multiple versions available. Get the 863–928 MHz V4-R8.",
       "mesh": "Heltec LoRa32 V4-R8",
       "meshcore": true,
-      "boot": "Not found? Unplug, hold PRG (not RST), plug in, wait 2 seconds, release PRG and press Install. Press RST when done."
+      "boot": "Not found? Unplug, hold PRG (not RST), plug in, wait 2 seconds, release PRG and press Install. Press RST when done.",
+      "family": "lora"
     },
     "heltec_v4r8_tft": {
       "link": {
@@ -168,7 +169,8 @@
       "note": "A new kit may need two installs. If the screen stays blank, press Find my board again and reinstall.",
       "band": "Multiple versions available. Get the 863–928 MHz kit with the V4-R8.",
       "meshcore": true,
-      "boot": "Not found? Unplug, hold PRG (not RST), plug in, wait 2 seconds, release PRG and press Install. Press RST when done."
+      "boot": "Not found? Unplug, hold PRG (not RST), plug in, wait 2 seconds, release PRG and press Install. Press RST when done.",
+      "family": "lora"
     }
   },
   "caseNote": "Two-part snap fit, no screws or supports, fitted on the Heltec V4. Print the top upside down."
