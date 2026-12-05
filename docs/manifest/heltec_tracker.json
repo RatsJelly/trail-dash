@@ -1,6 +1,6 @@
 {
-  "name": "Trail Dash Detector (Heltec Wireless Tracker)",
-  "version": "2.29",
+  "name": "Dash Detector (Heltec Wireless Tracker)",
+  "version": "2.62a",
   "new_install_prompt_erase": true,
   "builds": [
     {
@@ -17,5 +17,5 @@
   "chip": "ESP32-S3",
   "flash": 8388608,
   "size": 8388608,
-  "sha256": "094b451f37fdba918c47a4417c4a1c3f88235924c937ab008387a9dcf3dd8bd0"
+  "sha256": "71b527d6e08c3d4e7a937a49d93f0a5cf87c37acf28411ca21b751ba9dc1d646"
 }

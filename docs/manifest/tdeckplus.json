@@ -1,6 +1,6 @@
 {
-  "name": "Trail Dash Detector (LilyGO T-Deck Plus)",
-  "version": "2.29",
+  "name": "Dash Detector (LilyGO T-Deck Plus)",
+  "version": "2.62a",
   "new_install_prompt_erase": true,
   "builds": [
     {
@@ -17,5 +17,5 @@
   "chip": "ESP32-S3",
   "flash": 4194304,
   "size": 4194304,
-  "sha256": "3eae68aa0e6d5b696e96e3cdc43335128a6d57181cca995e5f7f4990cbbd26e1"
+  "sha256": "3dc2abc6460eb4e1a177816a522b49ca15be0b4a62f23cdc3c054c34e87023ca"
 }
