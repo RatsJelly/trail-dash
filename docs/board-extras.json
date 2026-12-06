@@ -52,7 +52,7 @@
           "files": [
             {
               "type": "3MF",
-              "url": "cases/DashDetector-V4-case-coil-snapfit-v1.4a.3mf"
+              "url": "cases/DashDetector-V4-case-coil-snapfit-v0.0.2b.3mf"
             }
           ],
           "gps": "No",
@@ -61,11 +61,11 @@
         },
         {
           "name": "GPS",
-          "description": "GPS module under the board.",
+          "description": "L76K GPS under the board.",
           "files": [
             {
               "type": "3MF",
-              "url": "cases/DashDetector-V4-case-gps-coil-snapfit-v1.23a.3mf"
+              "url": "cases/DashDetector-V4-case-gps-coil-snapfit-v0.0.2b.3mf"
             }
           ],
           "gps": "Yes",
@@ -74,11 +74,11 @@
         },
         {
           "name": "1100 mAh",
-          "description": "Fits an LP102540 LiPo (9.5 × 25 × 40 mm).",
+          "description": "Fits an LP102540 LiPo (10 × 25 × 40 mm).",
           "files": [
             {
               "type": "3MF",
-              "url": "cases/DashDetector-V4-case-1100mAh-GPS-snapfit-v1.11a.3mf"
+              "url": "cases/DashDetector-V4-case-1100mAh-GPS-snapfit-v0.0.2b.3mf"
             }
           ],
           "gps": "Yes",
@@ -87,11 +87,11 @@
         },
         {
           "name": "3000 mAh",
-          "description": "Fits an LP103665 LiPo (9.6 × 36 × 63 mm).",
+          "description": "Fits an LP103665 LiPo (about 63 × 36 × 10 mm).",
           "files": [
             {
               "type": "3MF",
-              "url": "cases/DashDetector-V4-case-3000mAh-GPS-snapfit-v1.4a.3mf"
+              "url": "cases/DashDetector-V4-case-3000mAh-GPS-snapfit-v0.0.5b.3mf"
             }
           ],
           "gps": "Yes",
