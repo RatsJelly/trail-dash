@@ -686,7 +686,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
     el.querySelector(".tx").onclick = () => el.classList.remove("show");
     const pa = el.querySelector(".ta"); if (pa) pa.onclick = () => el.classList.remove("show");
     requestAnimationFrame(() => el.classList.add("show"));
-    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 12000);
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 6000);   // goes away by itself after 6 s (owner 2026-12-05 7:34 PM "make sure the toast for the install goes away after a certain amount of time")
   };
   const instMsg = t => { const e = document.getElementById("instMsg"); if (e) e.textContent = t; };
   const manifestFor = async (id, update) => {
