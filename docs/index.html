@@ -113,6 +113,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}details p,details ul{colo
 .card .radio{font-size:12.5px;color:var(--ink);font-weight:500;margin-top:4px;line-height:1.4}
 .card .note{font-size:13px;font-weight:500;line-height:1.45;color:#3A2E22;background:#F3E6CF;border-radius:6px;padding:7px 10px;margin-top:6px}
 .extras .note{font-weight:600;color:#3A2E22;background:#F3E6CF;border-radius:8px;padding:8px 10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);z-index:100000;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(560px,calc(100vw - 24px));padding:10px 10px 10px 14px;border-radius:12px;background:#141110;color:#fff;font-size:14.5px;line-height:1.4;box-shadow:0 8px 28px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}.toast .ti{flex:none;width:22px;height:22px;border-radius:50%;background:#8A6A43;color:#fff;font-weight:700;text-align:center;line-height:22px;font-size:13px}.toast.err .ti{background:#B4442E}.toast .tt{flex:1}.toast .ta{color:#F3E6CF;font-weight:600;text-decoration:underline;padding:0 4px;min-height:32px;display:inline-flex;align-items:center}.toast .tx{flex:none;background:none;border:0;color:#cfc8bd;font-size:20px;width:36px;height:36px;cursor:pointer}@media(max-width:600px){.toast{width:calc(100vw - 24px)}}@media(prefers-reduced-motion:reduce){.toast{transition:none}}
 .instmsg{margin:8px 0 0;font-size:14px;color:var(--muted);min-height:0}.instmsg:empty{display:none}
 .extras .xboot{background:#F3E6CF;border-radius:10px;padding:10px 12px;margin:0 0 10px;color:#3A2E22}
 .extras .xh{font-weight:650;margin:0 0 6px;font-size:14.5px}
@@ -651,6 +652,17 @@ footer.band{padding-top:28px;padding-bottom:28px}
   // an update of the same board on beta keeps the question with erase unticked, so settings stay. Same manifest, part paths made absolute.
   let heldPort = null, heldSaid;   // heldSaid: what that board answered (undefined = not asked yet)
   const DIALOG_JS = "https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-dialog-CLL1RKXl.js";
+  const toast = (t, kind) => {
+    let el = document.getElementById("toast");
+    if (!el) { el = document.createElement("div"); el.id = "toast"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); }
+    el.className = "toast " + (kind || "ok");
+    el.innerHTML = `<span class="ti" aria-hidden="true">${kind === "err" ? "!" : "✓"}</span><span class="tt"></span>${kind === "err" ? "" : `<a class="ta" href="#pair">Pair</a>`}<button class="tx" type="button" aria-label="Close">×</button>`;
+    el.querySelector(".tt").textContent = t;
+    el.querySelector(".tx").onclick = () => el.classList.remove("show");
+    const pa = el.querySelector(".ta"); if (pa) pa.onclick = () => el.classList.remove("show");
+    requestAnimationFrame(() => el.classList.add("show"));
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 12000);
+  };
   const instMsg = t => { const e = document.getElementById("instMsg"); if (e) e.textContent = t; };
   const manifestFor = async (id, update) => {
     const url = new URL("manifest/" + encodeURIComponent(id) + ".json", location.href);
@@ -672,7 +684,15 @@ footer.band{padding-top:28px;padding-bottom:28px}
       await port.open({ baudRate: 115200, bufferSize: 8192 });
       const el = document.createElement("ewt-install-dialog");
       el.port = port; el.manifestPath = mp;
-      el.addEventListener("closed", () => { port.close().catch(() => {}); URL.revokeObjectURL(mp); }, { once: true });
+      // Toast when the install finishes or fails (owner 2026-12-05 6:28 PM "for the plug and install, can you still have a toast pop up when its done").
+      // ESP Web Tools fires no event, so the page reads the window's install state (or its "Installation complete" text) twice a second.
+      let shown = false;
+      const watch = setInterval(() => {
+        const st = (el._installState || {}).state, txt = el.shadowRoot ? el.shadowRoot.textContent || "" : "";
+        if (!shown && (st === "finished" || /Installation complete/i.test(txt))) { shown = true; toast(`Installed on ${b.name} successfully`, "ok"); }
+        else if (!shown && (st === "error" || /Installation failed/i.test(txt))) { shown = true; toast("The install didn't finish. Unplug the board, plug it back in and try again.", "err"); }
+      }, 500);
+      el.addEventListener("closed", () => { clearInterval(watch); port.close().catch(() => {}); URL.revokeObjectURL(mp); }, { once: true });
       document.body.appendChild(el);
       instMsg(update ? `Updating ${b.name}: press Next to keep your settings.` : `Installing on ${b.name}. A first install erases the board.`);
     } catch {
