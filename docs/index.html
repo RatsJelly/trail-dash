@@ -113,6 +113,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}details p,details ul{colo
 .card .radio{font-size:12.5px;color:var(--ink);font-weight:500;margin-top:4px;line-height:1.4}
 .card .note{font-size:13px;font-weight:500;line-height:1.45;color:#3A2E22;background:#F3E6CF;border-radius:6px;padding:7px 10px;margin-top:6px}
 .extras .note{font-weight:600;color:#3A2E22;background:#F3E6CF;border-radius:8px;padding:8px 10px}
+.instmsg{margin:8px 0 0;font-size:14px;color:var(--muted);min-height:0}.instmsg:empty{display:none}
 .extras .xboot{background:#F3E6CF;border-radius:10px;padding:10px 12px;margin:0 0 10px;color:#3A2E22}
 .extras .xh{font-weight:650;margin:0 0 6px;font-size:14.5px}
 .extras .xboot ol{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin:0;padding:0}
@@ -310,7 +311,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
       <h1>Dash Detector</h1>
       <p class="lede">Turn a low-cost board into a detector for trackers, drones, hidden cameras and police gear. Alerts show on its screen and in Trail Dash.</p>
       <ol class="steps"><li><b>1</b><div><strong>Pick your board</strong>, or let the page find it.</div></li><li><b>2</b><div><strong>Install</strong> in Chrome or Edge on a computer.</div></li><li><b>3</b><div><strong>Pair your phone</strong> in the Trail Dash app.</div></li></ol>
-      <div class="ctas"><a class="btn" href="#boards">Install now</a><button class="btn btn-alt" id="heroFind" type="button" hidden>Find my board</button></div>
+      <div class="ctas"><button class="btn" id="heroFind" type="button" hidden>Plug in &amp; install</button><a class="btn btn-alt" href="#boards">Pick my board</a></div>
       <p class="meta" id="meta">Loading the board list…</p>
       <p class="notice" id="noserial">This browser can&rsquo;t install firmware. Use <strong>Chrome</strong> or <strong>Edge</strong> on a computer (not a phone, Safari or Firefox).</p>
     </div>
@@ -366,8 +367,8 @@ footer.band{padding-top:28px;padding-bottom:28px}
     </dl>
     <div class="legend" aria-hidden="true"><span><i style="border:1px solid #D9D4CC;background:#fff"></i>Every board</span><span><i style="background:#F3E6CF;border-color:#D8C6AA"></i>Added by LoRa boards</span><span><i style="background:#E3EBDD;border-color:#BFCFB5"></i>Added by sub-GHz boards</span></div>
     <div class="finder" id="finder" hidden>
-      <button class="btn2" id="findBtn" type="button">Find my board</button>
-      <p>Not sure which board you have? Plug it in and let the page check.</p>
+      <button class="btn2" id="findBtn" type="button">Plug in &amp; install</button>
+      <p>Plug in your board and pick its port. The page finds the board and starts the install.</p>
       <p id="findMsg" role="status" aria-live="polite"></p>
     </div>
     <div id="families"></div>
@@ -385,7 +386,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
       <ol class="how">
         <li>Use a USB <strong>data</strong> cable (some only charge).</li>
         <li>Pick the port that appears when you plug in (often “USB JTAG/serial” or “CP210x”).</li>
-        <li>First install: choose <strong>erase</strong>. Updates: leave it off to keep your settings.</li>
+        <li>A first install erases the board. An update keeps your settings.</li>
         <li>When done, the board restarts and starts listening. Nothing to set up.</li>
       </ol>
     </div>
@@ -420,8 +421,8 @@ footer.band{padding-top:28px;padding-bottom:28px}
         <details><summary>The Install button is gray</summary><p>Use Chrome or Edge on a computer.</p></details>
         <details><summary>No port shows up</summary><p><strong>Heltec V4 or touch kit:</strong> unplug, hold <strong>PRG</strong>, plug in, wait 2 seconds, release PRG and press Install. Press <strong>RST</strong> when done.</p><p>Otherwise try another data cable or port. Heltec V3 on Windows: install the CP210x driver.</p></details>
         <details><summary>Stuck at “Connecting”</summary><p>Hold <strong>BOOT</strong> (<strong>PRG</strong> on Heltec boards), tap <strong>RST</strong>, release BOOT and press Install again.</p></details>
-        <details><summary>Heltec V4 touch kit: blank screen after installing</summary><p>A new kit may need two installs. Press <strong>Find my board</strong> again, then install once more.</p></details>
-        <details><summary>Find my board can't tell which board it is</summary><p>A new board can&rsquo;t name itself yet. Check the model printed on it and pick it from the list.</p></details>
+        <details><summary>Heltec V4 touch kit: blank screen after installing</summary><p>A new kit may need two installs. Press <strong>Plug in &amp; install</strong> again.</p></details>
+        <details><summary>The page can't tell which board it is</summary><p>A new board can&rsquo;t name itself yet. Check the model printed on it, tap its card, then press Install.</p></details>
         <details><summary>The app says “Paired with another phone”</summary><p>Forget the detector on that phone, or turn the detector off and on and, within 1 minute, hold its button for 5 seconds. Then pair again: Menu &gt; Pair a phone.</p></details>
         <details><summary>The app can't find the detector</summary><p>Turn on Bluetooth, stay close, then unplug and replug the detector.</p></details>
         <details><summary>The screen is dark</summary><p>Tap the button to wake it.</p></details>
@@ -509,12 +510,10 @@ footer.band{padding-top:28px;padding-bottom:28px}
     const caseBtns = files.length === 1 ? `<a class="btn btn-case" href="${esc(files[0].url)}" download>Download case (${esc(files[0].type || "file")})</a>`
       : files.length > 1 ? `<a class="btn btn-case" href="#extras">Printable cases (${files.length})</a>` : "";
     const install = !serialOk ? `<button class="btn" disabled>Install needs Chrome or Edge on a computer</button>`
-      : `<esp-web-install-button manifest="manifest/${encodeURIComponent(b.id)}.json">
-        <button class="btn" slot="activate">Install on ${esc(b.name)}</button>
-        <span slot="unsupported">This browser can't reach USB devices. Use Chrome or Edge on a computer.</span>
-        <span slot="not-allowed">Installing needs the page to be opened over https.</span>
-      </esp-web-install-button>`;
-    act.innerHTML = `<p class="installs" id="installsLine">${installsText(b)}</p><div class="actrow">${install}${caseBtns}</div>`;
+      : !isSecureContext ? `<button class="btn" disabled>Installing needs the page to be opened over https</button>`
+      : `<button class="btn" id="installBtn" type="button">Install on ${esc(b.name)}</button>`;
+    act.innerHTML = `<p class="installs" id="installsLine">${installsText(b)}</p><div class="actrow">${install}${caseBtns}</div><p class="instmsg" id="instMsg" role="status" aria-live="polite">${heldPort ? "Board is plugged in: press Install, no need to pick the port again." : ""}</p>`;
+    const ib = document.getElementById("installBtn"); if (ib) ib.addEventListener("click", () => installClick(b.id));
     pairFor(b);
   };
   // One-button boards open pairing only from the board's Menu > Pair a phone, from Dash Detector firmware 0.0.17b
@@ -646,6 +645,63 @@ footer.band{padding-top:28px;padding-bottom:28px}
   // beta numbers end in "b" (0.0.1b on). Alpha boards can't take beta over Bluetooth, so their first beta install is here.
   const isAlpha = fw => /a$/.test(fw) || !/[ab]$/.test(fw) && fw.split(".").length < 3;
   const fwShow = fw => /[ab]$/.test(fw) ? fw : (isAlpha(fw) ? fw + "a" : fw);
+  // Fewer clicks (owner 2026-12-05 5:32 PM "is it possible to have less clicks for the web installer?"; picked: port once, skip the erase question, one Plug in & install button).
+  // The page picks the port once and hands it to ESP Web Tools' own install window (as its connect() does), so there is no second port prompt.
+  // Erase: a first install (blank board, other firmware, or alpha) skips the question and erases (ESP Web Tools' default);
+  // an update of the same board on beta keeps the question with erase unticked, so settings stay. Same manifest, part paths made absolute.
+  let heldPort = null, heldSaid;   // heldSaid: what that board answered (undefined = not asked yet)
+  const DIALOG_JS = "https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-dialog-CLL1RKXl.js";
+  const instMsg = t => { const e = document.getElementById("instMsg"); if (e) e.textContent = t; };
+  const manifestFor = async (id, update) => {
+    const url = new URL("manifest/" + encodeURIComponent(id) + ".json", location.href);
+    const m = await (await fetch(url, { cache: "no-store" })).json();
+    for (const bl of m.builds || []) for (const pt of bl.parts || []) pt.path = new URL(pt.path, url).href;
+    m.new_install_prompt_erase = !!update;
+    return URL.createObjectURL(new Blob([JSON.stringify(m)], { type: "application/json" }));
+  };
+  const openInstaller = async (id, said) => {
+    const port = heldPort; heldPort = null; heldSaid = undefined;
+    if (!port) return;
+    const b = data.boards.find(x => x.id === id);
+    const update = !!(said && said.id === id && !isAlpha(said.fw));
+    let mp = "";
+    try {
+      await import(DIALOG_JS);
+      await customElements.whenDefined("ewt-install-dialog");
+      mp = await manifestFor(id, update);
+      await port.open({ baudRate: 115200, bufferSize: 8192 });
+      const el = document.createElement("ewt-install-dialog");
+      el.port = port; el.manifestPath = mp;
+      el.addEventListener("closed", () => { port.close().catch(() => {}); URL.revokeObjectURL(mp); }, { once: true });
+      document.body.appendChild(el);
+      instMsg(update ? `Updating ${b.name}: press Next to keep your settings.` : `Installing on ${b.name}. A first install erases the board.`);
+    } catch {
+      try { await port.close(); } catch {}
+      if (mp) URL.revokeObjectURL(mp);
+      instMsg("The installer couldn't start. Unplug the board, plug it back in and press Install again.");
+    }
+  };
+  const installClick = async id => {
+    let port = heldPort, said = heldSaid;
+    if (!port) {
+      try { port = await navigator.serial.requestPort(); }
+      catch { instMsg("No port picked. Plug the board in and press Install again."); return; }
+      said = undefined;
+    }
+    if (said === undefined) {
+      instMsg("Checking the board…");
+      said = await askBoard(port);
+      if (said && said.id === "unknown") said = null;
+    }
+    heldPort = port; heldSaid = said;
+    if (said && said.id !== id) {   // the board names another model: don't install the wrong firmware
+      const other = data.boards.find(x => x.id === said.id && x.available && x.status !== "planned");
+      if (other) { choose(other.id); instMsg(`This board is a ${other.name}. Its card is picked now: press Install.`); }
+      else { heldPort = null; heldSaid = undefined; instMsg(`This board says it's "${said.id}", which isn't offered on this page yet.`); }
+      return;
+    }
+    openInstaller(id, said);
+  };
   const findBoard = async () => {
     let port;
     try { port = await navigator.serial.requestPort(); }
@@ -654,19 +710,21 @@ footer.band{padding-top:28px;padding-bottom:28px}
     findMsg("Checking the board…");
     let said = await askBoard(port);
     if (said && said.id === "unknown") said = null;   // a build without a board id: fall back to the USB chip
-    try { if (port.forget) await port.forget(); } catch {}
+    heldPort = port; heldSaid = said;   // kept for Install, so the port is picked only once (owner 2026-12-05 5:32 PM "less clicks")
     const shownB = data.boards.filter(b => b.available && b.status !== "planned");
     const named = said && shownB.find(b => b.id === said.id);
     if (named) {
       document.querySelectorAll(".card.maybe").forEach(c => c.classList.remove("maybe"));
-      findMsg(`Found it: ${named.name}, running Dash Detector ${fwShow(said.fw)}. ${isAlpha(said.fw) ? "That is an alpha version: install here once to move it to beta; after that it updates over Bluetooth. " : ""}When you click Install, choose the same port again.`);
+      findMsg(`Found it: ${named.name}, running Dash Detector ${fwShow(said.fw)}. ${isAlpha(said.fw) ? "That is an alpha version: this install moves it to beta; after that it updates over Bluetooth." : ""}`);
       choose(named.id);
+      openInstaller(named.id, said);
       return;
     }
     if (said) {   // the board named itself, but it isn't one this page offers: don't guess another board from the USB chip
       document.querySelectorAll(".card.maybe").forEach(c => c.classList.remove("maybe"));
       const all = (data.allBoards || []).find(b => b.id === said.id);
       findMsg(`This board says it's ${all ? `a ${all.name}` : `"${said.id}"`} (Dash Detector ${fwShow(said.fw)}), which isn't offered on this page yet.`);
+      heldPort = null; heldSaid = undefined;
       return;
     }
     const key = `${hex4(info.usbVendorId)}:${hex4(info.usbProductId)}`;
@@ -675,16 +733,17 @@ footer.band{padding-top:28px;padding-bottom:28px}
     document.querySelectorAll(".card.maybe").forEach(c => c.classList.remove("maybe"));
     if (ids.length === 1) {
       const b = data.boards.find(x => x.id === ids[0]);
-      findMsg(`Found it: ${b.name}. When you click Install, choose the same port again.`);
+      findMsg(`Found it: ${b.name}.`);
       choose(b.id);
+      openInstaller(b.id, null);
     } else if (ids.length > 1) {
-      findMsg(`It's one of the ${ids.length} boards outlined below. Check the model printed on it and pick it.`);
+      findMsg(`It's one of the ${ids.length} boards outlined below. Check the model printed on it, tap its card, then press Install (no need to pick the port again).`);
       ids.forEach(id => document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.classList.add("maybe"));
       document.querySelector(".card.maybe")?.scrollIntoView({ block: "center" });
     } else {
       findMsg(info.usbVendorId == null
-        ? "The page can't tell which board this is. Pick yours below."
-        : `The page doesn't know this board (USB ${key}). Pick yours below or email support@rockcatlabs.com.`);
+        ? "The page can't tell which board this is. Tap yours below, then press Install (no need to pick the port again)."
+        : `The page doesn't know this board (USB ${key}). Tap yours below, then press Install, or email support@rockcatlabs.com.`);
     }
   };
   document.getElementById("findBtn").addEventListener("click", findBoard);

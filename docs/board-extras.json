@@ -117,7 +117,7 @@
         "label": "Heltec V4 Expansion Kit (2.8\" touch screen)",
         "url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-expansion-kit/usage-guide"
       },
-      "note": "A new kit may need two installs. If the screen stays blank, press Find my board again and reinstall.",
+      "note": "A new kit may need two installs. If the screen stays blank, press Plug in & install again.",
       "band": "Multiple versions available. Get the 863–928 MHz kit with the standard V4.",
       "boot": "Not found? Unplug, hold PRG (not RST), plug in, wait 2 seconds, release PRG and press Install. Press RST when done.",
       "meshcore": true,
@@ -188,7 +188,7 @@
         "label": "Heltec Expansion Kit with the V4-R8",
         "url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-expansion-kit/usage-guide"
       },
-      "note": "A new kit may need two installs. If the screen stays blank, press Find my board again and reinstall.",
+      "note": "A new kit may need two installs. If the screen stays blank, press Plug in & install again.",
       "band": "Multiple versions available. Get the 863–928 MHz kit with the V4-R8.",
       "meshcore": true,
       "boot": "Not found? Unplug, hold PRG (not RST), plug in, wait 2 seconds, release PRG and press Install. Press RST when done.",
