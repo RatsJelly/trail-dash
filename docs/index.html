@@ -521,7 +521,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
   // (APP hand-off claude/pair-window-handoff.md, 2026-12-04). Shown only when this board's published firmware is 0.0.17b or newer.
   function pairFor(b) {
     const ONEBTN = {heltec_v4: 0, heltec_v4r8: 0, heltec_v3: 0, tbeam_supreme: 0, tembed_cc1101: 1};
-    const vk = v => { v = String(v || "").trim(); return [/b$/.test(v) ? 1 : 0, ...(v.match(/\d+/g) || []).map(Number)]; };
+    const vk = v => { v = String(v || "").trim(); return [/^[A-Z]\d/.test(v) ? 2 : /b$/.test(v) ? 1 : 0, ...(v.match(/\d+/g) || []).map(Number)]; };  // D0.01 (letter + number, from Dec 6 2026) is newer than every 0.0.x beta
     const vge = (x, y) => { x = vk(x); y = vk(y); for (let i = 0; i < Math.max(x.length, y.length); i++) { const p = x[i] || 0, q = y[i] || 0; if (p !== q) return p > q; } return true; };
     const box = document.getElementById("pairbtn"), pin = document.querySelector(".pb-pin");
     const show = on => { box.hidden = !on; pin.hidden = !on; };
@@ -631,7 +631,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
         pending = null;
         if (r.done) break;
         buf = (buf + dec.decode(r.value, { stream: true })).slice(-2000);
-        const m = buf.match(/TDD1,board,([a-z0-9_]{1,32}),([0-9][0-9.]{0,9}[ab]?)(?:,[a-z0-9_+.]{0,40}){0,4}\r?\n/);
+        const m = buf.match(/TDD1,board,([a-z0-9_]{1,32}),([A-Z]?[0-9][0-9.]{0,9}[ab]?)(?:,[a-z0-9_+.]{0,40}){0,4}\r?\n/);
         if (m) return { id: m[1], fw: m[2] };
       }
     } catch { port.__lost = true; }   // read/write failed: the board most likely restarted and left USB
@@ -669,7 +669,9 @@ footer.band{padding-top:28px;padding-bottom:28px}
   };
   // Version stages (owner, 2026-12-03): everything before Dec 3 is alpha (old two-part numbers like 3.04, or ending in "a");
   // beta numbers end in "b" (0.0.1b on). Alpha boards can't take beta over Bluetooth, so their first beta install is here.
-  const isAlpha = fw => /a$/.test(fw) || !/[ab]$/.test(fw) && fw.split(".").length < 3;
+  // Letter versions (D0.01, owner Dec 6 2026; Consistency review claude/version-naming-check-handoff.md) are the newest stage: never alpha, shown as is.
+  const isLetterVer = fw => /^[A-Z]\d/.test(fw);
+  const isAlpha = fw => !isLetterVer(fw) && (/a$/.test(fw) || !/[ab]$/.test(fw) && fw.split(".").length < 3);
   const fwShow = fw => /[ab]$/.test(fw) ? fw : (isAlpha(fw) ? fw + "a" : fw);
   // Fewer clicks (owner 2026-12-05 5:32 PM "is it possible to have less clicks for the web installer?"; picked: port once, skip the erase question, one Plug in & install button).
   // The page picks the port once and hands it to ESP Web Tools' own install window (as its connect() does), so there is no second port prompt.
