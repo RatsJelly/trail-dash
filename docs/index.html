@@ -312,7 +312,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
       <h1>Dash Detector</h1>
       <p class="lede">Turn a low-cost board into a detector for trackers, drones, hidden cameras and police gear. Alerts show on its screen and in Trail Dash.</p>
       <ol class="steps"><li><b>1</b><div><strong>Pick your board</strong>, or let the page find it.</div></li><li><b>2</b><div><strong>Install</strong> in Chrome or Edge on a computer.</div></li><li><b>3</b><div><strong>Pair your phone</strong> in the Trail Dash app.</div></li></ol>
-      <div class="ctas"><button class="btn" id="heroFind" type="button" hidden>Plug in &amp; install</button><a class="btn btn-alt" href="#boards">Pick my board</a></div>
+      <div class="ctas"><a class="btn" href="#boards">Install now</a><button class="btn btn-alt" id="heroFind" type="button" hidden>Find my board</button></div>
       <p class="meta" id="meta">Loading the board list…</p>
       <p class="notice" id="noserial">This browser can&rsquo;t install firmware. Use <strong>Chrome</strong> or <strong>Edge</strong> on a computer (not a phone, Safari or Firefox).</p>
     </div>
@@ -368,8 +368,8 @@ footer.band{padding-top:28px;padding-bottom:28px}
     </dl>
     <div class="legend" aria-hidden="true"><span><i style="border:1px solid #D9D4CC;background:#fff"></i>Every board</span><span><i style="background:#F3E6CF;border-color:#D8C6AA"></i>Added by LoRa boards</span><span><i style="background:#E3EBDD;border-color:#BFCFB5"></i>Added by sub-GHz boards</span></div>
     <div class="finder" id="finder" hidden>
-      <button class="btn2" id="findBtn" type="button">Plug in &amp; install</button>
-      <p>Plug in your board and pick its port. The page finds the board and starts the install.</p>
+      <button class="btn2" id="findBtn" type="button">Find my board</button>
+      <p>Not sure which board you have? Plug it in and let the page check.</p>
       <p id="findMsg" role="status" aria-live="polite"></p>
     </div>
     <div id="families"></div>
@@ -422,7 +422,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
         <details><summary>The Install button is gray</summary><p>Use Chrome or Edge on a computer.</p></details>
         <details><summary>No port shows up</summary><p><strong>Heltec V4 or touch kit:</strong> unplug, hold <strong>PRG</strong>, plug in, wait 2 seconds, release PRG and press Install. Press <strong>RST</strong> when done.</p><p>Otherwise try another data cable or port. Heltec V3 on Windows: install the CP210x driver.</p></details>
         <details><summary>Stuck at “Connecting”</summary><p>Hold <strong>BOOT</strong> (<strong>PRG</strong> on Heltec boards), tap <strong>RST</strong>, release BOOT and press Install again.</p></details>
-        <details><summary>Heltec V4 touch kit: blank screen after installing</summary><p>A new kit may need two installs. Press <strong>Plug in &amp; install</strong> again.</p></details>
+        <details><summary>Heltec V4 touch kit: blank screen after installing</summary><p>A new kit may need two installs. Press <strong>Install</strong> again.</p></details>
         <details><summary>The page can't tell which board it is</summary><p>A new board can&rsquo;t name itself yet. Check the model printed on it, tap its card, then press Install.</p></details>
         <details><summary>The app says “Paired with another phone”</summary><p>Forget the detector on that phone, or turn the detector off and on and, within 1 minute, hold its button for 5 seconds. Then pair again: Menu &gt; Pair a phone.</p></details>
         <details><summary>The app can't find the detector</summary><p>Turn on Bluetooth, stay close, then unplug and replug the detector.</p></details>
@@ -615,16 +615,16 @@ footer.band{padding-top:28px;padding-bottom:28px}
   const findMsg = t => { document.getElementById("findMsg").textContent = t; };
   // Step 2 (fw 2.19+): a board already running the Trail Dash Detector answers BOARD? over USB with
   // TDD1,board,<board id>,<fw version>[,<1 if it takes Bluetooth updates>] (5th field from fw 2.20; later fields such as add-on radios or the running build, fw 2.36+/2.52, are allowed and ignored), read only as a whole line. The page sends only that question and reads only that answer, for 2.5 s at most.
-  const askBoard = async port => {
+  const askBoard = async (port, ms = 4000) => {
     let reader, writer;
     try {
       await port.open({ baudRate: 115200 });
       try { await port.setSignals({ dataTerminalReady: false, requestToSend: false }); } catch {}
       writer = port.writable.getWriter(); reader = port.readable.getReader();
-      const dec = new TextDecoder(), enc = new TextEncoder(), end = Date.now() + 2500;
+      const dec = new TextDecoder(), enc = new TextEncoder(), end = Date.now() + ms;
       let buf = "", asked = 0, nextAsk = Date.now() + 200, pending = null;
       while (Date.now() < end) {
-        if (asked < 3 && Date.now() >= nextAsk) { await writer.write(enc.encode("BOARD?\n")); asked++; nextAsk = Date.now() + 700; }
+        if (asked < 6 && Date.now() >= nextAsk) { await writer.write(enc.encode("BOARD?\n")); asked++; nextAsk = Date.now() + 700; }
         pending = pending || reader.read();
         const r = await Promise.race([pending, new Promise(ok => setTimeout(() => ok(null), 150))]);
         if (!r) continue;
@@ -634,13 +634,38 @@ footer.band{padding-top:28px;padding-bottom:28px}
         const m = buf.match(/TDD1,board,([a-z0-9_]{1,32}),([0-9][0-9.]{0,9}[ab]?)(?:,[a-z0-9_+.]{0,40}){0,4}\r?\n/);
         if (m) return { id: m[1], fw: m[2] };
       }
-    } catch {}
+    } catch { port.__lost = true; }   // read/write failed: the board most likely restarted and left USB
     finally {
       try { if (reader) { await reader.cancel(); reader.releaseLock(); } } catch {}
       try { if (writer) writer.releaseLock(); } catch {}
       try { await port.close(); } catch {}
     }
     return null;
+  };
+  // Windows opens a USB port by toggling its control lines, which restarts an ESP32-S3 on native USB (owner 2026-12-05 6:39 PM "the plug and install seems to just crash the v4": the V4 rebooted on port pick).
+  // The restart is harmless, but the board drops off USB for a moment and boots for about a second. So if it doesn't answer,
+  // wait for the same USB device to come back (same vendor:product among the ports this page may use), let it boot, and ask again.
+  const samePort = async (old, wait) => {
+    const id = old.getInfo ? old.getInfo() : {}, until = Date.now() + wait;
+    while (Date.now() < until) {
+      try {
+        const ps = await navigator.serial.getPorts();
+        const p = ps.find(x => x === old && x.connected !== false) || ps.find(x => { const i = x.getInfo ? x.getInfo() : {}; return x.connected !== false && i.usbVendorId === id.usbVendorId && i.usbProductId === id.usbProductId; });
+        if (p) return p;
+      } catch {}
+      await new Promise(ok => setTimeout(ok, 300));
+    }
+    return old;
+  };
+  const askBoardSafe = async port => {
+    port.__lost = false;
+    let said = await askBoard(port, 3500);
+    if (said || !port.__lost) return { said, port };   // answered, or a blank board that stayed on USB: no retry
+    await new Promise(ok => setTimeout(ok, 800));
+    port = await samePort(port, 5000);
+    await new Promise(ok => setTimeout(ok, 1200));
+    said = await askBoard(port, 4000);
+    return { said, port };
   };
   // Version stages (owner, 2026-12-03): everything before Dec 3 is alpha (old two-part numbers like 3.04, or ending in "a");
   // beta numbers end in "b" (0.0.1b on). Alpha boards can't take beta over Bluetooth, so their first beta install is here.
@@ -672,7 +697,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
     return URL.createObjectURL(new Blob([JSON.stringify(m)], { type: "application/json" }));
   };
   const openInstaller = async (id, said) => {
-    const port = heldPort; heldPort = null; heldSaid = undefined;
+    let port = heldPort; heldPort = null; heldSaid = undefined;
     if (!port) return;
     const b = data.boards.find(x => x.id === id);
     const update = !!(said && said.id === id && !isAlpha(said.fw));
@@ -681,7 +706,8 @@ footer.band{padding-top:28px;padding-bottom:28px}
       await import(DIALOG_JS);
       await customElements.whenDefined("ewt-install-dialog");
       mp = await manifestFor(id, update);
-      await port.open({ baudRate: 115200, bufferSize: 8192 });
+      try { await port.open({ baudRate: 115200, bufferSize: 8192 }); }
+      catch { port = await samePort(port, 4000); await port.open({ baudRate: 115200, bufferSize: 8192 }); }
       const el = document.createElement("ewt-install-dialog");
       el.port = port; el.manifestPath = mp;
       // Toast when the install finishes or fails (owner 2026-12-05 6:28 PM "for the plug and install, can you still have a toast pop up when its done").
@@ -709,8 +735,8 @@ footer.band{padding-top:28px;padding-bottom:28px}
       said = undefined;
     }
     if (said === undefined) {
-      instMsg("Checking the board…");
-      said = await askBoard(port);
+      instMsg("Checking the board. It may restart for a moment; that's normal.");
+      ({ said, port } = await askBoardSafe(port));
       if (said && said.id === "unknown") said = null;
     }
     heldPort = port; heldSaid = said;
@@ -727,17 +753,17 @@ footer.band{padding-top:28px;padding-bottom:28px}
     try { port = await navigator.serial.requestPort(); }
     catch { findMsg("No port picked. Plug the board in and try again."); return; }
     const info = port.getInfo ? port.getInfo() : {};
-    findMsg("Checking the board…");
-    let said = await askBoard(port);
+    findMsg("Checking the board. It may restart for a moment; that's normal.");
+    let said;
+    ({ said, port } = await askBoardSafe(port));
     if (said && said.id === "unknown") said = null;   // a build without a board id: fall back to the USB chip
     heldPort = port; heldSaid = said;   // kept for Install, so the port is picked only once (owner 2026-12-05 5:32 PM "less clicks")
     const shownB = data.boards.filter(b => b.available && b.status !== "planned");
     const named = said && shownB.find(b => b.id === said.id);
     if (named) {
       document.querySelectorAll(".card.maybe").forEach(c => c.classList.remove("maybe"));
-      findMsg(`Found it: ${named.name}, running Dash Detector ${fwShow(said.fw)}. ${isAlpha(said.fw) ? "That is an alpha version: this install moves it to beta; after that it updates over Bluetooth." : ""}`);
+      findMsg(`Found it: ${named.name}, running Dash Detector ${fwShow(said.fw)}. ${isAlpha(said.fw) ? "That is an alpha version: this install moves it to beta; after that it updates over Bluetooth. " : ""}Press Install (no need to pick the port again).`);
       choose(named.id);
-      openInstaller(named.id, said);
       return;
     }
     if (said) {   // the board named itself, but it isn't one this page offers: don't guess another board from the USB chip
@@ -753,9 +779,8 @@ footer.band{padding-top:28px;padding-bottom:28px}
     document.querySelectorAll(".card.maybe").forEach(c => c.classList.remove("maybe"));
     if (ids.length === 1) {
       const b = data.boards.find(x => x.id === ids[0]);
-      findMsg(`Found it: ${b.name}.`);
+      findMsg(`Found it: ${b.name}. Press Install (no need to pick the port again).`);
       choose(b.id);
-      openInstaller(b.id, null);
     } else if (ids.length > 1) {
       findMsg(`It's one of the ${ids.length} boards outlined below. Check the model printed on it, tap its card, then press Install (no need to pick the port again).`);
       ids.forEach(id => document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.classList.add("maybe"));
