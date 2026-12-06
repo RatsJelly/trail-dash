@@ -1,5 +1,5 @@
 {
-  "note": "Owned by the web flasher chat. Device links and printable cases per board id. The nightly firmware build never touches this file. Boards with a case get an Amazon affiliate link ('amazon') to the exact listing we bought; it shows only when amazonTag and the url are set, otherwise the plain 'link' shows. 'liveBoards': while set, the page shows only these boards (first live test, owner 2026-11-28). 'tested': board ids the owner has confirmed on real hardware; shown as Tested even if the build says Beta.",
+  "note": "Owned by the web flasher chat. Device links and printable cases per board id. The nightly firmware build never touches this file. Boards with a case get an Amazon affiliate link ('amazon') to the exact listing we bought; it shows only when amazonTag and the url are set, otherwise the plain 'link' shows. 'liveBoards': while set, the page shows only these boards (first live test, owner 2026-11-28). 'tested': board ids the owner has confirmed on real hardware; shown as Tested even if the build says Beta. 'bootSteps'/'bootAfter': install-mode steps shown as numbered chips; 'linkNote': short line under the product link; 'caseFacts': chips above the case tiles (caseNote is the old single line).",
   "liveBoards": [
     "heltec_v4",
     "heltec_v4_tft",
@@ -38,7 +38,7 @@
   "boards": {
     "heltec_v4": {
       "link": {
-        "label": "Heltec WiFi LoRa 32 V4 (heltec.org). Have a V4-R8? Pick its own card",
+        "label": "Heltec WiFi LoRa 32 V4",
         "url": "https://heltec.org/project/wifi-lora-32-v4/"
       },
       "amazon": {
@@ -48,7 +48,7 @@
       "cases": [
         {
           "name": "Compact",
-          "description": "The smallest case. Coil antenna inside.",
+          "description": "Smallest. Board only.",
           "files": [
             {
               "type": "3MF",
@@ -61,7 +61,7 @@
         },
         {
           "name": "GPS",
-          "description": "GPS module under the board, coil antenna inside.",
+          "description": "GPS module under the board.",
           "files": [
             {
               "type": "3MF",
@@ -73,8 +73,8 @@
           "size": "61 × 30 × 18 mm"
         },
         {
-          "name": "1100 mAh battery",
-          "description": "For an LP102540 LiPo cell (about 9.5 × 25 × 40 mm). GPS and coil antenna inside.",
+          "name": "1100 mAh",
+          "description": "Fits an LP102540 LiPo (9.5 × 25 × 40 mm).",
           "files": [
             {
               "type": "3MF",
@@ -86,8 +86,8 @@
           "size": "65 × 30 × 24 mm"
         },
         {
-          "name": "3000 mAh battery",
-          "description": "For an LP103665 LiPo cell (about 9.6 × 36 × 63 mm). GPS and coil antenna inside.",
+          "name": "3000 mAh",
+          "description": "Fits an LP103665 LiPo (9.6 × 36 × 63 mm).",
           "files": [
             {
               "type": "3MF",
@@ -102,17 +102,32 @@
       "band": "Multiple versions available. Get the 863–928 MHz standard V4.",
       "mesh": "Heltec V4",
       "boot": "Not found? Unplug, hold PRG (not RST), plug in, wait 2 seconds, release PRG and press Install. Press RST when done.",
-      "meshcore": true
+      "meshcore": true,
+      "bootSteps": [
+        "Unplug",
+        "Hold PRG (not RST), plug in",
+        "Wait 2 s, let go",
+        "Press Install"
+      ],
+      "bootAfter": "Press RST when it's done.",
+      "linkNote": "Have a V4-R8? Pick its own card."
     },
     "heltec_v4_tft": {
       "link": {
-        "label": "Heltec V4 Expansion Kit with the 2.8\" touch screen (heltec.org)",
+        "label": "Heltec V4 Expansion Kit (2.8\" touch screen)",
         "url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-expansion-kit/usage-guide"
       },
       "note": "A new kit may need two installs. If the screen stays blank, press Find my board again and reinstall.",
       "band": "Multiple versions available. Get the 863–928 MHz kit with the standard V4.",
       "boot": "Not found? Unplug, hold PRG (not RST), plug in, wait 2 seconds, release PRG and press Install. Press RST when done.",
-      "meshcore": true
+      "meshcore": true,
+      "bootSteps": [
+        "Unplug",
+        "Hold PRG (not RST), plug in",
+        "Wait 2 s, let go",
+        "Press Install"
+      ],
+      "bootAfter": "Press RST when it's done."
     },
     "tbeam_supreme": {
       "band": "Multiple versions available. Get the 915 MHz version.",
@@ -152,26 +167,46 @@
     },
     "heltec_v4r8": {
       "link": {
-        "label": "Heltec WiFi LoRa 32 V4-R8 (heltec.org). Needs its own install",
+        "label": "Heltec WiFi LoRa 32 V4-R8",
         "url": "https://heltec.org/project/wifi-lora-32-v4/"
       },
       "band": "Multiple versions available. Get the 863–928 MHz V4-R8.",
       "mesh": "Heltec LoRa32 V4-R8",
       "meshcore": true,
       "boot": "Not found? Unplug, hold PRG (not RST), plug in, wait 2 seconds, release PRG and press Install. Press RST when done.",
-      "family": "lora"
+      "bootSteps": [
+        "Unplug",
+        "Hold PRG (not RST), plug in",
+        "Wait 2 s, let go",
+        "Press Install"
+      ],
+      "bootAfter": "Press RST when it's done.",
+      "linkNote": "Needs its own install."
     },
     "heltec_v4r8_tft": {
       "link": {
-        "label": "Heltec Expansion Kit with the V4-R8 (heltec.org). Needs its own install",
+        "label": "Heltec Expansion Kit with the V4-R8",
         "url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-expansion-kit/usage-guide"
       },
       "note": "A new kit may need two installs. If the screen stays blank, press Find my board again and reinstall.",
       "band": "Multiple versions available. Get the 863–928 MHz kit with the V4-R8.",
       "meshcore": true,
       "boot": "Not found? Unplug, hold PRG (not RST), plug in, wait 2 seconds, release PRG and press Install. Press RST when done.",
-      "family": "lora"
+      "bootSteps": [
+        "Unplug",
+        "Hold PRG (not RST), plug in",
+        "Wait 2 s, let go",
+        "Press Install"
+      ],
+      "bootAfter": "Press RST when it's done.",
+      "linkNote": "Needs its own install."
     }
   },
-  "caseNote": "Two-part snap fit, no screws or supports, fitted on the Heltec V4. Print the top upside down."
+  "caseNote": "Two-part snap fit, no screws or supports, fitted on the Heltec V4. Print the top upside down.",
+  "caseFacts": [
+    "Two-part snap fit",
+    "No screws or supports",
+    "Coil antenna inside",
+    "Print the top upside down"
+  ]
 }

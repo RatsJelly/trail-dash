@@ -113,6 +113,25 @@ summary{cursor:pointer;font-weight:600;min-height:28px}details p,details ul{colo
 .card .radio{font-size:12.5px;color:var(--ink);font-weight:500;margin-top:4px;line-height:1.4}
 .card .note{font-size:13px;font-weight:500;line-height:1.45;color:#3A2E22;background:#F3E6CF;border-radius:6px;padding:7px 10px;margin-top:6px}
 .extras .note{font-weight:600;color:#3A2E22;background:#F3E6CF;border-radius:8px;padding:8px 10px}
+.extras .xboot{background:#F3E6CF;border-radius:10px;padding:10px 12px;margin:0 0 10px;color:#3A2E22}
+.extras .xh{font-weight:650;margin:0 0 6px;font-size:14.5px}
+.extras .xboot ol{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin:0;padding:0}
+.extras .xboot li{counter-increment:s;display:flex;align-items:center;gap:7px;background:#fff9ef;border-radius:8px;padding:6px 8px;font-size:13.5px;font-weight:500;line-height:1.3}
+.extras .xboot li::before{content:counter(s);flex:none;width:20px;height:20px;border-radius:50%;background:#8A6A43;color:#fff;font:700 12px/20px Inter,system-ui,sans-serif;text-align:center}
+.extras .xafter{margin:8px 0 0;font-size:13.5px;font-weight:600}
+.extras .xs{border-top:1px solid #ece6dc;padding-top:9px;margin-top:9px}.extras .xs:first-child{border-top:0;padding-top:0;margin-top:0}
+.extras h4{margin:0 0 6px;font-size:12px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:#6b625a}
+.extras dl{margin:0;display:grid;gap:5px}.extras .xr{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline}
+.extras dt{color:var(--muted);font-size:14px}.extras dd{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.extras .xm{color:var(--muted);font-size:13.5px}
+.extras .xbtn{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 12px;border:1px solid #d8cfc2;border-radius:8px;background:#fff;font-size:14px;font-weight:600;color:#3A2E22;text-decoration:none}.extras .xbtn:hover{border-color:#8A6A43;color:#8A6A43}
+.extras .cfacts{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}.extras .cfacts span{font-size:12.5px;background:#F5F2ED;border-radius:999px;padding:2px 9px;color:#3A2E22}
+.extras .ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:6px}
+.extras .ct{display:flex;flex-direction:column;gap:4px;border:1px solid #e7e1d8;border-radius:10px;padding:9px 10px;background:#fff}
+.extras .ct b{font-size:15px}.extras .cchips{display:flex;flex-wrap:wrap;gap:4px}.extras .cchips i{font-style:normal;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;background:#F1EEE9;color:#8a8178}.extras .cchips i.on{background:#E9DFCE;color:#5C4630}
+.extras .csz{font-size:13px;color:#3A2E22;white-space:nowrap}.extras .cd{font-size:12.5px;color:var(--muted);line-height:1.35;flex:1}.extras .ct .xbtn{justify-content:center;margin-top:2px;width:100%}
+@media(max-width:420px){.extras .ctiles,.extras .xboot ol{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.extras .xr{grid-template-columns:1fr;gap:2px}}
 .casetag{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--accent);margin-top:4px}.casetag::before{content:"↓ "}
 .card.maybe{border-color:var(--accent);border-style:dashed}
 footer.band{background:var(--night);color:var(--nightmuted);padding-top:48px;padding-bottom:48px;font-size:15px}
@@ -541,28 +560,37 @@ footer.band{padding-top:28px;padding-bottom:28px}
   const anyAffiliate = () => Object.values(extras.boards || {}).some(b => amazonUrl(b.amazon));
   const showExtras = () => {
     const el = document.getElementById("extras"), x = (extras.boards || {})[picked] || {};
-    // Boards with a case: Amazon affiliate link to the exact listing we bought (only once a tag and URL are set); otherwise the plain product link
+    // Laid out to scan at a glance (owner 2026-12-05 4:26 PM "seems like a wall of text"): numbered install-mode chips, short label rows, link buttons, case tiles
+    const ext = ' <span aria-hidden="true">↗</span>';
+    const row = (k, v) => `<div class="xr"><dt>${k}</dt><dd>${v}</dd></div>`;
+    // 1. Install mode: numbered steps (bootSteps) or the older single line (boot)
+    const boot = x.bootSteps ? `<div class="xboot"><p class="xh">Board not found? Put it in install mode</p><ol>${x.bootSteps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>${x.bootAfter ? `<p class="xafter">${esc(x.bootAfter)}</p>` : ""}</div>`
+      : x.boot ? `<p class="note"><strong>Install mode.</strong> ${esc(x.boot)}</p>` : "";
+    const note = x.note ? `<p class="note">${esc(x.note)}</p>` : "";
+    // 2. Getting the board: which version to buy + product page (Amazon affiliate link once a tag and URL are set)
     const amz = amazonUrl(x.amazon);
-    const link = amz ? `<p><span class="lbl">Get the board:</span><a href="${esc(amz)}" target="_blank" rel="sponsored noopener">${esc(x.amazon.label || "Buy on Amazon")}</a> (paid link)</p><p class="fit">As an Amazon Associate, Rockcat Labs earns from qualifying purchases.</p>`
-      : x.link && x.link.url ? `<p><span class="lbl">Get the board:</span><a href="${esc(x.link.url)}" target="_blank" rel="noopener">${esc(x.link.label || "Product page")}</a></p>` : "";
-    // one or more printable cases ("cases"; the older single "case" still works)
+    const buy = (x.band || "").replace(/^Multiple versions available\.\s*/, "").replace(/^Get the\s+/i, "").replace(/\.$/, "");
+    const page = amz ? `<a href="${esc(amz)}" target="_blank" rel="sponsored noopener">${esc(x.amazon.label || "Buy on Amazon")}${ext}</a> <span class="xm">(paid link)</span>`
+      : x.link && x.link.url ? `<a href="${esc(x.link.url)}" target="_blank" rel="noopener">${esc(x.link.label || "Product page")}${ext}</a>` : "";
+    const board = (buy || page) ? `<section class="xs"><h4>The board</h4><dl>${buy ? row("Buy", esc(buy)) : ""}${page ? row("Product", page + (x.linkNote ? `<span class="xm">${esc(x.linkNote)}</span>` : "")) : ""}</dl>${amz ? `<p class="fit">As an Amazon Associate, Rockcat Labs earns from qualifying purchases.</p>` : ""}</section>` : "";
+    // 3. Other firmware: link out to Meshtastic's and MeshCore's own flashers (never host their files; APP claude/stock-meshcore-handoff.md)
+    const mesh = x.mesh ? row("Meshtastic®", `<a class="xbtn" href="https://flasher.meshtastic.org/" target="_blank" rel="noopener">Open flasher${ext}</a><span class="xm">Pick “${esc(x.mesh)}”</span>`) : "";
+    const mcore = x.meshcore ? row("MeshCore", `<a class="xbtn" href="https://flasher.meshcore.io/" target="_blank" rel="noopener">Open flasher${ext}</a><span class="xm">Pick your board, then “Companion Bluetooth”</span>`) : "";
+    const other = (mesh || mcore) ? `<section class="xs"><h4>Prefer stock firmware?</h4><dl>${mesh}${mcore}</dl></section>` : "";
+    // 4. Printable cases: fact chips + one tile per case (no version numbers, owner 2026-12-03)
     const list = x.cases || (x.case ? [x.case] : []);
-    let cs = `<p><span class="lbl">Case:</span>No case yet.</p>`;
+    let cs = "";
     if (list.length) {
-      // a small table: what each case holds (GPS, battery) and its size, with its download (owner, 2026-12-03: no version numbers)
-      const rows = list.map(c => {
+      const facts = (extras.caseFacts || []).map(t => `<span>${esc(t)}</span>`).join("") || (extras.caseNote ? `<span>${esc(extras.caseNote)}</span>` : "");
+      const tiles = list.map(c => {
         const files = (c.files || []).filter(f => f.url);
-        const dl = files.length ? files.map(f => `<a href="${esc(f.url)}" download>Download ${esc(f.type || "file")}</a>`).join(" ") : "Coming soon";
-        return `<tr><th scope="row">${esc(c.name)}${c.description ? `<small>${esc(c.description)}</small>` : ""}</th><td>${esc(c.gps || "")}</td><td>${esc(c.battery || "")}</td><td>${esc(c.size || "")}</td><td>${dl}</td></tr>`;
+        const gps = /^yes/i.test(c.gps || ""), bat = c.battery && !/^no/i.test(c.battery);
+        const dl = files.length ? files.map(f => `<a class="xbtn" href="${esc(f.url)}" download>Download ${esc(f.type || "file")}</a>`).join("") : `<span class="xm">Coming soon</span>`;
+        return `<div class="ct"><b>${esc(c.name)}</b><span class="cchips">${gps ? `<i class="on">GPS</i>` : ""}${bat ? `<i class="on">${esc(c.battery)}</i>` : ""}${!gps && !bat ? `<i>No GPS or battery</i>` : ""}</span><span class="csz">${esc(c.size || "")}</span>${c.description ? `<span class="cd">${esc(c.description)}</span>` : ""}${dl}</div>`;
       }).join("");
-      cs = `<p><span class="lbl">Printable cases:</span>${esc(extras.caseNote || "")}</p><div class="casewrap"><table class="cases"><thead><tr><th>Case</th><th>GPS</th><th>Battery</th><th>Size</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p class="fit">${esc(extras.fitNote || "")}</p>`;
-    }
-    // Stock Meshtastic: link out to Meshtastic's own flasher (it can't preselect a board for stable releases, so name the entry to pick)
-    const mesh = (x.mesh ? `<p><span class="lbl">Stock Meshtastic®:</span>Use the <a href="https://flasher.meshtastic.org/" target="_blank" rel="noopener">Meshtastic Web Flasher</a> and choose “${esc(x.mesh)}”.</p>` : "");
-    // Stock MeshCore (APP hand-off claude/stock-meshcore-handoff.md, 2026-12-04): link out to MeshCore's own flasher, Companion (Bluetooth) only
-    const mcore = (x.meshcore ? `<p><span class="lbl">Stock MeshCore (Companion, Bluetooth):</span>Use the <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">MeshCore Web Flasher</a>, pick your board, then “Companion Bluetooth”.</p>` : "");
-    // Boards that may need install (download) mode by hand: shown first, as a highlighted tip (owner, 2026-12-01 5:20 PM)
-    el.innerHTML = `<div class="extras">${x.boot ? `<p class="note"><strong>Install mode.</strong> ${esc(x.boot)}</p>` : ""}${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}${x.band ? `<p><span class="lbl">Buy:</span>${esc(x.band.replace(/^Multiple versions available\.\s*/, ""))}</p>` : ""}${link}${mesh}${mcore}${cs}</div>`;
+      cs = `<section class="xs"><h4>Printable cases</h4><p class="cfacts">${facts}</p><div class="ctiles">${tiles}</div>${extras.fitNote ? `<p class="fit">${esc(extras.fitNote)}</p>` : ""}</section>`;
+    } else if (picked) cs = `<section class="xs"><h4>Printable cases</h4><p class="xm">No case for this board yet.</p></section>`;
+    el.innerHTML = `<div class="extras">${boot}${note}${board}${other}${cs}</div>`;
   };
 
   const choose = id => {
@@ -673,7 +701,7 @@ footer.band{padding-top:28px;padding-bottom:28px}
     const live = Array.isArray(extras.liveBoards) && extras.liveBoards.length ? extras.liveBoards : null;
     d.allBoards = d.boards.slice();
     if (live) d.boards = d.boards.filter(b => live.includes(b.id)).sort((p, q) => live.indexOf(p.id) - live.indexOf(q.id));
-    // board-extras.json "family" puts a board in a section when boards.json names a family the page doesn't list (2026-12-05: V4-R8 boards came as "headless"/"s3")
+    // board-extras.json "family" can still put a board in a section; boards.json families the page doesn't list fall back to Other (V4-R8 override dropped Dec 5 after FLSH fixed boards.json)
     for (const b of d.boards) { const f = ((extras.boards || {})[b.id] || {}).family; if (f) b.family = f; else if (!(d.families || []).some(x => x.id === b.family)) b.family = "other"; }
     // boards confirmed on real hardware since the last firmware build (board-extras.json "tested"; owner, 2026-11-28: Heltec V4)
     for (const b of d.boards) if ((extras.tested || []).includes(b.id) && b.status === "beta") b.status = "tested";
