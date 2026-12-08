@@ -1,14 +1,14 @@
 {
-  "name": "Trail Dash Detector (T-Beam Supreme)",
-  "version": "2.29",
+  "name": "Dash Detector (T-Beam Supreme)",
+  "version": "D0.27",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "offset": 0,
-          "path": "../firmware/tbeam_supreme.bin"
+          "path": "../firmware/tbeam_supreme.bin",
+          "offset": 0
         }
       ]
     }
@@ -17,5 +17,5 @@
   "chip": "ESP32-S3",
   "flash": 8388608,
   "size": 8388608,
-  "sha256": "7510ff26f694788178556db46710d7a5ac6a8032f518d6d5f00c7a212619490c"
+  "sha256": "78ec092a6f9b05013e893c4e4ef068b94e87d49cb8152a8ebf82930306203ea8"
 }

@@ -1,6 +1,6 @@
 {
-  "name": "Trail Dash Detector (Freenove ESP32-S3 2.8\")",
-  "version": "2.29",
+  "name": "Dash Detector (Freenove ESP32-S3 2.8\")",
+  "version": "2.62a",
   "new_install_prompt_erase": true,
   "builds": [
     {
@@ -17,5 +17,5 @@
   "chip": "ESP32-S3",
   "flash": 4194304,
   "size": 4194304,
-  "sha256": "f35a8a10f683057f2deb3a44648669364474eddee20d6d29dcc3bb07c2c2343c"
+  "sha256": "a7bde80986621711d79dccb45cf84ea7676d3bec73457aa1bdc624ebf99801f9"
 }
