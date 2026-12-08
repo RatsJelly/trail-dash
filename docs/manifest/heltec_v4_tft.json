@@ -1,28 +1,28 @@
-{
-  "name": "Dash Detector (Heltec V4 touch kit)",
-  "version": "D0.27",
-  "new_install_prompt_erase": true,
-  "builds": [
-    {
-      "chipFamily": "ESP32-S3",
-      "parts": [
-        {
-          "path": "../firmware/heltec_v4_tft.bin",
-          "offset": 0
-        }
-      ]
-    }
-  ],
-  "board": "heltec_v4_tft",
-  "chip": "ESP32-S3",
-  "flash": 16777216,
-  "size": 16777216,
-  "sha256": "52c21c0ea674ee2031d196c36ef4924e85d5fe42e717727aee3fe70b7bfedd0a",
-  "ota": {
-    "path": "../firmware/heltec_v4_tft.ota.bin",
-    "size": 1647552,
-    "sha256": "a8087d5e5869631dac18f3b34bee1594a1f2b704e67e0d5d93942d2fea263620",
-    "sig": "502017cb6e474693de0b81494eba39eebf1a9b7e3ad83cf26e4d767adc0e7bb378f6a886280fdd9a8f87053e53bc4baa45b96e27812283256da1dc95759f7348",
-    "vsig": "b10a44a9c1bd30ba80384ea49baef69032939be8d96432e01559e1981d59d7b41c25d8a7756b2ab74a21983cb58e2855654d5f68e7dfa78d3fe864571c0a4b07"
-  }
+﻿{
+    "name":  "Dash Detector (Heltec V4 touch kit)",
+    "version":  "D0.28",
+    "new_install_prompt_erase":  true,
+    "builds":  [
+                   {
+                       "chipFamily":  "ESP32-S3",
+                       "parts":  [
+                                     {
+                                         "path":  "../firmware/heltec_v4_tft.bin",
+                                         "offset":  0
+                                     }
+                                 ]
+                   }
+               ],
+    "board":  "heltec_v4_tft",
+    "chip":  "ESP32-S3",
+    "flash":  16777216,
+    "size":  16777216,
+    "sha256":  "20deea060ce11ed421813c2501a84f6e8491fdb47545efb55b6f3f55bc84a14a",
+    "ota":  {
+                "path":  "../firmware/heltec_v4_tft.ota.bin",
+                "size":  1647552,
+                "sha256":  "7846be63c0d019b407336dd9e55edea3bbf8a58a5663098ab56e668c487af18a",
+                "sig":  "8a114bdddbcc55da9984444135c55be97378182929d7fa97c98715959c6fc74ca282010a41ff8f3b0cb7c6d8c643047ccc22fa6634ef59c52c03a276e92debb3",
+                "vsig":  "8c6e51f6126648064f1c8b9407767bb3813ceab39e44a6936168fb0d069f6ec1125c38bfe9f4d9a715a264d9c461ab3d8c7c916a5c5823714bec9ef8e251f2a7"
+            }
 }
