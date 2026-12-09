@@ -1,6 +1,6 @@
 {
   "name": "Dash Detector (LilyGO T-Deck Plus)",
-  "version": "D0.35",
+  "version": "D0.36",
   "new_install_prompt_erase": true,
   "builds": [
     {
@@ -17,5 +17,5 @@
   "chip": "ESP32-S3",
   "flash": 4194304,
   "size": 4194304,
-  "sha256": "1597e7560a7572fffe25e6d9fe5c1b33b894cc813e23ab7773293dd0b9f5c1a3"
+  "sha256": "6045cbaf06355378f533ee36c4eabecc2bd483b43f43408e66e9142e1e0eb8ee"
 }
