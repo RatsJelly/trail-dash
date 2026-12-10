@@ -7,7 +7,7 @@ The list of radios confirmed working in the Trail Dash app. The app reads `teste
 | Radio | Used for | Confirmed |
 |---|---|---|
 | Kenwood TH-D75 | Radio control (scan, control head) and programming (CHIRP) | 2026 |
-| Baofeng BF-F8HP Pro | Programming (read and write channels) | 2026-11-28, read on a real radio |
+| Baofeng BF-F8HP Pro | Programming (reading channels; writing not yet confirmed) | 2026-11-28, read on a real radio |
 
 ## Files
 
