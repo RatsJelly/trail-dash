@@ -1,6 +1,6 @@
 {
   "name": "Dash Detector (T-Lora Pager)",
-  "version": "D0.37",
+  "version": "D0.38",
   "new_install_prompt_erase": true,
   "builds": [
     {
@@ -17,5 +17,5 @@
   "chip": "ESP32-S3",
   "flash": 16777216,
   "size": 16777216,
-  "sha256": "0717105ea0559e7210f0bf6fd9015812660686d90e43afe8a828db85a5d2b65b"
+  "sha256": "65f05a60223b9f6a99e09d3ae76b12cf03b3096f193326f64b8d377b8cedbb90"
 }
