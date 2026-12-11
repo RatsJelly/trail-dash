@@ -240,6 +240,7 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
 @media(max-width:600px){header.top nav{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;margin:0 -6px;gap:2px}header.top nav a{padding:10px 6px;font-size:14px}}
 .noboard{margin:14px 0 0;font-size:15px;color:var(--muted)}.noboard a{font-weight:600}
 .extras .xbest{margin:0 0 4px;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}.extras .xabout{margin:0 0 6px;color:var(--ink);font-size:15px;line-height:1.5}
+.erase{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;font-size:14px;line-height:1.45;color:var(--muted,#5b544c);cursor:pointer}.erase input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#8A6A43}.erase b{color:var(--ink,#141110);font-weight:600;margin-right:4px}
 </style>
 </head>
 <body>
@@ -305,7 +306,7 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
       <ol class="how">
         <li>Use a USB <strong>data</strong> cable (some only charge).</li>
         <li>Pick the port that appears when you plug in (often “USB JTAG/serial” or “CP210x”).</li>
-        <li>A first install erases the board. An update keeps your settings.</li>
+        <li>A first install erases the board. An update keeps your settings unless you tick <b>Erase everything first</b>.</li>
         <li>When done, the board restarts and starts listening.</li>
       </ol>
     </div>
@@ -431,7 +432,7 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
     const install = !serialOk ? `<button class="btn" disabled>Install needs Chrome or Edge on a computer</button>`
       : !isSecureContext ? `<button class="btn" disabled>Installing needs the page to be opened over https</button>`
       : `<button class="btn" id="installBtn" type="button">Install on ${esc(b.name)}</button>`;
-    act.innerHTML = `<p class="installs" id="installsLine">${installsText(b)}</p><div class="actrow">${install}${caseBtns}</div><p class="instmsg" id="instMsg" role="status" aria-live="polite">${heldPort ? "Board is plugged in: press Install, no need to pick the port again." : ""}</p>`;
+    act.innerHTML = `<p class="installs" id="installsLine">${installsText(b)}</p><div class="actrow">${install}${caseBtns}</div>${serialOk && isSecureContext ? `<label class="erase"><input type="checkbox" id="eraseChk"><span><b>Erase everything first</b> Clears saved settings and pairing. Use it if the board acts up.</span></label>` : ""}<p class="instmsg" id="instMsg" role="status" aria-live="polite">${heldPort ? "Board is plugged in: press Install, no need to pick the port again." : ""}</p>`;
     const ib = document.getElementById("installBtn"); if (ib) ib.addEventListener("click", () => installClick(b.id));
     pairFor(b);
   };
@@ -622,7 +623,9 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
     let port = heldPort; heldPort = null; heldSaid = undefined;
     if (!port) return;
     const b = data.boards.find(x => x.id === id);
-    const update = !!(said && said.id === id && !isAlpha(said.fw));
+    // Erase box (owner 2026-12-10 8:57 PM "make sure for the web flasher that there is an erase button that can be checked"): ticked = always erase; unticked = an update of the same board keeps settings, a first install still erases.
+    const wipe = !!(document.getElementById("eraseChk") || {}).checked;
+    const update = !wipe && !!(said && said.id === id && !isAlpha(said.fw));
     let mp = "";
     try {
       await import(DIALOG_JS);
@@ -642,7 +645,7 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
       }, 500);
       el.addEventListener("closed", () => { clearInterval(watch); port.close().catch(() => {}); URL.revokeObjectURL(mp); }, { once: true });
       document.body.appendChild(el);
-      instMsg(update ? `Updating ${b.name}: press Next to keep your settings.` : `Installing on ${b.name}. A first install erases the board.`);
+      instMsg(wipe ? `Erasing ${b.name} and installing.` : update ? `Updating ${b.name}: press Next to keep your settings.` : `Installing on ${b.name}. A first install erases the board.`);
     } catch {
       try { await port.close(); } catch {}
       if (mp) URL.revokeObjectURL(mp);
