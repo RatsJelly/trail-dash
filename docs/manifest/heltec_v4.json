@@ -1,6 +1,6 @@
 {
   "name": "Dash Detector (Heltec V4 (OLED))",
-  "version": "D0.53",
+  "version": "D0.54",
   "new_install_prompt_erase": true,
   "builds": [
     {
@@ -17,12 +17,12 @@
   "chip": "ESP32-S3",
   "flash": 16777216,
   "size": 16777216,
-  "sha256": "9fc7191e0a5b6e72479f6fb5ccd89bf42f5b57dbff3e38aa7432f2ee20738119",
+  "sha256": "ec9a5ce01d9d07eb988a7dd775649636b9a0d075535eb16783ffb58bc1bbab71",
   "ota": {
     "path": "../firmware/heltec_v4.ota.bin",
-    "size": 1625328,
-    "sha256": "713cd601b7e99d38b5e7981d331fe1d830296030178a4936d9ce4264c51cf383",
-    "sig": "4f1cf880705b56d143652e8f2d958576e0558cd6670f2ef9c37878853f1d7de15e2c179e35c80ca1c9eb294006203912a380eb461a143c3333d33c1d45869421",
-    "vsig": "18c1c8c70a822d437c2c8e6b3aa1be46847a5c21b17be5162b4b1d3b30154fd1e7e2c89f4d27fff84adea37d6869d94268c39ec1d7e83120950490ac2f9814e7"
+    "size": 1625728,
+    "sha256": "5521a19575859dc8b0325eb343d92498d68467ccceb4f2b2882fb9076bf23f81",
+    "sig": "d660e73da7b2e47da4e1bbb114daa3f3fdb6ea5991c4c27b5bb222a8569c750cf1a07d58bbac552cdaf7373455574508d82d7f812805a62b7b194184419ab79b",
+    "vsig": "b1bc475b36cd3f05a269f1806220c7223a252def9ee042224448cee5e760609639f36a260a264a3dc4bf7ade85b56c9bd12241a845563c8710c2c3c7df6dac17"
   }
 }
