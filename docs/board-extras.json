@@ -1,5 +1,5 @@
 {
-  "note": "Owned by the web flasher chat. Device links and printable cases per board id. The nightly firmware build never touches this file. Boards with a case get an Amazon affiliate link ('amazon') to the exact listing we bought; it shows only when amazonTag and the url are set, otherwise the plain 'link' shows. 'liveBoards': while set, the page shows only these boards (first live test, owner 2026-11-28). 'tested': board ids the owner has confirmed on real hardware; shown as Tested even if the build says Beta. 'bootSteps'/'bootAfter': install-mode steps shown as numbered chips; 'linkNote': short line under the product link; 'caseFacts': chips above the case tiles (caseNote is the old single line).",
+  "note": "Owned by the web flasher chat. Device links and printable cases per board id. The nightly firmware build never touches this file. Boards with a case get an Amazon affiliate link ('amazon') to the exact listing we bought; it shows only when amazonTag and the url are set, otherwise the plain 'link' shows. 'liveBoards': while set, the page shows only these boards (first live test, owner 2026-11-28). 'tested': board ids the owner has confirmed on real hardware; shown as Tested even if the build says Beta. 'bootSteps'/'bootAfter': install-mode steps shown as numbered chips; 'linkNote': short line under the product link; 'caseFacts': chips above the case tiles (caseNote is the old single line). 'best'/'about': label and short description shown under About this board in the Install step (replaced the Recommended setups section, owner 2026-12-10).",
   "liveBoards": [
     "heltec_v4",
     "heltec_v4_tft",
@@ -110,7 +110,9 @@
         "Press Install"
       ],
       "bootAfter": "Press RST when it's done.",
-      "linkNote": "Have a V4-R8? Pick its own card."
+      "linkNote": "Have a V4-R8? Pick its own card.",
+      "best": "Best DIY build",
+      "about": "Our tested board and the cheapest full build: add Heltec’s plug-in L76K GPS module and print the case below. Pocket size, same features as the touch kit."
     },
     "heltec_v4_tft": {
       "link": {
@@ -127,16 +129,22 @@
         "Wait 2 s, let go",
         "Press Install"
       ],
-      "bootAfter": "Press RST when it's done."
+      "bootAfter": "Press RST when it's done.",
+      "best": "Best for the dash",
+      "about": "The V4 in a finished case with a 2.8″ touch screen. Strong LoRa radio; add the L76K GPS option."
     },
     "tbeam_supreme": {
       "band": "Multiple versions available. Get the 915 MHz version.",
-      "mesh": "LILYGO T-Beam Supreme"
+      "mesh": "LILYGO T-Beam Supreme",
+      "best": "DIY alternative",
+      "about": "GPS built in, with a 1.3″ screen."
     },
     "tdeckplus": {
       "band": "Multiple versions available. Get the 915 MHz version.",
       "mesh": "LILYGO T-Deck",
-      "meshcore": true
+      "meshcore": true,
+      "best": "Best all-in-one handheld",
+      "about": "LoRa, GPS, touch screen, keyboard and battery in one finished case. Nothing to build. Similar: the LilyGO T-Lora Pager."
     },
     "t3s3": {
       "band": "Multiple versions available. Get the 915 MHz SX1262 version.",
@@ -157,7 +165,9 @@
     },
     "tlora_pager": {
       "band": "Multiple versions available. Get the 915 MHz SX1262 version (not the LR1121).",
-      "mesh": "LILYGO T-LoRa Pager"
+      "mesh": "LILYGO T-LoRa Pager",
+      "best": "Handheld with a keyboard",
+      "about": "Keyboard, GPS and LoRa with a 2.33″ color screen. Similar to the LilyGO T-Deck Plus."
     },
     "vision_t190": {
       "mesh": "Heltec Vision Master T190"
@@ -200,6 +210,10 @@
       ],
       "bootAfter": "Press RST when it's done.",
       "linkNote": "Needs its own install."
+    },
+    "tembed_cc1101": {
+      "best": "Best for sub-GHz, NFC and IR",
+      "about": "Finished handheld that picks up tire sensors, key fobs, remotes and sub-GHz tripwires. No LoRa, so no texting on its own: pair it with a LoRa board such as the Heltec V4 for the most coverage."
     }
   },
   "caseNote": "Two-part snap fit, no screws or supports, fitted on the Heltec V4. Print the top upside down.",
