@@ -281,14 +281,13 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
     <div class="eyebrow">Step 1 of 3</div>
     <h2>Pick your board</h2>
     <dl class="facts">
-      <div><dt>Compatibility</dt><dd>Needs an <b>ESP32-S3</b> board (plain ESP32, C3 and C5 won&rsquo;t work). We list only the boards we&rsquo;re testing; more will be added after real-world testing.</dd></div>
-      <div><dt>Radio version</dt><dd>LoRa boards come in several frequencies. Each card says which to buy.</dd></div>
-      <div><dt>Coverage</dt><dd>Tap <b>What it finds</b> on a card to see what it detects.</dd></div>
+      <div><dt>Compatibility</dt><dd><b>ESP32-S3</b> boards only. More come after testing.</dd></div>
+      <div><dt>Radio version</dt><dd>Each card says which frequency to buy.</dd></div>
     </dl>
     <div class="legend" aria-hidden="true"><span><i style="border:1px solid #D9D4CC;background:#fff"></i>Every board</span><span><i style="background:#F3E6CF;border-color:#D8C6AA"></i>Added by LoRa boards</span><span><i style="background:#E3EBDD;border-color:#BFCFB5"></i>Added by sub-GHz boards</span></div>
     <div class="finder" id="finder" hidden>
       <button class="btn2" id="findBtn" type="button">Find my board</button>
-      <p>Not sure which board you have? Plug it in and let the page check.</p>
+      <p>Plug it in and the page checks.</p>
       <p id="findMsg" role="status" aria-live="polite"></p>
     </div>
     <div id="families"></div>
@@ -307,14 +306,14 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
         <li>Use a USB <strong>data</strong> cable (some only charge).</li>
         <li>Pick the port that appears when you plug in (often “USB JTAG/serial” or “CP210x”).</li>
         <li>A first install erases the board. An update keeps your settings.</li>
-        <li>When done, the board restarts and starts listening. Nothing to set up.</li>
+        <li>When done, the board restarts and starts listening.</li>
       </ol>
     </div>
     <div class="col" id="pair">
       <div class="eyebrow">Step 3 of 3</div>
       <h2>Pair your phone</h2>
       <div id="pairbtn" hidden>
-      <p class="pick" style="margin:6px 0 10px"><strong>First, on the <span id="pbname">board</span>:</strong> it only accepts a phone when you ask.</p>
+      <p class="pick" style="margin:6px 0 10px"><strong>First, on the <span id="pbname">board</span>:</strong></p>
       <ol class="pair">
       <li><b>A</b><div>The screen shows the controls. <span data-t="tap the button twice" data-h="hold the button for 1 second" data-k="press the knob" data-up="1">Tap the button twice</span> for OK.</div></li>
       <li><b>B</b><div>At <strong>No phone paired yet</strong>, <span data-t="tap twice" data-h="hold it for 1 second" data-k="press the knob" data-up="0">tap twice</span> again.</div></li>
@@ -324,9 +323,9 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
       </div>
       <ol class="pair">
       <li><b>1</b><div>Open <strong>⋮ Settings → Dash Detector</strong>.</div></li>
-      <li><b>2</b><div>Tap your detector under <strong>Your detectors</strong>.<span class="pb-pin" hidden> When asked for a <strong>PIN</strong>, type the code on the board&rsquo;s screen.</span> It gets its own <strong>Detector</strong> tab.</div></li>
+      <li><b>2</b><div>Tap your detector under <strong>Your detectors</strong>.<span class="pb-pin" hidden> Type the code from its screen.</span></div></li>
     </ol>
-      <p class="pick">The first phone to pair owns it and reconnects by itself. Trouble? See <a href="#fix">Fixes</a>.</p>
+      <p class="pick">The first phone to pair owns it. Trouble? See <a href="#fix">Fixes</a>.</p>
       <p class="more">Next: <a href="https://rockcatlabs.com/detector.html#use">using the Dash Detector</a>.</p>
     </div>
   </div>
@@ -339,10 +338,10 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
         <h3 class="minor">Fixes</h3>
         <div class="fixgrid">
         <details><summary>The Install button is gray</summary><p>Use Chrome or Edge on a computer.</p></details>
-        <details><summary>No port shows up</summary><p><strong>Heltec V4 or touch kit:</strong> unplug, hold <strong>PRG</strong>, plug in, wait 2 seconds, release PRG and press Install. Press <strong>RST</strong> when done.</p><p>Otherwise try another data cable or port. Heltec V3 on Windows: install the CP210x driver.</p></details>
+        <details><summary>No port shows up</summary><p>Put the board in install mode (steps under the Install button), or try another data cable or port. Heltec V3 on Windows: install the CP210x driver.</p></details>
         <details><summary>Stuck at “Connecting”</summary><p>Hold <strong>BOOT</strong> (<strong>PRG</strong> on Heltec boards), tap <strong>RST</strong>, release BOOT and press Install again.</p></details>
         <details><summary>Heltec V4 touch kit: blank screen after installing</summary><p>A new kit may need two installs. Press <strong>Install</strong> again.</p></details>
-        <details><summary>The page can't tell which board it is</summary><p>A new board can&rsquo;t name itself yet. Check the model printed on it, tap its card, then press Install.</p></details>
+        <details><summary>The page can't tell which board it is</summary><p>Check the model printed on it and tap its card.</p></details>
         <details><summary>The app says “Paired with another phone”</summary><p>Forget the detector on that phone, or turn the detector off and on and, within 1 minute, hold its button for 5 seconds. Then pair again: Menu &gt; Pair a phone.</p></details>
         <details><summary>The app can't find the detector</summary><p>Turn on Bluetooth, stay close, then unplug and replug the detector.</p></details>
         <details><summary>The screen is dark</summary><p>Tap the button to wake it.</p></details>
@@ -375,9 +374,9 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
   // 2026-11-30: the T-Embed CC1101 is recommended when offline messaging isn't a priority). Shown only once the board is built and live.
   // adds: what the board adds in Trail Dash on top of the standard features every board has (owner, 2026-11-30 1:48 AM: tier the features).
   const FEATURED = {
-    heltec_v4: { tag: "Recommended · add a GNSS (GPS) module", why: "With the plug-in GPS module: every feature, including offline texting.",
+    heltec_v4: { tag: "Recommended", why: "With the plug-in GPS module: every feature, including offline texting.",
       adds: ["LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"] },
-    tembed_cc1101: { tag: "Recommended · broadest scanning, no offline texting", why: "Ready-made handheld with the widest scanning. No LoRa, so no offline texting.",
+    tembed_cc1101: { tag: "Recommended", why: "Handheld with the widest scanning. No LoRa, so no texting.",
       adds: ["Key fobs, tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 / 900 MHz activity and jamming"] }
   };
   // What each board finds, shown in a dropdown under its card (owner, 2026-12-01 5:04 AM: replaces the "What each board finds" section;
@@ -408,13 +407,13 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
         <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span><span class="s">${esc(b.model)} · ${esc(b.screen)}</span>${band(b.id) ? `<span class="radio">${esc(band(b.id))}</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}</span>
         <span class="tags"><span class="tag t-rec">${esc(FEATURED[b.id].tag)}</span><span class="tag ${cls}">${t}</span>${fwTag(b.id)}</span></button>${finds(b)}</div>`;
     }).join("");
-    fams.innerHTML = (feat ? `<section class="fam feat"><h3>Recommended</h3><p class="recnote">A <b>Heltec V4 with the GPS module</b>, or the <b>LilyGO T-Embed CC1101</b> for the widest scanning (no texting).</p><div class="grid">${feat}</div></section>` : "") + data.families.map(f => {
+    fams.innerHTML = (feat ? `<section class="fam feat"><h3>Recommended</h3><div class="grid">${feat}</div></section>` : "") + data.families.map(f => {
       const bs = data.boards.filter(b => b.family === f.id && !FEATURED[b.id]);
       if (!bs.length) return "";
       return `<section class="fam"><h3>${esc(f.name)}</h3><div class="grid">${bs.map(b => {
         const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
         return `<div class="cw"><button class="card${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
-          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.screen)}</span>${band(b.id) ? `<span class="radio">${esc(band(b.id))}</span>` : ""}${((extras.boards || {})[b.id] || {}).note ? `<span class="note">${esc(extras.boards[b.id].note)}</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}
+          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.screen)}</span>${band(b.id) ? `<span class="radio">${esc(band(b.id))}</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}
           <span class="tags"><span class="tag ${cls}">${t}</span>${fwTag(b.id)}</span></button>${finds(b)}</div>`;
       }).join("")}</div></section>`;
     }).join("");
@@ -510,7 +509,7 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
       cs = `<section class="xs"><h4>Printable cases</h4><p class="cfacts">${facts}</p><div class="ctiles">${tiles}</div>${extras.fitNote ? `<p class="fit">${esc(extras.fitNote)}</p>` : ""}</section>`;
     } else if (picked) cs = `<section class="xs"><h4>Printable cases</h4><p class="xm">No case for this board yet.</p></section>`;
     // 0. About this board: the old Recommended setups section moved here (owner 2026-12-10 6:29 PM "remove this section, the install section can have this information")
-    const about = (x.best || x.about) ? `<section class="xs"><h4>About this board</h4>${x.best ? `<p class="xbest">${esc(x.best)}</p>` : ""}${x.about ? `<p class="xabout">${esc(x.about)}</p>` : ""}<p class="xm">Start with one board. Add more later and Trail Dash splits the work between them.</p></section>` : "";
+    const about = (x.best || x.about) ? `<section class="xs"><h4>About this board</h4>${x.best ? `<p class="xbest">${esc(x.best)}</p>` : ""}${x.about ? `<p class="xabout">${esc(x.about)}</p>` : ""}</section>` : "";
     el.innerHTML = `<div class="extras">${boot}${note}${about}${board}${other}${cs}</div>`;
   };
 
