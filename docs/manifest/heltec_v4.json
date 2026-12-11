@@ -1,28 +1,28 @@
-﻿{
-    "name":  "Dash Detector (Heltec V4 (OLED))",
-    "version":  "D0.52",
-    "new_install_prompt_erase":  true,
-    "builds":  [
-                   {
-                       "chipFamily":  "ESP32-S3",
-                       "parts":  [
-                                     {
-                                         "path":  "../firmware/heltec_v4.bin",
-                                         "offset":  0
-                                     }
-                                 ]
-                   }
-               ],
-    "board":  "heltec_v4",
-    "chip":  "ESP32-S3",
-    "flash":  16777216,
-    "size":  16777216,
-    "sha256":  "fc2e9c0ddca95575106015a5dfeba69d9979dab6c4038b16bafc90e9ecd65814",
-    "ota":  {
-                "path":  "../firmware/heltec_v4.ota.bin",
-                "size":  1625328,
-                "sha256":  "51a69e29ee8fd189ceca04f7e82f854270eb459f01ac41beb6c585e8d0fc21a2",
-                "sig":  "1bdd3c01eb6c28e72fdc1a39c3487391e1dd35bd45b0ff93f31c4b9032f4c14c206b02c46aa3235735c95237276761dfc50b684f602c367ee07229ffcec7eb6a",
-                "vsig":  "c0d79e2810e86a3d5d32e6d1b9c0ebd5639f6437367fa2ac8ce5d1bf258d9eb2f587d0ee0635135675205346cb476e55ef72bcac16fc69dfb724ae6dc818c6a6"
-            }
+{
+  "name": "Dash Detector (Heltec V4 (OLED))",
+  "version": "D0.53",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "../firmware/heltec_v4.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ],
+  "board": "heltec_v4",
+  "chip": "ESP32-S3",
+  "flash": 16777216,
+  "size": 16777216,
+  "sha256": "9fc7191e0a5b6e72479f6fb5ccd89bf42f5b57dbff3e38aa7432f2ee20738119",
+  "ota": {
+    "path": "../firmware/heltec_v4.ota.bin",
+    "size": 1625328,
+    "sha256": "713cd601b7e99d38b5e7981d331fe1d830296030178a4936d9ce4264c51cf383",
+    "sig": "4f1cf880705b56d143652e8f2d958576e0558cd6670f2ef9c37878853f1d7de15e2c179e35c80ca1c9eb294006203912a380eb461a143c3333d33c1d45869421",
+    "vsig": "18c1c8c70a822d437c2c8e6b3aa1be46847a5c21b17be5162b4b1d3b30154fd1e7e2c89f4d27fff84adea37d6869d94268c39ec1d7e83120950490ac2f9814e7"
+  }
 }
