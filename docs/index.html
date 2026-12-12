@@ -741,7 +741,15 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
     document.getElementById("meta").textContent = live
       ? `Latest Guard firmware. Ready for ${n === 1 ? "one board" : n + " boards"}; more are on the way.`
       : `Latest Guard firmware. ${n} of ${d.boards.length} boards ready to install; more are on the way.`;
-    document.getElementById("foot").textContent = `Latest Guard firmware (${d.version}). Installs in your browser; nothing is uploaded.`;
+    // with liveBoards set, the footer names only the shown boards' firmware (owner 2026-12-12: installer shows only the boards still being updated)
+    let footVer = d.version;
+    if (live) {
+      const m = String(d.version || "").match(/^(\S+) \((.+)\)$/), per = {};
+      if (m) for (const x of m[2].split(/;\s*/)) { const f = x.match(/^(\S+) for the (.+)$/); if (f) for (const nm of f[2].split(" and ")) per[nm.trim()] = f[1]; }
+      const vs = [...new Set(d.boards.map(b => per[b.name] || (m ? m[1] : d.version)))];
+      footVer = vs.join(", ");
+    }
+    document.getElementById("foot").textContent = `Latest Guard firmware (${footVer}). Installs in your browser; nothing is uploaded.`;
     render(); loadFw();
   }).catch(() => { document.getElementById("meta").textContent = "Couldn't load the board list (boards.json)."; });
 }

@@ -2,20 +2,14 @@
   "note": "Owned by the web flasher chat. Device links and printable cases per board id. The nightly firmware build never touches this file. Boards with a case get an Amazon affiliate link ('amazon') to the exact listing we bought; it shows only when amazonTag and the url are set, otherwise the plain 'link' shows. 'liveBoards': while set, the page shows only these boards (first live test, owner 2026-11-28). 'tested': board ids the owner has confirmed on real hardware; shown as Tested even if the build says Beta. 'bootSteps'/'bootAfter': install-mode steps shown as numbered chips; 'linkNote': short line under the product link; 'caseFacts': chips above the case tiles (caseNote is the old single line). 'best'/'about': label and short description shown under About this board in the Install step (replaced the Recommended setups section, owner 2026-12-10).",
   "liveBoards": [
     "heltec_v4",
-    "heltec_v4_tft",
-    "heltec_v4r8",
-    "heltec_v4r8_tft",
-    "heltec_v3",
-    "tbeam_supreme",
-    "vision_t190",
-    "tbeam_1w",
-    "tlora_pager",
-    "tdeckplus",
-    "tembed_cc1101"
+    "tembed_cc1101",
+    "tlora_pager"
   ],
   "tested": [
     "heltec_v4",
-    "heltec_v4_tft"
+    "heltec_v4_tft",
+    "tembed_cc1101",
+    "tlora_pager"
   ],
   "usb": {
     "303a:1001": [
