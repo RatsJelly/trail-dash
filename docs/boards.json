@@ -1,5 +1,5 @@
 {
-  "version": "D0.27 (D0.61 for the Heltec V4 (OLED) and LilyGO T-Lora Pager and LilyGO T-Embed CC1101; D0.42 for the Heltec V4 touch kit and LilyGO T-Deck Plus)",
+  "version": "D0.27 (D0.62 for the Heltec V4 (OLED) and LilyGO T-Lora Pager and LilyGO T-Embed CC1101; D0.42 for the Heltec V4 touch kit and LilyGO T-Deck Plus)",
   "built": "2026-12-12",
   "families": [
     {
