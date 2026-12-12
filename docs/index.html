@@ -252,7 +252,7 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
     <div>
       <div class="eyebrow">Rockcat Labs · Wireless safety add-on</div>
       <h1>Trail Dash Guard</h1>
-      <p class="lede">Turn a low-cost board into a guard that watches for trackers, drones, hidden cameras and police gear. Alerts show on its screen and in Trail Dash.</p>
+      <p class="lede">Turn a low-cost board into a guard that watches for tags, drones, hidden cameras and police gear. Alerts show on its screen and in Trail Dash.</p>
       <ol class="steps"><li><b>1</b><div><strong>Pick your board</strong>, or let the page find it.</div></li><li><b>2</b><div><strong>Install</strong> in Chrome or Edge on a computer.</div></li><li><b>3</b><div><strong>Pair your phone</strong> in the Trail Dash app.</div></li></ol>
       <div class="ctas"><a class="btn" href="#boards">Install now</a><button class="btn btn-alt" id="heroFind" type="button" hidden>Find my board</button></div>
       <p class="noboard">No board yet? <a href="#boards">See which one to buy</a>.</p>
@@ -376,14 +376,14 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan,#E8D0A6);fon
   // adds: what the board adds in Trail Dash on top of the standard features every board has (owner, 2026-11-30 1:48 AM: tier the features).
   const FEATURED = {
     heltec_v4: { tag: "Recommended", why: "With the plug-in GPS module: every feature, including offline texting.",
-      adds: ["LoRa finds: mesh radios, LoRa trackers, 900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"] },
+      adds: ["LoRa finds: mesh radios, LoRa tags, 900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"] },
     tembed_cc1101: { tag: "Recommended", why: "Handheld with the widest scanning. No LoRa, so no texting.",
       adds: ["Key fobs, tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 / 900 MHz activity and jamming"] }
   };
   // What each board finds, shown in a dropdown under its card (owner, 2026-12-01 5:04 AM: replaces the "What each board finds" section;
   // keep the colours: plain = every board, tan = LoRa boards, sage = sub-GHz coverage)
-  const FINDS_ALL = ["Trackers that follow you", "Drones and hidden cameras", "Wi-Fi attacks and jamming", "Card skimmers", "Police and surveillance gear", "Camp watch", "SOS and off-grid messages via Meshtastic", "Updates from your phone"];
-  const FINDS_LORA = ["Mesh radios", "LoRa trackers", "900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"];
+  const FINDS_ALL = ["Tags that follow you", "Drones and hidden cameras", "Wi-Fi attacks and jamming", "Card skimmers", "Police and surveillance gear", "Camp watch", "SOS and off-grid messages via Meshtastic", "Updates from your phone"];
+  const FINDS_LORA = ["Mesh radios", "LoRa tags", "900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"];
   const FINDS_SUB = ["Key fobs", "Tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 / 900 MHz activity and jamming"];
   const SUBGHZ = new Set(["tembed_cc1101"]);
   const finds = b => {
