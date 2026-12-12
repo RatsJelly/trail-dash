@@ -81,7 +81,7 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .card[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .card.off{cursor:default;opacity:.55}.card.off:hover{border-color:var(--line)}
 .card .n{font-weight:600;font-size:17px;letter-spacing:-.01em}.card .m{color:var(--muted);font-size:15px}.card .s{color:var(--muted);font-size:13px;opacity:.85}
-.card.big{min-height:0;padding:22px 24px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 22px;border-color:#D8C6AA}
+.card.big{min-height:0;padding:22px 24px;flex-direction:row;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:8px 22px;border-color:#D8C6AA}
 .card.big .txt{display:flex;flex-direction:column;gap:4px;flex:1 1 320px}
 .card.big .n{font-size:20px}.card.big .why{color:var(--ink);font-size:15px}
 .card.big .app{display:block;margin:10px 0 6px;font-size:15px;color:var(--muted)}.card.big .app b{display:block;color:var(--ink);font-size:14px;font-weight:600;margin-bottom:4px}.card.big .app ul{margin:0;padding-left:18px}.card.big .app li{margin:3px 0}.card.big .app li.only{color:var(--ink);font-weight:600}.card.big .app li.only::marker{color:var(--accent)}.card.big .app li.only span{background:#F3E6CF;box-shadow:0 0 0 3px #F3E6CF;border-radius:3px}.card.big .app li.only em{font-style:normal;font-size:12px;font-weight:600;color:var(--accent);border:1px solid #D8C6AA;border-radius:99px;padding:1px 8px;margin-left:10px;white-space:nowrap}
@@ -182,7 +182,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 
 /* compact board cards (owner, 2026-12-01 5:17 AM) */
-#families .grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+#families .grid{grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px}
 #families .feat .grid{grid-template-columns:minmax(0,1fr)}
 #families .card{min-height:0;padding:13px 15px 10px;gap:2px}
 #families .card .n{font-size:15.5px}
@@ -199,7 +199,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 #families .finds summary::after{width:6px;height:6px}
 #families .cw{border-radius:14px}
 #families .fbody{left:-16px;right:-16px}
-@media(max-width:560px){#families .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#families .grid{grid-template-columns:minmax(0,1fr)}}
 
 /* colour dots beside What it finds */
 .frow{display:flex;align-items:center;gap:10px;position:relative;margin:0 20px 14px;padding-top:10px;border-top:1px solid var(--line)}
