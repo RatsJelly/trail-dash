@@ -6,9 +6,11 @@
 #   - the ota "sig" (over SHA-256 of the image) and "vsig" (over SHA-256(image sha256 || "TDDv" || version)) are valid
 #     ECDSA P-256 signatures by the owner's signing key (TrailDashOtaSigning on the build PC), pinned below
 #   - the signed app image is the one inside the install image, and the install image carries the same public key
+#   - D0.68 and newer: the app image carries exactly one board mark, "TDBRD1:<this board's id>|" (the Guard refuses an
+#     update without its own; firmware core/ota.h)
 # Prints "OK <id> <version>" or "FAIL <id>: <reason>" per board; exits 1 if any board fails.
 # Works for both the PC builder's output and the app build's (Android Studio runs the same build_all.ps1).
-import hashlib, json, sys
+import hashlib, json, re, sys
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import Prehashed, encode_dss_signature
 from cryptography.hazmat.primitives import hashes
@@ -52,6 +54,11 @@ def check(web: str, bid: str) -> str:
         return f"FAIL {bid}: the signed app image is not the one inside the install image"
     if PUB_HEX.encode() not in img:
         return f"FAIL {bid}: install image does not carry the owner's public key"
+    vm = re.fullmatch(r"D(\d+)\.(\d+)", ver)
+    if vm and (int(vm.group(1)), int(vm.group(2))) >= (0, 68):
+        marks = sorted(set(re.findall(rb"TDBRD1:([a-z0-9_]+)\|", app)))
+        if marks != [bid.encode()]:
+            return f"FAIL {bid}: board mark in the app image is {[x.decode() for x in marks]}, expected ['{bid}']"
     return f"OK {bid} {ver}"
 
 
