@@ -1,28 +1,28 @@
-{
-  "name": "Dash Detector (LilyGO T-Embed CC1101)",
-  "version": "D0.64",
-  "new_install_prompt_erase": true,
-  "builds": [
-    {
-      "chipFamily": "ESP32-S3",
-      "parts": [
-        {
-          "path": "../firmware/tembed_cc1101.bin",
-          "offset": 0
-        }
-      ]
-    }
-  ],
-  "board": "tembed_cc1101",
-  "chip": "ESP32-S3",
-  "flash": 16777216,
-  "size": 16777216,
-  "sha256": "a356cd88ba01ab796030cd4622653ef737d5abb5e0a47de01c4aa630c560d7ae",
-  "ota": {
-    "path": "../firmware/tembed_cc1101.ota.bin",
-    "size": 1422112,
-    "sha256": "30acc0aeea8676ae60d6a8c0e9b47dff1e0830e1666d76a216ac20b7ead33c98",
-    "sig": "54ca8cbfd7eec5a01ca78c129e54cc43b8df638a4713e16f447ff66b3c2287946f3eaab016fcdebad9dad7405806ff10583c80672d50d63e23489ff5d9f0dc94",
-    "vsig": "d51b1218c6066ac230d3125abfef40359d4fd3f8a64a9f2b5cde324e2f429cdf547666f79b7835b213589ccd6347624cdf8fc165b91898a2227d4f1360120e9c"
-  }
+﻿{
+    "name":  "Dash Detector (LilyGO T-Embed CC1101)",
+    "version":  "D0.65",
+    "new_install_prompt_erase":  true,
+    "builds":  [
+                   {
+                       "chipFamily":  "ESP32-S3",
+                       "parts":  [
+                                     {
+                                         "path":  "../firmware/tembed_cc1101.bin",
+                                         "offset":  0
+                                     }
+                                 ]
+                   }
+               ],
+    "board":  "tembed_cc1101",
+    "chip":  "ESP32-S3",
+    "flash":  16777216,
+    "size":  16777216,
+    "sha256":  "ef890a0264c32880c490e51be17f734054a51dfd19e8f774f4a9f9f8c8516aee",
+    "ota":  {
+                "path":  "../firmware/tembed_cc1101.ota.bin",
+                "size":  1423312,
+                "sha256":  "50790195bdf972f31d7820744c55b20bd762cf7c87d66a55d7d260644695ffa7",
+                "sig":  "80ee12e317e34bbb07c15646b38759bdc29caee356fc676863f81ce96e12937733f564fd22ac81c0d1c0f562505cdf2b303ac7789998e6855f19c69618e875c5",
+                "vsig":  "4b98326a38686414800734301a3cb36e921220b2b0c53d93547717a2e3e6ed3ad3ed18235d7fbac74ba6843da94aed1f8639e49efaf4ab4288acc90a880ada93"
+            }
 }
