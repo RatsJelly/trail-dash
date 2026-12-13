@@ -137,6 +137,14 @@
     },
     "tdeckplus": {
       "band": "Multiple versions available. Get the 915 MHz version.",
+      "boot": "Not found, or it won't install over Meshtastic? Turn it off with the side switch, hold the trackball pressed in, turn it on, let go and press Install.",
+      "bootSteps": [
+        "Switch it off",
+        "Hold the trackball in",
+        "Switch it on, let go",
+        "Press Install"
+      ],
+      "bootAfter": "The trackball is its BOOT button. Switch it off and on when it's done.",
       "mesh": "LILYGO T-Deck",
       "meshcore": true,
       "best": "Best all-in-one handheld",
