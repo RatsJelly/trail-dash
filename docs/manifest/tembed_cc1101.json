@@ -1,6 +1,6 @@
 ﻿{
     "name":  "Dash Detector (LilyGO T-Embed CC1101)",
-    "version":  "D0.72",
+    "version":  "D0.73",
     "new_install_prompt_erase":  true,
     "builds":  [
                    {
@@ -17,12 +17,12 @@
     "chip":  "ESP32-S3",
     "flash":  16777216,
     "size":  16777216,
-    "sha256":  "d1e564c7598f968e2198f2fc70daddffd1c924838bd62dcd7ef6f0b7b10a0c58",
+    "sha256":  "782aff76865c412f0e8188a0d508bea1b5f4743ffe17a72fa2e9403855717a8a",
     "ota":  {
                 "path":  "../firmware/tembed_cc1101.ota.bin",
-                "size":  1426272,
-                "sha256":  "a30c08729d3a3bd0c11754408e9eadf54383ad39a7dc7a3bf02453bc39db8214",
-                "sig":  "f1b286309b43d03e4a30175cb0cf34aee03d02f44c82ca4046cdcb79eb53365a29a0f6d3b52b13390e2bd1112ee23f6c8c7a033051071620149b7b2c2d078d16",
-                "vsig":  "36a2c78775c8ed18e567678a48350a357a5891795cbceadd76dcc3561ed34798a31e61b7388246b74008af09af1620bcabf1191c8aed67341cc72553e8f09d82"
+                "size":  1427392,
+                "sha256":  "69e741bde81ac29c815d842707c2a09d470cfc6e673112eb782d283a287647ec",
+                "sig":  "23fc3e4c6a794b4a7e4cd44259cc07a5e5e4b449daf15baaa3b0f3e220e2ad66888633d02e413c536cbf4187ab46459083b074607daea30ad7c2f3a611c209a7",
+                "vsig":  "1292e14eab9e9d22955cb35d1149a2ffd5a0adf64f25aec685a5a674f5e2044cbf06029e0e92b283117e9bdd9ae210581d9d46d0dabf44d6b2c257c8e958f4d4"
             }
 }
