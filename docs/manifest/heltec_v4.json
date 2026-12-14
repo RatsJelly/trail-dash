@@ -1,28 +1,28 @@
-{
-  "name": "Dash Detector (Heltec V4 (OLED))",
-  "version": "D0.75",
-  "new_install_prompt_erase": true,
-  "builds": [
-    {
-      "chipFamily": "ESP32-S3",
-      "parts": [
-        {
-          "path": "../firmware/heltec_v4.bin",
-          "offset": 0
-        }
-      ]
-    }
-  ],
-  "board": "heltec_v4",
-  "chip": "ESP32-S3",
-  "flash": 16777216,
-  "size": 16777216,
-  "sha256": "d0d0166953f0eb7286d50aae31e204e935bce0c75bc5ed986f4ea2ae81c7776d",
-  "ota": {
-    "path": "../firmware/heltec_v4.ota.bin",
-    "size": 1639104,
-    "sha256": "3054e58d6d1f377d74e8e90d9f6271b449d34214c10d89b2fe10b165da2a76c3",
-    "sig": "e394247cbd1fd0eee9197f855d20c7c4cc4fa9a3c0a508029726d216816dd73ee99755ed2b88dc63bc6f573e246ac6bcaf8e0750018c841c43c3ba614b63af15",
-    "vsig": "3554f190f30b72d21a06c636d135f71874c20a808f8ea9bb762787aa61d858669310bdf30e964f9d22d3ecab1c54855548f2f784f9fe2d20138f8026200a56c6"
-  }
+﻿{
+    "name":  "Dash Detector (Heltec V4 (OLED))",
+    "version":  "D0.77",
+    "new_install_prompt_erase":  true,
+    "builds":  [
+                   {
+                       "chipFamily":  "ESP32-S3",
+                       "parts":  [
+                                     {
+                                         "path":  "../firmware/heltec_v4.bin",
+                                         "offset":  0
+                                     }
+                                 ]
+                   }
+               ],
+    "board":  "heltec_v4",
+    "chip":  "ESP32-S3",
+    "flash":  16777216,
+    "size":  16777216,
+    "sha256":  "d3194aa095223e373e4665469001d9c080b323b4fba44698db2eec4950aac2ed",
+    "ota":  {
+                "path":  "../firmware/heltec_v4.ota.bin",
+                "size":  1639424,
+                "sha256":  "f3cb33d4bc4d93f09691c719c03c1175e8fe8c590115375ee894bf2a3fcc15c2",
+                "sig":  "81f53c30fe511d82245b1c68b129345ed0525d7736e392d3bcbe91cc6c7158ea374592c739b29dd2aa012bd570e9d757da33d5e4d2fca784a9ed78a5473149d2",
+                "vsig":  "76cae157180afb10225968afc74b6613c0998282efedfd902194b05a81bc846489912e687c1402a615ba4e4e744373335a02faa0c9a22c751e4752b108afa940"
+            }
 }
