@@ -1,28 +1,28 @@
-﻿{
-    "name":  "Dash Detector (Heltec V4 (OLED))",
-    "version":  "D0.78",
-    "new_install_prompt_erase":  true,
-    "builds":  [
-                   {
-                       "chipFamily":  "ESP32-S3",
-                       "parts":  [
-                                     {
-                                         "path":  "../firmware/heltec_v4.bin",
-                                         "offset":  0
-                                     }
-                                 ]
-                   }
-               ],
-    "board":  "heltec_v4",
-    "chip":  "ESP32-S3",
-    "flash":  16777216,
-    "size":  16777216,
-    "sha256":  "2def8b1c5e751df7944b6c56801f7db6812a2bc3b0e02eac4b98d01ce7397188",
-    "ota":  {
-                "path":  "../firmware/heltec_v4.ota.bin",
-                "size":  1640288,
-                "sha256":  "3b49f9cfa0f997a13b26f95a982094968b799ab66e588b1d552c57be245b1933",
-                "sig":  "7ac285daf34ff983c505ac331a3790bad489b35ebc4bb2400543ab166f802b3d3efede8bae0c0c33b636d094ec4a76f2a3d785deee7c788b74802eb043c2a990",
-                "vsig":  "2a02db7a95426d817cba116e603755a9c3f4ce00ecfa750923c311a1060764bf69ed5d276fb11046d9571ce2aad45dd6af3107c99490479b00ecadc5fcef2dd4"
-            }
+{
+  "name": "Dash Detector (Heltec V4 (OLED))",
+  "version": "D0.79",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "../firmware/heltec_v4.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ],
+  "board": "heltec_v4",
+  "chip": "ESP32-S3",
+  "flash": 16777216,
+  "size": 16777216,
+  "sha256": "dc8a75437026f2490b4078b2bc8554810d7c00584b26ce8bd127ef2b43d89373",
+  "ota": {
+    "path": "../firmware/heltec_v4.ota.bin",
+    "size": 1640208,
+    "sha256": "2186b3fbddaf8358e335a526c9a65191780fb1c9ceb9e719bdd8ac3bd4fedddf",
+    "sig": "9d24032145e5736d639dfa8615466b73e8ffe2a14b904536831bd6ee314f19358986c1a028b91a651212583426bcdca73ad5058d7cc6030bef97d012a5eb4f3b",
+    "vsig": "47909e7935d60cccb9ce1e906a5c42b026476878a898b38114f707c055b1d0181035fa0b1027bf6a066672feb2efc135cfbde78e886c15f5e6fe8328dca7e863"
+  }
 }

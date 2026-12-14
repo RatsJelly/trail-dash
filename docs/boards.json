@@ -1,6 +1,6 @@
 {
-  "version": "D0.78 (D0.74 for the Heltec V4 touch kit and LilyGO T-Deck Plus)",
-  "built": "2026-12-13",
+  "version": "D0.79 (D0.74 for the Heltec V4 touch kit and LilyGO T-Deck Plus)",
+  "built": "2026-12-14",
   "families": [
     {
       "id": "lora",
