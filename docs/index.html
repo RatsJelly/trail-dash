@@ -362,18 +362,18 @@ header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-w
         <h3 class="minor">Fixes</h3>
         <div class="fixgrid">
         <details><summary>The Install button is gray</summary><p>Use Chrome or Edge on a computer.</p></details>
-        <details><summary>No port shows up</summary><p>Put the board in install mode (steps under the Install button), or try another data cable or port. Heltec V3 on Windows: install the CP210x driver.</p></details>
+        <details><summary>No port shows up</summary><p>Put the board in install mode (steps under the Install button), or try another data cable or port. Boards with a CP210x chip on Windows: install the CP210x driver.</p></details>
         <details><summary>Stuck at “Connecting”</summary><p>Hold <strong>BOOT</strong> (<strong>PRG</strong> on Heltec boards), tap <strong>RST</strong>, release BOOT and press Install again.</p></details>
         <details><summary>Heltec V4 touch kit: blank screen after installing</summary><p>A new kit may need two installs. Press <strong>Install</strong> again.</p></details>
-        <details><summary>The page can't tell which board it is</summary><p>Check the model printed on it and tap its card.</p></details>
-        <details><summary>The app says “Paired with another phone”</summary><p>Forget the detector on that phone, or turn the detector off and on and, within 1 minute, hold its button for 5 seconds. Then pair again: Menu &gt; Pair a phone.</p></details>
-        <details><summary>The app can't find the detector</summary><p>Turn on Bluetooth, stay close, then unplug and replug the detector.</p></details>
+        <details><summary>The page can’t tell which board it is</summary><p>Check the model printed on it and tap its card.</p></details>
+        <details><summary>The app says “Paired with another phone”</summary><p>Forget the Guard on that phone, or turn the Guard off and on and, within 1 minute, hold its button for 5 seconds. Then pair again: Menu &gt; Pair a phone.</p></details>
+        <details><summary>The app can’t find the Guard</summary><p>Turn on Bluetooth, stay close, then unplug and replug the Guard.</p></details>
         <details><summary>The screen is dark</summary><p>Tap the button to wake it.</p></details>
         <details><summary>What Tested, Beta and Coming soon mean</summary><p><strong>Tested</strong>: confirmed on real hardware. <strong>Beta</strong>: built, not yet confirmed. <strong>Coming soon</strong>: not built yet.</p></details>
         </div>
       </div>
       <div class="stack">
-        <article class="info" id="privacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><h3>Privacy</h3><p>Finds stay on the detector and your phone; this page uploads nothing. One owner phone, encrypted link, signed updates. <a href="https://rockcatlabs.com/privacy.html">Privacy policy</a></p></article>
+        <article class="info" id="privacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><h3>Privacy</h3><p>Finds stay on the Guard and your phone; this page uploads nothing. One owner phone, encrypted link, signed updates. <a href="https://rockcatlabs.com/privacy.html">Privacy policy</a></p></article>
         <article class="info" id="responsible"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><h3>Use responsibly</h3><p>It can&rsquo;t catch everything and isn&rsquo;t an emergency service. Follow local radio laws.</p></article>
         <article class="info" id="contact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><h3>Contact</h3><p>Email <a href="mailto:support@rockcatlabs.com">support@rockcatlabs.com</a> with your board and firmware version.</p></article>
       </div>
@@ -382,7 +382,7 @@ header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-w
 </section>
 </main>
 <footer class="band"><div class="wrap"><div class="row"><a class="brand" href="https://rockcatlabs.com/"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><a href="mailto:support@rockcatlabs.com">support@rockcatlabs.com</a><a href="https://github.com/RatsJelly/trail-dash">GitHub</a><a href="https://rockcatlabs.com/radios.html#list">Tested radios</a><a href="https://rockcatlabs.com/support.html">Help</a><a href="https://rockcatlabs.com/versions.html">About</a><a href="https://rockcatlabs.com/privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div>
-<p id="foot">Guard firmware. Installs with ESP Web Tools in your browser; nothing is uploaded anywhere.</p><p class="tm">Meshtastic® is a registered trademark of Meshtastic LLC. Rockcat Labs is not affiliated with or endorsed by Meshtastic.</p><p class="tm">MeshCore is free software under the MIT licence. Trail Dash only links to it.</p><p id="aff" hidden>As an Amazon Associate, Rockcat Labs earns from qualifying purchases.</p></div></footer>
+<p id="foot">Guard firmware. Installs with ESP Web Tools in your browser; nothing is uploaded anywhere.</p><p class="tm">Meshtastic® is a registered trademark of Meshtastic LLC. Rockcat Labs is not affiliated with or endorsed by Meshtastic.</p><p class="tm">MeshCore is free software under the MIT license. Trail Dash only links to it.</p><p id="aff" hidden>As an Amazon Associate, Rockcat Labs earns from qualifying purchases.</p></div></footer>
 
 <script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
 <script>
@@ -413,7 +413,7 @@ header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-w
     const extra = SUBGHZ.has(b.id) ? ["sub", "Sub-GHz radio adds", FINDS_SUB] : b.family === "lora" ? ["lora", "LoRa radio adds", FINDS_LORA] : null;
     const chips = (list, cls) => `<ul class="fchips ${cls}">${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
     // colour dots beside the button for a quick glance (owner, 2026-12-01 5:25 AM): same colours as the legend
-    const dots = `<span class="fdots" role="img" aria-label="${extra ? (extra[0] === "lora" ? "Every board's finds plus LoRa" : "Every board's finds plus sub-GHz") : "Every board's finds"}"><i class="d-all"></i>${extra ? `<i class="d-${extra[0]}"></i>` : ""}</span>`;
+    const dots = `<span class="fdots" role="img" aria-label="${extra ? (extra[0] === "lora" ? "Every board’s finds plus LoRa" : "Every board’s finds plus sub-GHz") : "Every board’s finds"}"><i class="d-all"></i>${extra ? `<i class="d-${extra[0]}"></i>` : ""}</span>`;
     return `<div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p>${chips(FINDS_ALL, "f-all")}${extra ? `<p class="flbl">${extra[1]}</p>${chips(extra[2], "f-" + extra[0])}` : ""}</div></details>${dots}</div>`;
   };
   // Firmware version per board, read from each board's manifest (owner 2026-12-05 12:48 PM "list the firmware version for each board")
@@ -664,7 +664,7 @@ header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-w
       const watch = setInterval(() => {
         const st = (el._installState || {}).state, txt = el.shadowRoot ? el.shadowRoot.textContent || "" : "";
         if (!shown && (st === "finished" || /Installation complete/i.test(txt))) { shown = true; toast(`Installed on ${b.name} successfully`, "ok"); }
-        else if (!shown && (st === "error" || /Installation failed/i.test(txt))) { shown = true; toast("The install didn't finish. Unplug the board, plug it back in and try again.", "err"); }
+        else if (!shown && (st === "error" || /Installation failed/i.test(txt))) { shown = true; toast("The install didn’t finish. Unplug the board, plug it back in and try again.", "err"); }
       }, 500);
       el.addEventListener("closed", () => { clearInterval(watch); port.close().catch(() => {}); URL.revokeObjectURL(mp); }, { once: true });
       document.body.appendChild(el);
@@ -672,7 +672,7 @@ header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-w
     } catch {
       try { await port.close(); } catch {}
       if (mp) URL.revokeObjectURL(mp);
-      instMsg("The installer couldn't start. Unplug the board, plug it back in and press Install again.");
+      instMsg("The installer couldn’t start. Unplug the board, plug it back in and press Install again.");
     }
   };
   const installClick = async id => {
@@ -683,7 +683,7 @@ header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-w
       said = undefined;
     }
     if (said === undefined) {
-      instMsg("Checking the board. It may restart for a moment; that's normal.");
+      instMsg("Checking the board. It may restart for a moment; that’s normal.");
       ({ said, port } = await askBoardSafe(port));
       if (said && said.id === "unknown") said = null;
     }
@@ -691,7 +691,7 @@ header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-w
     if (said && said.id !== id) {   // the board names another model: don't install the wrong firmware
       const other = data.boards.find(x => x.id === said.id && x.available && x.status !== "planned");
       if (other) { choose(other.id); instMsg(`This board is a ${other.name}. Its card is picked now: press Install.`); }
-      else { heldPort = null; heldSaid = undefined; instMsg(`This board says it's "${said.id}", which isn't offered on this page yet.`); }
+      else { heldPort = null; heldSaid = undefined; instMsg(`This board says it’s "${said.id}", which isn’t offered on this page yet.`); }
       return;
     }
     openInstaller(id, said);
@@ -701,7 +701,7 @@ header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-w
     try { port = await navigator.serial.requestPort(); }
     catch { findMsg("No port picked. Plug the board in and try again."); return; }
     const info = port.getInfo ? port.getInfo() : {};
-    findMsg("Checking the board. It may restart for a moment; that's normal.");
+    findMsg("Checking the board. It may restart for a moment; that’s normal.");
     let said;
     ({ said, port } = await askBoardSafe(port));
     if (said && said.id === "unknown") said = null;   // a build without a board id: fall back to the USB chip
@@ -717,7 +717,7 @@ header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-w
     if (said) {   // the board named itself, but it isn't one this page offers: don't guess another board from the USB chip
       document.querySelectorAll(".card.maybe").forEach(c => c.classList.remove("maybe"));
       const all = (data.allBoards || []).find(b => b.id === said.id);
-      findMsg(`This board says it's ${all ? `a ${all.name}` : `"${said.id}"`} (Guard firmware ${fwShow(said.fw)}), which isn't offered on this page yet.`);
+      findMsg(`This board says it’s ${all ? `a ${all.name}` : `"${said.id}"`} (Guard firmware ${fwShow(said.fw)}), which isn’t offered on this page yet.`);
       heldPort = null; heldSaid = undefined;
       return;
     }
@@ -730,13 +730,13 @@ header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-w
       findMsg(`Found it: ${b.name}. Press Install (no need to pick the port again).`);
       choose(b.id);
     } else if (ids.length > 1) {
-      findMsg(`It's one of the ${ids.length} boards outlined below. Check the model printed on it, tap its card, then press Install (no need to pick the port again).`);
+      findMsg(`It’s one of the ${ids.length} boards outlined below. Check the model printed on it, tap its card, then press Install (no need to pick the port again).`);
       ids.forEach(id => document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.classList.add("maybe"));
       document.querySelector(".card.maybe")?.scrollIntoView({ block: "center" });
     } else {
       findMsg(info.usbVendorId == null
-        ? "The page can't tell which board this is. Tap yours below, then press Install (no need to pick the port again)."
-        : `The page doesn't know this board (USB ${key}). Tap yours below, then press Install, or email support@rockcatlabs.com.`);
+        ? "The page can’t tell which board this is. Tap yours below, then press Install (no need to pick the port again)."
+        : `The page doesn’t know this board (USB ${key}). Tap yours below, then press Install, or email support@rockcatlabs.com.`);
     }
   };
   document.getElementById("findBtn").addEventListener("click", findBoard);
@@ -774,7 +774,7 @@ header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-w
     }
     document.getElementById("foot").textContent = `Latest Guard firmware (${footVer}). Installs in your browser; nothing is uploaded.`;
     render(); loadFw();
-  }).catch(() => { document.getElementById("meta").textContent = "Couldn't load the board list (boards.json)."; });
+  }).catch(() => { document.getElementById("meta").textContent = "Couldn’t load the board list (boards.json)."; });
 }
 </script>
 </body>
