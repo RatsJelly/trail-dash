@@ -1,28 +1,28 @@
-﻿{
-    "name":  "Dash Detector (LilyGO T-Deck Plus)",
-    "version":  "D0.73",
-    "new_install_prompt_erase":  true,
-    "builds":  [
-                   {
-                       "chipFamily":  "ESP32-S3",
-                       "parts":  [
-                                     {
-                                         "path":  "../firmware/tdeckplus.bin",
-                                         "offset":  0
-                                     }
-                                 ]
-                   }
-               ],
-    "board":  "tdeckplus",
-    "chip":  "ESP32-S3",
-    "flash":  4194304,
-    "size":  4194304,
-    "sha256":  "810b1e6a71abc33886ef0c3ebb515c7ecea022b8e089032815151a61b4edbf9a",
-    "ota":  {
-                "path":  "../firmware/tdeckplus.ota.bin",
-                "size":  1676096,
-                "sha256":  "218b8daf858c436bf146deb25308b573ba54f368bbeb9c5e66b274785ddb72db",
-                "sig":  "b066c3f2f22cb6fcee15bbb3f9714a66e07aaec6023984fd08d08378ea192c7d312b09f397e350ea6142988be711c4b54e99af9560ba55b0a4d4e3da02eff771",
-                "vsig":  "5dca7b25dcc267d111776fb98fa22c29c14108186ed7bf7b169214f23b9bcd7fdcbe90c26a0f9532014002c461ff3dee947fb12e4822f6d36319501de2d7727d"
-            }
+{
+  "name": "Dash Detector (LilyGO T-Deck Plus)",
+  "version": "D0.74",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "../firmware/tdeckplus.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ],
+  "board": "tdeckplus",
+  "chip": "ESP32-S3",
+  "flash": 4194304,
+  "size": 4194304,
+  "sha256": "17098e02000005b02de11a6350cf8056b4ae7fa281f29ff36babbe54771a32d6",
+  "ota": {
+    "path": "../firmware/tdeckplus.ota.bin",
+    "size": 1676192,
+    "sha256": "4ee873edb0b578a4fe6672c1896802c618d48daf9aa2c05344702a59942fa7f2",
+    "sig": "f10e3e83aaae23ac465c4c7465d3bb3a4becae850298224ee596a4b234aa8b6e311331db5edd6dd0591af8a2b4be4ecfeba915bd666c2458064fd4f89ee4d40f",
+    "vsig": "be2232dd078fa9e2a86dea1af4d31dd302add113c58b4d20fda97d2ef2e55cbde7defac3a44d76966a2094f58024aca2884fcdc05a024692ac8483c34c27a1ea"
+  }
 }
