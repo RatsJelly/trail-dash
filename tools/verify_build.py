@@ -16,8 +16,8 @@ from cryptography.hazmat.primitives.asymmetric.utils import Prehashed, encode_ds
 from cryptography.hazmat.primitives import hashes
 from cryptography.exceptions import InvalidSignature
 
-PUB_HEX = ("04f98df8f9077cfad9bed1afd236721e2fb3633489047d9173fd05496017c1eba3"
-           "43e2efda3bc187c109bd66b22eb18e8a81db40eb6700b347130462c35ea4a5fa")
+PUB_HEX = ("04f4ea0c330f7f658c2847612f057141d810c256a5d215e11d233109f7dfb246d9"
+           "0571db8a2b483a56195a2e27f48a84294cfb285f580c14b799287b9b20b02afd")
 PUB = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), bytes.fromhex(PUB_HEX))
 
 
