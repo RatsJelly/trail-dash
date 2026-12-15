@@ -1,28 +1,28 @@
-{
-  "name": "Dash Detector (LilyGO T-Deck Plus)",
-  "version": "D0.74",
-  "new_install_prompt_erase": true,
-  "builds": [
-    {
-      "chipFamily": "ESP32-S3",
-      "parts": [
-        {
-          "path": "../firmware/tdeckplus.bin",
-          "offset": 0
-        }
-      ]
-    }
-  ],
-  "board": "tdeckplus",
-  "chip": "ESP32-S3",
-  "flash": 4194304,
-  "size": 4194304,
-  "sha256": "17098e02000005b02de11a6350cf8056b4ae7fa281f29ff36babbe54771a32d6",
-  "ota": {
-    "path": "../firmware/tdeckplus.ota.bin",
-    "size": 1676192,
-    "sha256": "4ee873edb0b578a4fe6672c1896802c618d48daf9aa2c05344702a59942fa7f2",
-    "sig": "f10e3e83aaae23ac465c4c7465d3bb3a4becae850298224ee596a4b234aa8b6e311331db5edd6dd0591af8a2b4be4ecfeba915bd666c2458064fd4f89ee4d40f",
-    "vsig": "be2232dd078fa9e2a86dea1af4d31dd302add113c58b4d20fda97d2ef2e55cbde7defac3a44d76966a2094f58024aca2884fcdc05a024692ac8483c34c27a1ea"
-  }
+﻿{
+    "name":  "Dash Detector (LilyGO T-Deck Plus)",
+    "version":  "D0.84",
+    "new_install_prompt_erase":  true,
+    "builds":  [
+                   {
+                       "chipFamily":  "ESP32-S3",
+                       "parts":  [
+                                     {
+                                         "path":  "../firmware/tdeckplus.bin",
+                                         "offset":  0
+                                     }
+                                 ]
+                   }
+               ],
+    "board":  "tdeckplus",
+    "chip":  "ESP32-S3",
+    "flash":  4194304,
+    "size":  4194304,
+    "sha256":  "b8801f593341287618e56f01340cf1f55e41a1337f1e51235f432438d2041fc8",
+    "ota":  {
+                "path":  "../firmware/tdeckplus.ota.bin",
+                "size":  1678448,
+                "sha256":  "68dbf339819aecadbdd3061c95cdb56332917bbe144ab8f2d655fa486a6c1cf2",
+                "sig":  "4dc9a6506a81bf7d97be6ac0ca33d06887727ea4f1d0dacc8416e4132ac6e19a54761fd539c3e384c75fb21b9c0a1b4b6205c6c739588da57efa9c8daf01fc61",
+                "vsig":  "577f12ea97e95761ebaffd899f80017ec0f2b9a2fda5a88947017f5006a6bc917ceb64566fea64fb32e28b9bde5e7cc75be985cda4fba1bc9f9a2c943176d7ef"
+            }
 }
