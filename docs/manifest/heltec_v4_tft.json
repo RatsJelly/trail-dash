@@ -17,12 +17,12 @@
     "chip":  "ESP32-S3",
     "flash":  16777216,
     "size":  16777216,
-    "sha256":  "a52cb4e90992d304d995b92bfef6feaee7f8eae7ea609d2bc7e5ee7b9fa74ca6",
+    "sha256":  "9abb6d4fbfe0249054d9d177f265a377657db2cd30dd84024fc8c50e31563ef7",
     "ota":  {
                 "path":  "../firmware/heltec_v4_tft.ota.bin",
                 "size":  1677744,
-                "sha256":  "443aafc2108aa94f7471e6cbc5c13d6a329eb03563f5c83b2e0a46ddf9d1d999",
-                "sig":  "88e5cc50d9d4598186e0c19410bb6246be088b7e3417a1770792512830a6f9830db9a6caeff64266d86c7e02be354c3828a51844cff72c2ec54838ade9c9ebd9",
-                "vsig":  "b4d5d5c84d3086335e679ff5966b6966980d8550cc55b785c2841c88311b3d81a7fd09b34dac9be053c35828557ff2db5d5222875d1a4a2fed30a217bd5053c6"
+                "sha256":  "f77d6609aeb9a3f47c987031d908fa287ac5ea3172e3d8bd919362f864157fa3",
+                "sig":  "61e63d0fc4a37b7a35393b0e65cf03dc0040fcb8494b68ef696159c94f4d05a164aa742ed09ecf5ca6a3bd6d3876023ac92473df69dcc41896ac0c6badc43840",
+                "vsig":  "cb1f22a99dcf6d5dc51dfdf37006e4b081a6ea292bc22b4cb1930e7b5f517b92abaa36de3365e7680fe09c696ff1c296cffdab630422fcde4742d2f42166a8b2"
             }
 }

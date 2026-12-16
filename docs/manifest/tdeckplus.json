@@ -17,12 +17,12 @@
     "chip":  "ESP32-S3",
     "flash":  4194304,
     "size":  4194304,
-    "sha256":  "083482840f053975e7d0718cb0087576a6de9d9b8332daf68203a18322bc4d43",
+    "sha256":  "30cddc57570b1a6203096c91679bab55c5f3540ff0fe2494b2a3acd78cf81215",
     "ota":  {
                 "path":  "../firmware/tdeckplus.ota.bin",
                 "size":  1679472,
-                "sha256":  "6cba43c1361b143515016f42395b035faddc317e792133292c42cd2ec43f6021",
-                "sig":  "de05b5b159582fe0b133bec09f4283d27204b2e512f9fb306466cd551df9c06d2527132427a18d38060b9912c8b414835d288ec68a0e5d2587698298dd9d2cb4",
-                "vsig":  "4ce741af414b7d741084c9e93a3bccfd896f87a09f463ad6083e7c32af314e8e799e86a251fa01ae760f6ec379dcbefc7eee0b5388f6ea80f7d36a1aabb33de3"
+                "sha256":  "46e4586c03f16d05ea8c17774754640c2ac76eede7f898e28354c7b65e1bf66f",
+                "sig":  "a0697c1e94d48165be8bb80fd5a285d01634dd2e4fe4976590dce025255f72b19df54391c0254343c6edb4f7f4ac47f7ef4a67f34558103757944667bdadff50",
+                "vsig":  "7d80d9ff4056b99574537a06b926461a79b3cd56a5c45bfff89e2a59e8fa0f51b649fac9447b11b7bbea87c0eb13fff13fca642a58f0df95bec02b92be158b51"
             }
 }

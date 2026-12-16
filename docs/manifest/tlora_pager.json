@@ -17,12 +17,12 @@
     "chip":  "ESP32-S3",
     "flash":  16777216,
     "size":  16777216,
-    "sha256":  "172361a1322374c4c9177488bdf0cca7254e8a1e04e8fcc57b573d44a3ba76ab",
+    "sha256":  "a7d7d95f89200060ea6ba194a967be5887d77ae22ea16b0f1049da849f4509a3",
     "ota":  {
                 "path":  "../firmware/tlora_pager.ota.bin",
                 "size":  1717824,
-                "sha256":  "90982f9f2ab1d1b1abd775e7db5d76aeb67eca476224a60207d61fecce2b79ad",
-                "sig":  "3d85dd4bab615df0fcb3faed42c54c3a71c3e855055bee8b5eed9fbcddd82581a1a11c8c8d5018829820e1567fcf9fbd3608759485fcaf8eb1bedeffb9e43ee3",
-                "vsig":  "32675db9e9f655b308e5a36b49d08bf99e149f59a0440cc63f3971175ccf7062321ed2479de54fbd7de6b9cfa5ad2f2b3b86e57b21edfbbd7c71ff5cea63b2d1"
+                "sha256":  "8596ae5f6fad5c829a8352b5b8d933fa7d72319805f1a4d744534fb9a543bd35",
+                "sig":  "d7c8c123def0840345a881fffbcef37e0363fbfcf45f6559c0996b1e156fa91f57b25e4c0ff44db4758481adecb7873d42b06f54f3867d0a09b5df6cdeb8526a",
+                "vsig":  "d58d6eea393e844840411347c2b3726ef497f528a76047728664a7ff6785cd51cb99c97409b27f1b8c9f9cef01e6f1bebf47d3cd81c7ffe860262c16d9024805"
             }
 }

@@ -17,12 +17,12 @@
     "chip":  "ESP32-S3",
     "flash":  16777216,
     "size":  16777216,
-    "sha256":  "74210366a3efcf7ab93bbe711f44237566392ee4a57a1102dd38c80d26724914",
+    "sha256":  "7c9363de0ef5d2674eba4a750ec4f9f57680d6247baa76112a058c8d6f6cf887",
     "ota":  {
                 "path":  "../firmware/tembed_cc1101.ota.bin",
                 "size":  1430192,
-                "sha256":  "34308bb1e33fc4c1c2cd1972238dd1f0c20c1fb957223d5bd141e192e3667640",
-                "sig":  "b24c644215994a63f0c5240f73d4a0cdaecbfc4aaa37c3d487f27a96fa9110505734e82dc0cda517693e61a3a8c02f092fe3a37c12589b07dd60125b29a072d7",
-                "vsig":  "2c8979e0c0335cb9e32f63fe22560c97b35a5c7ce59c9ebd2f4ed4fdf1170af07800636f6c7bda7de06b9e3de904b936da500262e835be07f883011fd2daf9c4"
+                "sha256":  "b7599202dba082ae9e5ec3fdb6a2547c109eb0dbaabb18bbec61f72bb74e1503",
+                "sig":  "cece06c06baeff41c1d1902ad17a42d59d980bec61f1a056a20304ded314911056b97d5cf5f28e42eb863fb478380421af6d16728bcef943e60e53891f156e66",
+                "vsig":  "76e6c70351db2a74701049237c9637954bee1587049dc819a3c21d1bd06ae362ff7e724bf474c887b3795564df93dd3e908d427c25f6394a996c74c3a1eecf2b"
             }
 }
