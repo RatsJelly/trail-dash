@@ -1,11 +1,22 @@
 {
-  "note": "Owned by the web flasher chat. Device links and printable cases per board id. The nightly firmware build never touches this file. Boards with a case get an Amazon affiliate link ('amazon') to the exact listing we bought; it shows only when amazonTag and the url are set, otherwise the plain 'link' shows. 'liveBoards': while set, the page shows only these boards (first live test, owner 2026-11-28). 'tested': board ids the owner has confirmed on real hardware; shown as Tested even if the build says Beta. 'bootSteps'/'bootAfter': install-mode steps shown as numbered chips; 'linkNote': short line under the product link; 'caseFacts': chips above the case tiles (caseNote is the old single line). 'best'/'about': label and short description shown under About this board in the Install step (replaced the Recommended setups section, owner 2026-12-10).",
+  "note": "Owned by the web flasher chat. Device links and printable cases per board id. The nightly firmware build never touches this file. Boards with a case get an Amazon affiliate link ('amazon') to the exact listing we bought; it shows only when amazonTag and the url are set, otherwise the plain 'link' shows. 'liveBoards': while set, the page shows only these boards (first live test, owner 2026-11-28). 'tested': board ids the owner has confirmed on real hardware; shown as Tested even if the build says Beta. 'bootSteps'/'bootAfter': install-mode steps shown as numbered chips; 'linkNote': short line under the product link; 'caseFacts': chips above the case tiles (caseNote is the old single line). 'best'/'about': label and short description shown under About this board in the Install step (replaced the Recommended setups section, owner 2026-12-10). 'comingBoards': boards announced before their firmware is built; the page adds each as Coming soon until boards.json lists the same id.",
   "liveBoards": [
     "heltec_v4",
     "heltec_v4_tft",
     "tembed_cc1101",
     "tlora_pager",
-    "tdeckplus"
+    "tdeckplus",
+    "thinknode_m2"
+  ],
+  "comingBoards": [
+    {
+      "id": "thinknode_m2",
+      "family": "lora",
+      "name": "Elecrow ThinkNode M2",
+      "model": "ThinkNode M2, in its own case",
+      "chip": "ESP32-S3",
+      "screen": "1.3\" OLED, 1000 mAh battery"
+    }
   ],
   "tested": [
     "heltec_v4",
@@ -218,6 +229,15 @@
     "tembed_cc1101": {
       "best": "Best for sub-GHz, NFC and IR",
       "about": "Picks up tire sensors, key fobs, remotes and tripwires. No LoRa: pair it with a Heltec V4 to text."
+    },
+    "thinknode_m2": {
+      "link": {
+        "label": "Elecrow ThinkNode M2",
+        "url": "https://www.elecrow.com/thinknode-m2-meshtastic-lora-signal-transceiver-powered-by-esp32-s3-with-1-3-oled-display.html"
+      },
+      "band": "Get the 915 MHz version with the case and battery.",
+      "best": "Ready-made in a case",
+      "about": "Pocket-size, in its own case with a 1000 mAh battery and a 1.3\" screen, so there’s nothing to print. Meshtastic supports it officially, so you can run Meshtastic on it instead."
     }
   },
   "caseNote": "Two-part snap fit, no screws or supports, fitted on the Heltec V4. Print the top upside down.",

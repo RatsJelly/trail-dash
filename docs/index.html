@@ -751,6 +751,8 @@ header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-w
   Promise.all([fetch("boards.json").then(r => r.json()), fetch("board-extras.json").then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, x]) => {
     if (x) extras = x;
     const live = Array.isArray(extras.liveBoards) && extras.liveBoards.length ? extras.liveBoards : null;
+    // boards announced before their firmware exists (board-extras.json "comingBoards"): shown as Coming soon until boards.json lists the same id (owner, 2026-12-15: ThinkNode M2)
+    for (const c of (extras.comingBoards || [])) if (!d.boards.some(b => b.id === c.id)) d.boards.push(Object.assign({ status: "planned", available: false }, c));
     d.allBoards = d.boards.slice();
     if (live) d.boards = d.boards.filter(b => live.includes(b.id)).sort((p, q) => live.indexOf(p.id) - live.indexOf(q.id));
     // board-extras.json "family" can still put a board in a section; boards.json families the page doesn't list fall back to Other (V4-R8 override dropped Dec 5 after FLSH fixed boards.json)
