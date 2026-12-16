@@ -85,7 +85,7 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .card.big .txt{display:flex;flex-direction:column;gap:4px;flex:1 1 320px}
 .card.big .n{font-size:20px}.card.big .why{color:var(--ink);font-size:15px}
 .card.big .app{display:block;margin:10px 0 6px;font-size:15px;color:var(--muted)}.card.big .app b{display:block;color:var(--ink);font-size:14px;font-weight:600;margin-bottom:4px}.card.big .app ul{margin:0;padding-left:18px}.card.big .app li{margin:3px 0}.card.big .app li.only{color:var(--ink);font-weight:600}.card.big .app li.only::marker{color:var(--accent)}.card.big .app li.only span{background:#F3E6CF;box-shadow:0 0 0 3px #F3E6CF;border-radius:3px}.card.big .app li.only em{font-style:normal;font-size:12px;font-weight:600;color:var(--accent);border:1px solid #D8C6AA;border-radius:99px;padding:1px 8px;margin-left:10px;white-space:nowrap}
-.card.big .tags{display:flex;gap:8px;margin-left:auto}
+.card.big .tags{display:flex;gap:8px;margin-left:0;flex-wrap:wrap}
 .installs{margin:0 0 10px;font-size:14px}.tag.fwv{background:transparent;border-style:dashed;font-weight:500}.tag{align-self:flex-start;margin-top:auto;font-size:13px;font-weight:600;padding:4px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--muted)}
 .t-tested{color:var(--good);background:var(--goodbg);border-color:#CFE0CF}.t-beta{color:var(--accent);border-color:#D8C6AA}.t-planned{color:var(--muted)}
 .t-rec{background:var(--night);color:var(--tan);border-color:var(--night)}
@@ -233,7 +233,7 @@ h1{font-size:clamp(32px,4vw,46px);margin-bottom:10px}h2{font-size:clamp(24px,2.6
 details{padding:10px 14px;margin-bottom:8px}
 .cards3{gap:12px}.info{padding:14px 16px}.info h3{margin:6px 0 4px}.ic{width:22px;height:22px}
 footer.band{padding-top:28px;padding-bottom:28px}
-@media(min-width:861px){.facts{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;border-top:0}.facts>div{display:block;padding:8px 0;border-bottom:0;border-top:2px solid var(--line)}.facts dt{margin-bottom:2px}#families .feat .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#families .card.big .tags{margin-left:0;flex-wrap:wrap}}
+@media(min-width:861px){.facts{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;border-top:0}.facts>div{display:block;padding:8px 0;border-bottom:0;border-top:2px solid var(--line)}.facts dt{margin-bottom:2px}#families .feat .grid{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}#families .card.big .tags{margin-left:0;flex-wrap:wrap}}
 @media(max-width:860px){.hero .wrap>.device{max-width:190px}}
 @media(min-width:861px){.hero .wrap>.device{align-self:center;max-width:480px;margin-top:0}} /* owner 2026-12-12 3:05 PM "can this be spaced out better": device centred beside the text, a little larger */
 /* Same menu as the main site W0.02 (owner Dec 6 9:04 AM "clean up the installer page as well") */
@@ -399,6 +399,8 @@ header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-w
   // adds: what the board adds in Trail Dash on top of the standard features every board has (owner, 2026-11-30 1:48 AM: tier the features).
   const FEATURED = {
     heltec_v4: { tag: "Recommended", why: "With the plug-in GPS module: every feature, including offline texting.",
+      adds: ["LoRa finds: mesh radios, LoRa tags, 900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"] },
+    thinknode_m2: { tag: "Recommended", why: "Ready-made in its own case with a battery. Nothing to print.",
       adds: ["LoRa finds: mesh radios, LoRa tags, 900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"] },
     tembed_cc1101: { tag: "Recommended", why: "Handheld with the widest scanning. No LoRa, so no texting.",
       adds: ["Key fobs, tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 / 900 MHz activity and jamming"] }
