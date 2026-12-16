@@ -6,7 +6,9 @@
     "thinknode_m2",
     "tembed_cc1101",
     "tlora_pager",
-    "tdeckplus"
+    "tdeckplus",
+    "heltec_v3",
+    "tbeam_supreme"
   ],
   "tested": [
     "heltec_v4",
