@@ -152,7 +152,7 @@
       "mesh": "LILYGO T-Deck",
       "meshcore": true,
       "best": "Best all-in-one handheld",
-      "about": "LoRa, GPS, touch screen, keyboard and battery in one finished case."
+      "about": "LoRa, GPS, touch screen, keyboard and battery in one finished case. A physical power switch turns it fully off to save the battery."
     },
     "t3s3": {
       "band": "Multiple versions available. Get the 915 MHz SX1262 version.",
