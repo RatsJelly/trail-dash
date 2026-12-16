@@ -161,7 +161,8 @@
     "heltec_v3": {
       "band": "Multiple versions available. Get the 863–928 MHz version.",
       "mesh": "Heltec V3",
-      "meshcore": true
+      "meshcore": true,
+      "about": "No GPS (uses your phone’s location) and no LoRa front end, so shorter range than the V4."
     },
     "heltec_tracker": {
       "band": "Multiple versions available. Get the 863–928 MHz version (Heltec labels it “HF”).",
