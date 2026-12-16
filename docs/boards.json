@@ -1,5 +1,5 @@
 {
-  "version": "D0.86",
+  "version": "D0.87",
   "built": "2026-12-15",
   "families": [
     {
@@ -123,6 +123,16 @@
       "model": "T-Deck Plus with keyboard and GPS",
       "chip": "ESP32-S3",
       "screen": "2.8\" touch screen",
+      "status": "beta",
+      "available": true
+    },
+    {
+      "id": "thinknode_m2",
+      "family": "lora",
+      "name": "Elecrow ThinkNode M2",
+      "model": "ThinkNode M2 with 1000 mAh battery, in its case",
+      "chip": "ESP32-S3",
+      "screen": "1.3\" OLED status",
       "status": "beta",
       "available": true
     },

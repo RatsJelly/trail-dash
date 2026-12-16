@@ -1,0 +1,28 @@
+{
+    "name":  "Dash Detector (Elecrow ThinkNode M2)",
+    "version":  "D0.87",
+    "new_install_prompt_erase":  true,
+    "builds":  [
+                   {
+                       "chipFamily":  "ESP32-S3",
+                       "parts":  [
+                                     {
+                                         "path":  "../firmware/thinknode_m2.bin",
+                                         "offset":  0
+                                     }
+                                 ]
+                   }
+               ],
+    "board":  "thinknode_m2",
+    "chip":  "ESP32-S3",
+    "flash":  4194304,
+    "size":  4194304,
+    "sha256":  "8fdac0fb6bb35a04f51c0c7e897f4e53d51fa31d1adceb5e0bc8bc27da2a3742",
+    "ota":  {
+                "path":  "../firmware/thinknode_m2.ota.bin",
+                "size":  1603248,
+                "sha256":  "1534ce1f885a3da8ff84d480df1194eb79efcb07adce44a2d9ae8182e507fe23",
+                "sig":  "d946732ae0e8fd95ee031839de39681e105c994f9a1e95cbaa04432514ce19477aa854f544ae65d8acadcb43202d06eb5492e25c03151bf5043cf1062da49dec",
+                "vsig":  "53d4116232e16899952839773847a6eaaa1b1454ccee2efef2849e44dc35b490287b8a8b10ac0469c8af870acf9c9b0110b28579af3c9bb9d6c75783c30ae231"
+            }
+}
