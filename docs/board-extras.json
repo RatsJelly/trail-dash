@@ -3,7 +3,6 @@
   "liveBoards": [
     "heltec_v4",
     "heltec_v4_tft",
-    "thinknode_m2",
     "heltec_v3",
     "tembed_cc1101",
     "tlora_pager",
@@ -27,8 +26,7 @@
       "tbeam_1w",
       "tlora_pager",
       "heltec_v4r8",
-      "heltec_v4r8_tft",
-      "thinknode_m2"
+      "heltec_v4r8_tft"
     ],
     "10c4:ea60": [
       "heltec_v3"
@@ -224,17 +222,6 @@
     "tembed_cc1101": {
       "best": "Best for sub-GHz, NFC and IR",
       "about": "Picks up tire sensors, key fobs, remotes and tripwires. No LoRa: pair it with a Heltec V4 to text."
-    },
-    "thinknode_m2": {
-      "link": {
-        "label": "Elecrow ThinkNode M2",
-        "url": "https://www.elecrow.com/thinknode-m2-meshtastic-lora-signal-transceiver-powered-by-esp32-s3-with-1-3-oled-display.html"
-      },
-      "band": "Get the 915 MHz version with the case and battery.",
-      "best": "Ready-made in a case",
-      "about": "Pocket-size, in its own case with a 1000 mAh battery and a 1.3\" screen, so there’s nothing to print. Meshtastic supports it officially, so you can run Meshtastic on it instead.",
-      "mesh": "ThinkNode M2",
-      "meshcore": true
     }
   },
   "caseNote": "Two-part snap fit, no screws or supports, fitted on the Heltec V4. Print the top upside down.",
