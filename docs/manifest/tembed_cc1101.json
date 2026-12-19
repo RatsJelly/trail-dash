@@ -1,28 +1,21 @@
 {
-    "name":  "Dash Detector (LilyGO T-Embed CC1101)",
-    "version":  "D1.03",
-    "new_install_prompt_erase":  true,
-    "builds":  [
-                   {
-                       "chipFamily":  "ESP32-S3",
-                       "parts":  [
-                                     {
-                                         "path":  "../firmware/tembed_cc1101.bin",
-                                         "offset":  0
-                                     }
-                                 ]
-                   }
-               ],
-    "board":  "tembed_cc1101",
-    "chip":  "ESP32-S3",
-    "flash":  16777216,
-    "size":  16777216,
-    "sha256":  "963eabae2147b82717ab68521f06945dc82b03a32673dab1183a707fd6d85ac7",
-    "ota":  {
-                "path":  "../firmware/tembed_cc1101.ota.bin",
-                "size":  1432752,
-                "sha256":  "66ea2ba6e2f9f161cfdc6d1976092cb4c5c8397cac67852eeff8a92bb98aa864",
-                "sig":  "7aac8121d7db89b218ee5f0c8d22baa88895e03731fbcfe75ae5c8951aa3329199c009bc44de29ab172ff6bfc5242f657c34125ef9a3490505bdc996ecc370c6",
-                "vsig":  "b6618322a9f6e5143521e0484db9305e900054d2d4f978c61c50268250f81cff324795f87b7b2b5f5152120c9714872b15f2df9ba2ffcd434f2c4688ef5c59eb"
-            }
+  "name": "Dash Detector (LilyGO T-Embed CC1101)",
+  "version": "D1.04",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "../firmware/tembed_cc1101.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ],
+  "board": "tembed_cc1101",
+  "chip": "ESP32-S3",
+  "flash": 16777216,
+  "size": 16777216,
+  "sha256": "e5e26a3ac0d2589877c411e048110d950acb8ee637d474866266d89a7cfb4f09"
 }

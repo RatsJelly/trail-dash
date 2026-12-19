@@ -8,7 +8,8 @@
     "tembed_cc1101",
     "tlora_pager",
     "tdeckplus",
-    "tbeam_supreme"
+    "tbeam_supreme",
+    "thinknode_m5"
   ],
   "tested": [
     "heltec_v4",
