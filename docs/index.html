@@ -445,7 +445,14 @@ header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;lette
         <span class="tags"><span class="tag t-rec">${esc(FEATURED[b.id].tag)}</span><span class="tag ${cls}">${t}</span>${fwTag(b.id)}</span></button>${finds(b)}</div>`;
   };
   // Short note on a small card (owner 2026-12-19 11:36 AM: "indicate on touch kit it has a pwoerful radio as well")
-  const NOTE = { heltec_v4_tft: "Same highest-power radio as the V4." };
+  // owner 2026-12-19 1:11 PM: "give little blurbs for each about the positives of the boards", "makes sure they are concise but easy to read"
+  const NOTE = {
+    heltec_v4_tft: "The V4's highest-power radio, plus a big touch screen.",
+    heltec_v3: "Low cost and easy to find.",
+    tlora_pager: "Pocket-sized, with a sharp color screen.",
+    tdeckplus: "Touch screen, trackball and full keyboard.",
+    tbeam_supreme: "Built-in GPS, plus a slot for a big 18650 battery.",
+  };
   const smallCard = b => {
     const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
     return `<div class="cw"><button class="card${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
