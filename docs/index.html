@@ -266,7 +266,7 @@ header.top nav a.navhelp{order:7}
 @media(max-width:600px){header.top nav{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;margin:0 -6px;gap:0;justify-content:space-between;width:calc(100% + 12px)}header.top nav::after{content:"";order:8;flex-basis:100%;height:0}header.top nav a.navcta{order:9;margin-left:20px;font-size:14px;padding:11px 6px 12px;margin-top:-6px;min-height:44px;box-sizing:border-box}header.top nav a.navhelp{order:7}header.top nav a.navcta::before{content:"↳ ";color:var(--tan,#E8D0A6)}header.top nav a{padding:10px 7px}}
 header.top nav a.navinst{order:9;margin-left:28px;margin-right:auto}@media(max-width:600px){header.top nav a.navinst{margin-left:14px;margin-right:auto}}.tdrow{display:flex;align-items:center;gap:20px}.tdrow+.lede,.tdrow+p{margin-top:16px}.tdrow h1{margin:0}.tdrow .appicon{width:72px;height:72px;border-radius:16px;flex:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}@media(max-width:600px){.tdrow{gap:14px}.tdrow .appicon{width:56px;height:56px;border-radius:13px}}header.top nav{display:grid!important;grid-template-columns:repeat(5,auto);justify-content:space-between;align-items:end;row-gap:4px!important}header.top nav::after{display:none!important}header.top nav a[href$="trail-dash.html"]{grid-area:1/1}header.top nav a[href$="detector.html"]{grid-area:1/2}header.top nav a[href$="radios.html"]{grid-area:1/3}header.top nav a[href$="devices.html"]{grid-area:1/4}header.top nav a[href$="support.html"],header.top nav a.navhelp{grid-area:1/5;margin:0!important}header.top nav a.navcta{grid-area:2/1;justify-self:start;margin:0 -80px 0 var(--gsx,17px)!important}header.top nav a.navcta.navinst{grid-area:2/2;margin:0 -80px 0 var(--isx,35px)!important}header.top nav a.navcta.navall{grid-area:2/4/2/6;justify-self:end;margin:0!important}header.top nav a.navcta.navall::before{content:none}header.top nav a.navcta.navall::after{content:" →";color:var(--tan,#E8D0A6)}@media(max-width:600px){header.top nav{row-gap:10px!important}header.top nav a.navcta{--gsx:10px}header.top nav a.navcta.navinst{--isx:24px}}/* Feature Vault link at the foot of the page (owner Dec 16 11:04 AM); same card as rockcatlabs.com .cta */
 .vaultband{padding-top:22px!important;padding-bottom:22px!important}.vcta{display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;padding:16px 22px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none}.vcta b{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em}.vcta small{display:block;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.78);margin-top:3px}.vcta i{font-style:normal;font-size:24px;flex:none}.vcta:hover{opacity:.9}
-.pairs{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.pbig{min-width:0;margin-bottom:12px}.psim{margin-bottom:10px}.plbl{margin:14px 0 8px;color:var(--muted);font-size:14px;font-weight:600}#families .grid.sim{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}@media(min-width:861px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:16px;row-gap:0}.pairs>.c1{grid-column:1}.pairs>.c2{grid-column:2}.pairs>.pbig{grid-row:1;margin-bottom:0;display:grid}.pairs>.pbig>.cw{height:100%}.pairs>.plbl{grid-row:2}.pairs>.psim{grid-row:3;margin-bottom:0}.plto{display:none}}#families .grid.sim .card{padding:12px 13px 9px}#families .grid.sim .frow{margin:0 13px 10px}#families .grid.sim .tag,#families .grid.sim .finds summary{white-space:nowrap}@media(max-width:560px){#families .grid.sim{grid-template-columns:minmax(0,1fr)}}
+.pairs{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.pbig{min-width:0;margin-bottom:12px}.psim{margin-bottom:10px}.plbl{margin:14px 0 8px;color:var(--muted);font-size:14px;font-weight:600}#families .grid.sim{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}#families .grid.sim.more{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}@media(min-width:1000px){.pairs{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:16px;row-gap:0}.pairs>.c1{grid-column:1}.pairs>.c2{grid-column:2}.pairs>.c3{grid-column:3}.pairs>.pbig{grid-row:1;margin-bottom:0;display:grid}.psim.more{margin-top:16px}.pairs>.pbig>.cw{height:100%}.pairs>.plbl{grid-row:2}.plto{display:none}}#families .grid.sim .card{padding:12px 13px 9px}#families .grid.sim .frow{margin:0 13px 10px}#families .grid.sim .tag,#families .grid.sim .finds summary{white-space:nowrap}@media(max-width:560px){#families .grid.sim{grid-template-columns:minmax(0,1fr)}}
 /* Top menu larger and more prominent, same as rockcatlabs.com W1.47 (owner Dec 16 2:26 PM) */
 header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;letter-spacing:-.005em}header.top nav>a:not(.navcta):hover{color:#fff}header.top nav>a[aria-current]{color:#F3E6CF}@media(min-width:601px){header.top nav{width:560px}}@media(max-width:600px){header.top nav>a:not(.navcta){font-size:15px}}header.top nav a[href$="detector.html"]::before{transform:translateY(-18px) rotate(-12deg);font-size:8px}
 /* hover underline, same as rockcatlabs.com W1.61 */header.top nav a:hover,header.top nav a:focus-visible,header.top nav a[aria-current]{box-shadow:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--tan)}header.top a:focus-visible{outline-color:var(--tan)}header.top nav a.navcta::before,header.top nav a.navcta.navall::after{display:inline-block;text-decoration:none}header.top nav a.navcta.navall::after{margin-left:.3em}</style>
@@ -406,6 +406,9 @@ header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;lette
   const FEATURED = {
     heltec_v4: { tag: "Recommended", why: "With the plug-in GPS module: every feature, including offline texting.",
       adds: ["LoRa finds: mesh radios, LoRa tags, 900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"] },
+    // owner 2026-12-19 11:26 AM: "i want the M5 as a recommened board" (between the V4 and the T-Embed), "pre made, physical gps switch"
+    thinknode_m5: { tag: "Recommended", why: "Pre-made with GPS, a battery and its own case, plus a physical GPS switch. Every feature, including offline texting.",
+      adds: ["LoRa finds: mesh radios, LoRa tags, 900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"] },
     tembed_cc1101: { tag: "Recommended", why: "Handheld with the widest scanning. No LoRa, so no texting. Best when paired with one or more other Guards.",
       adds: ["Key fobs, tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 / 900 MHz activity and jamming"] }
   };
@@ -429,10 +432,10 @@ header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;lette
     fetch("manifest/" + encodeURIComponent(b.id) + ".json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(m => { if (m && m.version) FWV[b.id] = String(m.version); }).catch(() => {})
   )).then(() => { render(); if (picked) { const b = data.boards.find(x => x.id === picked); if (b) { const il = document.getElementById("installsLine"); if (il) il.innerHTML = installsText(b); } } });
   const installsText = b => `Installs <strong>Guard firmware${FWV[b.id] ? " " + esc(FWV[b.id]) : ""}</strong>`;  // owner's wording 2026-12-05
-  // Similar boards sit under the recommended board they're most like (owner 2026-12-16 2:22 PM: "1s fit under card 1 and 2s fit under card 2").
-  // Boards not listed here keep their family section below. Order follows this list.
+  // The other main boards, shown in one even row under the Recommended cards in this order (owner 2026-12-19: no "Similar boards" labels).
+  // Boards not listed here keep their family section below.
   const SIMILAR = {
-    heltec_v4: ["heltec_v4_tft", "thinknode_m5", "heltec_v3"],
+    heltec_v4: ["heltec_v4_tft", "heltec_v3"],
     tembed_cc1101: ["tlora_pager", "tdeckplus", "tbeam_supreme"]
   };
   const bigCard = b => {
@@ -453,13 +456,14 @@ header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;lette
     const grouped = new Set();
     // Recommended cards first, then each similar group (owner 2026-12-17 5:22 PM: on phones the T-Embed came after the V4's similar boards).
     // Desktop places each group under its card with grid columns c1/c2; phones read top to bottom in this order.
-    const feats = data.boards.filter(b => FEATURED[b.id]);
-    const cols = feats.length ? feats.map((b, i) => `<div class="pbig c${i % 2 + 1}">${bigCard(b)}</div>`).join("") + feats.map((b, i) => {
-      const sims = (SIMILAR[b.id] || []).map(byId).filter(Boolean);
-      sims.forEach(x => grouped.add(x.id));
-      return sims.length ? `<p class="plbl c${i % 2 + 1}">Similar boards<span class="plto"> to the ${esc(b.name.replace(/ \(.*\)$/, ""))}</span></p><div class="grid sim psim c${i % 2 + 1}">${sims.map(smallCard).join("")}</div>` : "";
-    }).join("") : "";
-    fams.innerHTML = (cols ? `<section class="fam feat"><h3>Recommended</h3><div class="pairs">${cols}</div></section>` : "") + data.families.map(f => {
+    const feats = Object.keys(FEATURED).map(byId).filter(Boolean);  // owner's order: V4, M5, T-Embed
+    // owner 2026-12-19 11:3x AM: "remove the similar boards tag and just even out the space under the recommneded boards":
+    // the other main boards sit in one even grid under the Recommended row, no "Similar boards" labels.
+    const sims = Object.values(SIMILAR).flat().map(byId).filter(Boolean);
+    sims.forEach(x => grouped.add(x.id));
+    const cols = feats.length ? feats.map((b, i) => `<div class="pbig c${i % 3 + 1}">${bigCard(b)}</div>`).join("") : "";
+    const more = sims.length ? `<div class="grid sim psim more">${sims.map(smallCard).join("")}</div>` : "";
+    fams.innerHTML = (cols ? `<section class="fam feat"><h3>Recommended</h3><div class="pairs">${cols}</div>${more}</section>` : "") + data.families.map(f => {
       const bs = data.boards.filter(b => b.family === f.id && !FEATURED[b.id] && !grouped.has(b.id));
       if (!bs.length) return "";
       return `<section class="fam"><h3>${esc(f.name)}</h3><div class="grid">${bs.map(smallCard).join("")}</div></section>`;
