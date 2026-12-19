@@ -444,10 +444,12 @@ header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;lette
         <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span><span class="s">${esc(b.model)} · ${esc(b.screen)}</span>${band(b.id) ? `<span class="radio">${esc(band(b.id))}</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}</span>
         <span class="tags"><span class="tag t-rec">${esc(FEATURED[b.id].tag)}</span><span class="tag ${cls}">${t}</span>${fwTag(b.id)}</span></button>${finds(b)}</div>`;
   };
+  // Short note on a small card (owner 2026-12-19 11:36 AM: "indicate on touch kit it has a pwoerful radio as well")
+  const NOTE = { heltec_v4_tft: "Same highest-power radio as the V4." };
   const smallCard = b => {
     const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
     return `<div class="cw"><button class="card${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
-          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.screen)}</span>${band(b.id) ? `<span class="radio">${esc(band(b.id))}</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}
+          <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.screen)}</span>${NOTE[b.id] ? `<span class="radio">${esc(NOTE[b.id])}</span>` : ""}${band(b.id) ? `<span class="radio">${esc(band(b.id))}</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}
           <span class="tags"><span class="tag ${cls}">${t}</span>${fwTag(b.id)}</span></button>${finds(b)}</div>`;
   };
   const render = () => {
