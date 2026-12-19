@@ -202,7 +202,7 @@ esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:n
 @media(max-width:560px){#families .grid{grid-template-columns:minmax(0,1fr)}}
 
 /* colour dots beside What it finds */
-.frow{display:flex;align-items:center;gap:10px;position:relative;margin:0 20px 14px;padding-top:10px;border-top:1px solid var(--line)}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:relative;margin:0 20px 14px;padding-top:10px;border-top:1px solid var(--line)}.fbuy{flex-basis:100%;margin:0 0 -2px;font-size:12.5px;color:var(--ink);font-weight:500;line-height:1.4}
 .cw:has(>.card.big) .frow{margin:0 24px 16px}
 #families .frow{margin:0 15px 11px;padding-top:8px}#families .cw:has(>.card.big) .frow{margin:0 18px 12px}
 .frow .finds,.frow .finds[open],#families .frow .finds,#families .cw:has(>.card.big) .frow .finds{margin:0;padding:0;border:0;position:static}
@@ -423,7 +423,7 @@ header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;lette
     const chips = (list, cls) => `<ul class="fchips ${cls}">${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
     // colour dots beside the button for a quick glance (owner, 2026-12-01 5:25 AM): same colours as the legend
     const dots = `<span class="fdots" role="img" aria-label="${extra ? (extra[0] === "lora" ? "Every board’s finds plus LoRa" : "Every board’s finds plus sub-GHz") : "Every board’s finds"}"><i class="d-all"></i>${extra ? `<i class="d-${extra[0]}"></i>` : ""}</span>`;
-    return `<div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p>${chips(FINDS_ALL, "f-all")}${extra ? `<p class="flbl">${extra[1]}</p>${chips(extra[2], "f-" + extra[0])}` : ""}</div></details>${dots}</div>`;
+    return `<div class="frow">${band(b.id) ? `<p class="fbuy">${esc(band(b.id))}</p>` : ""}<details class="finds"><summary>What it finds</summary><div class="fbody"><p class="flbl">Every board</p>${chips(FINDS_ALL, "f-all")}${extra ? `<p class="flbl">${extra[1]}</p>${chips(extra[2], "f-" + extra[0])}` : ""}</div></details>${dots}</div>`;
   };
   // Firmware version per board, read from each board's manifest (owner 2026-12-05 12:48 PM "list the firmware version for each board")
   const FWV = {};
@@ -442,10 +442,11 @@ header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;lette
     const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
     return `<div class="cw"><button class="card big${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
         <span class="txt"><span class="n">${esc(b.name)}</span><span class="why">${esc(FEATURED[b.id].why)}</span><span class="s">${esc(b.model)} · ${esc(b.screen)}</span>${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}</span>
-        <span class="tags"><span class="tag t-rec">${esc(FEATURED[b.id].tag)}</span><span class="tag ${cls}">${t}</span>${fwTag(b.id)}</span>${band(b.id) ? `<span class="radio buy">${esc(band(b.id))}</span>` : ""}</button>${finds(b)}</div>`;
+        <span class="tags"><span class="tag t-rec">${esc(FEATURED[b.id].tag)}</span><span class="tag ${cls}">${t}</span>${fwTag(b.id)}</span></button>${finds(b)}</div>`;
   };
   // owner 2026-12-19 1:47 PM: "i think the version suggestion should be below the first set of cards" (marked under the Tested/Beta and Firmware tags):
   // the "Get the ... version" line now sits under the tags on every card.
+  // owner 1:48 PM: "lets move the version to get under the lin and above the what it finds": it is now the first line of the finds row (under the divider).
   // Short note on a small card (owner 2026-12-19 11:36 AM: "indicate on touch kit it has a pwoerful radio as well")
   // owner 2026-12-19 1:11 PM: "give little blurbs for each about the positives of the boards", "makes sure they are concise but easy to read"
   const NOTE = {
@@ -459,7 +460,7 @@ header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;lette
     const ready = b.available && b.status !== "planned", [t, cls] = TAG[ready ? b.status : "planned"] || TAG.planned;
     return `<div class="cw"><button class="card${ready ? "" : " off"}" data-id="${esc(b.id)}" aria-pressed="${picked === b.id}" ${ready ? "" : 'aria-disabled="true"'}>
           <span class="n">${esc(b.name)}</span><span class="m">${esc(b.model)}</span><span class="s">${esc(b.screen)}</span>${NOTE[b.id] ? `<span class="radio">${esc(NOTE[b.id])}</span>` : ""}${hasCase(b.id) ? `<span class="casetag">Printable case</span>` : ""}
-          <span class="tags"><span class="tag ${cls}">${t}</span>${fwTag(b.id)}</span>${band(b.id) ? `<span class="radio buy">${esc(band(b.id))}</span>` : ""}</button>${finds(b)}</div>`;
+          <span class="tags"><span class="tag ${cls}">${t}</span>${fwTag(b.id)}</span></button>${finds(b)}</div>`;
   };
   const render = () => {
     const fams = document.getElementById("families");
