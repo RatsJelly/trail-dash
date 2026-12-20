@@ -1,6 +1,6 @@
 {
     "name":  "Dash Detector (T-Beam Supreme)",
-    "version":  "D1.09",
+    "version":  "D1.10",
     "new_install_prompt_erase":  true,
     "builds":  [
                    {
@@ -17,12 +17,12 @@
     "chip":  "ESP32-S3",
     "flash":  8388608,
     "size":  8388608,
-    "sha256":  "bea815b705436da0d9ce1ee563a3e6934a24aad6a92c957fa4b79bc59c04d604",
+    "sha256":  "7b4ca5d2ef6e06733c64a068c30b2940f6f846a6796b9b97a3e6189b6b0778f4",
     "ota":  {
                 "path":  "../firmware/tbeam_supreme.ota.bin",
                 "size":  1629376,
-                "sha256":  "b9902a4ed1bf58ce95fcc9a8d6515239b6e0d0e95b7f3bfd3f8774166e23d538",
-                "sig":  "be74f03099b7b96694cb5d1ee10fa6765e44dfe4fb686e6054596e5fcbe9fe68ef95bfc06f875ddbc2c039bcf58663e1dcc68a993f6c1894fbe8d80796f3cdca",
-                "vsig":  "b2eed2a936368bb88f36b19ea3139a13f0c738a383939dbc423d00ca0cfd1fd7b0ffd7ee2ae8a16fa5a80fc62b85b3f6078b84dad20e850018b5e0aaf8a379ef"
+                "sha256":  "d27ff8e2762370216d199d21d623ee09bba26677d685c7837d7686ab0e54d08a",
+                "sig":  "64a3dd90575732ac7cdd8c0165e7c86fba3a72a0290f7a88f5163866b5668aa7b4a2f2020e28dbc0994a2072e1c5dd0ca2a82b0363aa9f80cd57eef2ad864a0c",
+                "vsig":  "542c9530d407ff6bb5f73cbc121a75ce7ada9f44567fdd2ff8d222d8e7c00e342666b2a5574beeaadf19533818bfe11c359327d33c6786e3c5ce2bda6902acc3"
             }
 }
