@@ -1,6 +1,6 @@
 {
     "name":  "Dash Detector (Elecrow ThinkNode M5)",
-    "version":  "D1.17",
+    "version":  "D1.18",
     "new_install_prompt_erase":  true,
     "builds":  [
                    {
@@ -17,12 +17,12 @@
     "chip":  "ESP32-S3",
     "flash":  4194304,
     "size":  4194304,
-    "sha256":  "de27e98a67993dab4cdf2c82017a1c56ee629df4a4bc9cfa55c2f50863806f4e",
+    "sha256":  "e0f8f49388631fee0c8274f5641eb256245356c4581180ec4aa3c814a2deb2d0",
     "ota":  {
                 "path":  "../firmware/thinknode_m5.ota.bin",
-                "size":  1682624,
-                "sha256":  "836914bae0f98b267975beda8762b6c130faaa8eb0c23e5cb2101bf2d4f2b12e",
-                "sig":  "256367fb2bf23330ac29fca65366f0110ad1409abc38fcce634212f89c0051b16c7551ced43a75978f82e2e19d3d6bd596c6dd5c6e6d06087b5e86117bf237fc",
-                "vsig":  "2fb179f14c95a0f65c5050c65f8c20870520e94506593a1c64039ae3a7a83ca6c87045e8ee5131ebf15c6222b3a17274c7b4ec80e6a7953c0d0203cd9e209eb8"
+                "size":  1684752,
+                "sha256":  "f0dfc325895a96477656ce28c4fad77d5b311581065081893c4ef013edd7ac1a",
+                "sig":  "6c6e6def5e9562b7ff1ee7569a043aad607e37a06c51dba06d7ce2aa5d44b6a81cfbf082b11510fbcbb774950da2c05d013a5de8192f6aa3ee3f3b68b93d0894",
+                "vsig":  "db362f24e8992962cb4489edef6ff6495a94bbf897b0716d145851cdde2a15803012099871f3de6e5759bfad50a44d3a1564cea115949731e5d4e2fbe05245bc"
             }
 }

@@ -1,6 +1,6 @@
 {
     "name":  "Dash Detector (T-Lora Pager)",
-    "version":  "D1.17",
+    "version":  "D1.18",
     "new_install_prompt_erase":  true,
     "builds":  [
                    {
@@ -17,12 +17,12 @@
     "chip":  "ESP32-S3",
     "flash":  16777216,
     "size":  16777216,
-    "sha256":  "15038b8b607b894b066701895d09b076e6e308b5199ddf2628672a9b10b0bb65",
+    "sha256":  "0b5ff261747d57b20b4f13a3bc5c17e8e4009e3fa81b5163967265ff291c62f9",
     "ota":  {
                 "path":  "../firmware/tlora_pager.ota.bin",
-                "size":  1731392,
-                "sha256":  "a19db2ae67eabbb13a724af0a71ea597351abb8f5e0aa2324d0a084242f89544",
-                "sig":  "ed26be615017d80532cf70c87c893093d2bc7e69bae01bd4373b930613d10f7e0ca9c45d8b6b0de0084f836cd38c29396d54a31a063ec5641b498f3a70032240",
-                "vsig":  "04f5c536fcf8246e6fd58e349177cb2f83bd2883909d54bd956b463918375d13b307fa5b89ecf4aafbb068264465df615ec8a8f94b20fd0ea769c45861ef77e0"
+                "size":  1732512,
+                "sha256":  "7864c680fcfd18a5f5c054994f3124a2aa773296186d273cb0890e38de91dcc7",
+                "sig":  "f7f060739facd065e5004567d6b33ae31811c0e4070766cf705b7db4eb022a20471fbb4d245fb1b6c836f622121afdbd53508156f54a06f7fac0e421f90c0944",
+                "vsig":  "3b991d12946cb10df84ff481943527c96eb0d6a1faac87ec7bfa8d28a9f9f0992daeda0cdb664000132d799a5042c31378a3b281aa9f7e5bbc22596e61bdf56c"
             }
 }
