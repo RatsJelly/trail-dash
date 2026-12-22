@@ -1,28 +1,28 @@
 {
-    "name":  "Dash Detector (Elecrow ThinkNode M5)",
-    "version":  "D1.22",
-    "new_install_prompt_erase":  true,
-    "builds":  [
-                   {
-                       "chipFamily":  "ESP32-S3",
-                       "parts":  [
-                                     {
-                                         "path":  "../firmware/thinknode_m5.bin",
-                                         "offset":  0
-                                     }
-                                 ]
-                   }
-               ],
-    "board":  "thinknode_m5",
-    "chip":  "ESP32-S3",
-    "flash":  4194304,
-    "size":  4194304,
-    "sha256":  "c36c535b3bcba7b555c6fc630e7ff89f2fd45d071ab19235b66e84704960a953",
-    "ota":  {
-                "path":  "../firmware/thinknode_m5.ota.bin",
-                "size":  1705456,
-                "sha256":  "9b6810abb51879ba2a749131e30fdecc522d58c2a0c1f4e39326eed019b18417",
-                "sig":  "725be0f4bfb014d4f1505fc3964bde1d35094a66b59597d1460a9999c740abb8c177d18823409e27c25a91a4219bac09f80052682c8513be7e5b65d974d748b2",
-                "vsig":  "44e17621a77cfdafb31f1cc551e574aa298a84960cf162bef4726dc56c30c0f1388c8d4c52999965485a01fec9eb874f9a5598042307461054f70f48e1fef7bd"
-            }
+  "name": "Dash Detector (Elecrow ThinkNode M5)",
+  "version": "D1.23",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "../firmware/thinknode_m5.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ],
+  "board": "thinknode_m5",
+  "chip": "ESP32-S3",
+  "flash": 4194304,
+  "size": 4194304,
+  "sha256": "2fe838c91b03c4a842d883907fa62fd3f906249e892010224a006a70e447997a",
+  "ota": {
+    "path": "../firmware/thinknode_m5.ota.bin",
+    "size": 1706256,
+    "sha256": "437fccc309e381a4426aac55b50029ec593eb94ce6a79416c43e9304e97af7ab",
+    "sig": "f7e52ebac832c0c75d5e5f80c2da52df2eb16d330d10b780aef25436118dcc17bcbc970af22cde5bb04596f73d1b66729cd2879d4f9443dd22d160645c972b11",
+    "vsig": "ebe18a22ebc153c586bcdf22eab12006e42de3dfb8f0a8819049f8ce03494be223064daa5256d5562ea0e1f467679dedbdfe8822b969f4db405802dcf770f8b7"
+  }
 }

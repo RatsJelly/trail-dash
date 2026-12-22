@@ -1,28 +1,28 @@
 {
-    "name":  "Dash Detector (T-Lora Pager)",
-    "version":  "D1.22",
-    "new_install_prompt_erase":  true,
-    "builds":  [
-                   {
-                       "chipFamily":  "ESP32-S3",
-                       "parts":  [
-                                     {
-                                         "path":  "../firmware/tlora_pager.bin",
-                                         "offset":  0
-                                     }
-                                 ]
-                   }
-               ],
-    "board":  "tlora_pager",
-    "chip":  "ESP32-S3",
-    "flash":  16777216,
-    "size":  16777216,
-    "sha256":  "b9f65ac38598982c57b0c3c22484f723ee08bff0e7068e7d7178cd6fab5fe860",
-    "ota":  {
-                "path":  "../firmware/tlora_pager.ota.bin",
-                "size":  1751568,
-                "sha256":  "51120889cbddbd8e26e59d9bdb20cd7a689be07170d028cf12bfbe13e73a1caf",
-                "sig":  "f45b968ce5bc7e3fe6630a2669f62d8b55dbce5de0741de866349e5e02b453a675886d28300e7137b1f3b0810e8aff1281771a94165e65849ac651fdd197fef7",
-                "vsig":  "bb5207e702503c6e8eb6a72b702641d1836e7587ce8d6f480df594b933fed522e726192490ba947e7069fc0bc2a675928eb23f9f257710a33ead083331ee0f5f"
-            }
+  "name": "Dash Detector (T-Lora Pager)",
+  "version": "D1.23",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "../firmware/tlora_pager.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ],
+  "board": "tlora_pager",
+  "chip": "ESP32-S3",
+  "flash": 16777216,
+  "size": 16777216,
+  "sha256": "f0c9208f8574a6a470ad2b7f9ef39ebd30fbe1fa4db7feb582aa1f7f1449cbc9",
+  "ota": {
+    "path": "../firmware/tlora_pager.ota.bin",
+    "size": 1752336,
+    "sha256": "99588f8f8837c610f68a1a94fef93856ffaeab007c1bee0b643ca1fcb21bb5e0",
+    "sig": "0bdce96f37474e37f60ca4b227cbf90188590082f4e0dda1a9dd9982e0115deca29d25eebdcd3957ba82351228fc7b57accda37f63895094ae977deac806fe47",
+    "vsig": "42cd1fa18981cdc0e0cad6a23649f2a4b591fdab299f30ca41781195b15fdad4564c91636b33972bd08169af519371508fbcc5adcaddcfa94bf5a3177a5d70f5"
+  }
 }

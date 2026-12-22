@@ -1,28 +1,28 @@
 {
-    "name":  "Dash Detector (T-Beam Supreme)",
-    "version":  "D1.22",
-    "new_install_prompt_erase":  true,
-    "builds":  [
-                   {
-                       "chipFamily":  "ESP32-S3",
-                       "parts":  [
-                                     {
-                                         "path":  "../firmware/tbeam_supreme.bin",
-                                         "offset":  0
-                                     }
-                                 ]
-                   }
-               ],
-    "board":  "tbeam_supreme",
-    "chip":  "ESP32-S3",
-    "flash":  8388608,
-    "size":  8388608,
-    "sha256":  "6c6894e78d25f0cdb563bb7e59248644d2ab2791a93fa59094034c1d964118f4",
-    "ota":  {
-                "path":  "../firmware/tbeam_supreme.ota.bin",
-                "size":  1654384,
-                "sha256":  "36aa039dcec12377bb4bbe5f5c5f10d87d1769b5b8f4ac4f8a6aa8be3f74c4d8",
-                "sig":  "522aee1ed120466d570b932fb82dcdfa290e7a8634404cd2fd02cada05d1828887986ee2415efc4df423a22a3ea12cfb47867a3940962e4919f7bb2ce450a825",
-                "vsig":  "64b71805c5839c01d8dc1f9e02a1bb4afa21b5464f393fb80f9a938e058f69676ff9785cc64f284d1408c3f5363e117438cc73fc90ae12fe79f9548b05415c4b"
-            }
+  "name": "Dash Detector (T-Beam Supreme)",
+  "version": "D1.23",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "../firmware/tbeam_supreme.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ],
+  "board": "tbeam_supreme",
+  "chip": "ESP32-S3",
+  "flash": 8388608,
+  "size": 8388608,
+  "sha256": "31ffa84083ee6443f4768f2d051a3a3dfb4f1f46e603d31d5d414e899f5f1df0",
+  "ota": {
+    "path": "../firmware/tbeam_supreme.ota.bin",
+    "size": 1655152,
+    "sha256": "7706ce81af81d494e2063f534d4a2de6b0394a01f20d05e62a24bd3da8366de5",
+    "sig": "a7097e82d8e0bacc3e22fd5365da9ccd3cd13b54375ab8f85ce3b325585841e64caa28a3cdd2018cd87b4e241c29873d8bdf933bc07f1a2155508339612b8b28",
+    "vsig": "9032f4a0f42e6c139d2e7edb947011f3c63641f28d03782db507dbef8bbbba07ad85ed222f065f8fe98b147c3ba6b499cee7851a68bcafdc34560a6ee4d938dc"
+  }
 }

@@ -1,28 +1,28 @@
 {
-    "name":  "Dash Detector (Heltec V4 touch kit)",
-    "version":  "D1.22",
-    "new_install_prompt_erase":  true,
-    "builds":  [
-                   {
-                       "chipFamily":  "ESP32-S3",
-                       "parts":  [
-                                     {
-                                         "path":  "../firmware/heltec_v4_tft.bin",
-                                         "offset":  0
-                                     }
-                                 ]
-                   }
-               ],
-    "board":  "heltec_v4_tft",
-    "chip":  "ESP32-S3",
-    "flash":  16777216,
-    "size":  16777216,
-    "sha256":  "f1dadf52a46a5fade38e1e9d2a83908ae2ea2b496e41b00b11339d29ffcf9c5c",
-    "ota":  {
-                "path":  "../firmware/heltec_v4_tft.ota.bin",
-                "size":  1712800,
-                "sha256":  "6b744867fe12f266ccf4c73635c5f12dddb92166b415330d0033db10161d0f6e",
-                "sig":  "1b68f4becfb621556bf76b00e80dba82f226504a5de9ca75d7109268e1f873b273f2f1c750b4f0464cf06c13455f81ebe8d4122a8ebc8dbd6afd20d5662ac2cc",
-                "vsig":  "67528ca0b95edc9f38ff75a7e83880e6515c56ab472574fe67eb1823bf271bfc5b87665cea33e6c35e06a842a5bc3220a882a770076900e89da4bed8a26e8409"
-            }
+  "name": "Dash Detector (Heltec V4 touch kit)",
+  "version": "D1.23",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "../firmware/heltec_v4_tft.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ],
+  "board": "heltec_v4_tft",
+  "chip": "ESP32-S3",
+  "flash": 16777216,
+  "size": 16777216,
+  "sha256": "1f2c64e292fc6ffc7e0a0f73199e1de5180b7ad64494c70a9296c687869fad75",
+  "ota": {
+    "path": "../firmware/heltec_v4_tft.ota.bin",
+    "size": 1713600,
+    "sha256": "9aa3c2058f527b3ef6d3285aeaace05e720a552c0e2c237f918fac2807e1cc43",
+    "sig": "6e7f3ebd28e30b61ff5f81805ed9e8681e0bf8a694280d243494fe1a7507039f3f67e1dfa416a1c1e57531eea51e6fa0ea09f02a52778282c0b59aad186f1afb",
+    "vsig": "2548ea205fdf60f442e29068a0cf06a8ad2208e18b5265caca411817821d5b5a36ae0c686f31fa4512a25503fc7431ebb39103be0afb164c6cee536e54537058"
+  }
 }
