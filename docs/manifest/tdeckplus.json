@@ -1,6 +1,6 @@
 {
   "name": "Dash Detector (LilyGO T-Deck Plus)",
-  "version": "D1.32",
+  "version": "D1.33",
   "new_install_prompt_erase": true,
   "builds": [
     {
@@ -17,12 +17,12 @@
   "chip": "ESP32-S3",
   "flash": 4194304,
   "size": 4194304,
-  "sha256": "370a7ca18328fdb45c1bdda7ecd9a184ba2d2bdc0ac738429301a57f865b7f8e",
+  "sha256": "4445b13eee0fc9bee9fa38b3c54d0e3086add53aad05e56f9e9766d7431d3798",
   "ota": {
     "path": "../firmware/tdeckplus.ota.bin",
-    "size": 1732848,
-    "sha256": "bcd27845bd081ad4bee59c13b57cb0de90bd1653ecf98c14c0c32a695fa0768d",
-    "sig": "bcd34a341c6c42fabcae66c15c9f1d04cbdb417298f6a3e2c22fb9116272bdfad4d1f9e0b97242e0ea9d3c9cf5af9babfaace36256ac60b63f5a448d0dddcaa2",
-    "vsig": "846bda28f28fb9f96101870e612a18a1473db4e2a6359ec218e5c0ba9d9d7ea73c30e8714c31a969dbc1b13cd95aa571e0ebacc2542cd37337e7365f6113d7f7"
+    "size": 1733840,
+    "sha256": "5248c59c4f4235ee5cbc4001b1633aa5fdc66281b6bf46cf80526f69f3d922f1",
+    "sig": "986fba7f455e1081f21128f1ab65995b3c70a3b969a202415cd2fbd5c47e54d67767cc6e47b4297fe15f0dbc423f805dc1af4cec6aeda8fcec4f5c11dc5d74ef",
+    "vsig": "a86dfa2b7d017b5a0bab1973bcaee612c02775c407ca3b0e6210df481b49c7d0ed889d3c9b234afbb1bbadd7a12766e01bfd6685c7202e3d3dab4dd812f9fedd"
   }
 }
