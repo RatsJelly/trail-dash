@@ -1,6 +1,6 @@
 {
   "name": "Dash Detector (Heltec V4 touch kit)",
-  "version": "D1.33",
+  "version": "D1.34",
   "new_install_prompt_erase": true,
   "builds": [
     {
@@ -17,12 +17,12 @@
   "chip": "ESP32-S3",
   "flash": 16777216,
   "size": 16777216,
-  "sha256": "27643bc73767767d4770203df89d9a3f9d1c02139ae03b30bb045ff90ab6ba19",
+  "sha256": "d7bded9ac56096b49ad9ace332d724034753f94aa6eafaacb582c874b8048c71",
   "ota": {
     "path": "../firmware/heltec_v4_tft.ota.bin",
-    "size": 1732176,
-    "sha256": "49535bd762c368e9adadcf6760cd9d44285e01d02d3a400a9f228c18ed9a96a1",
-    "sig": "62e6be373e9212331a7758f001ac0ffb5d143e7512a64235316113ac6b36f55b18da7abdfe04b07cc2089f49b0d701dd11d73d79e635a2407087bad177c13c3b",
-    "vsig": "d5f9fa35a23902dc4fbd9d85ede5de385b21012cf7d6e5cbfef5deb89702f8c7f0eb950590ac47e097925957269066556865c45c8ecd1e5488271761e9d0cd6a"
+    "size": 1732608,
+    "sha256": "a77c674eff3560b713a0dd4ce6c8350ea36c4a7b7e21e8b97aadb739c3ff1c49",
+    "sig": "5c3b3930cdc423c543a708e37b14f2f95c77063dc477a6c0293c2af05b8bdc61d8d8add2a9cfd7c0e55924aad3d507c97da162b168823087945f46d632b3811a",
+    "vsig": "c2846010e597fed6c520f8fac2dbf01429f9260d755f9dc183aace8ff07eeb997a8d1fd4945ae78256807fb01b49e2abaf5c3a7d3d7dcdfe57addd6629d05c9d"
   }
 }
