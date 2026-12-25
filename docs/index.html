@@ -595,7 +595,12 @@ header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;lette
   // names itself (step 2); otherwise the page matches the port's USB IDs (vendor:product, board-extras.json "usb")
   // against the boards shown. Nothing else is read from or written to the board.
   const hex4 = n => (n ?? 0).toString(16).padStart(4, "0");
-  const findMsg = t => { document.getElementById("findMsg").textContent = t; };
+  const findMsg = (t, r) => { const e = document.getElementById("findMsg"); e.textContent = t; if (r) { const a = document.createElement("a"); a.href = r; a.textContent = " Report this problem"; e.append(a); } };
+  // "Report a problem" (owner 2026-12-25): opens the visitor's email app with the board and what went wrong filled in, and a
+  // six-character ticket code in the subject like the app's (no 0/O/1/I). Nothing is sent until they press Send.
+  const TKA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const tcode = () => [...crypto.getRandomValues(new Uint8Array(6))].map(x => TKA[x % TKA.length]).join("");
+  const report = (board, what) => { const c = tcode(); return "mailto:support@rockcatlabs.com?subject=" + encodeURIComponent("Rockcat Labs: Website or installer \u00b7 " + c) + "&body=" + encodeURIComponent("Ticket: " + c + "\nPage: Guard installer\nBoard: " + (board || "") + "\nWhat happened: " + (what || "") + "\nBrowser and computer (for example Chrome on Windows):\nAnything else:\n"); };
   // Step 2 (fw 2.19+): a board already running the Trail Dash Detector answers BOARD? over USB with
   // TDD1,board,<board id>,<fw version>[,<1 if it takes Bluetooth updates>] (5th field from fw 2.20; later fields such as add-on radios or the running build, fw 2.36+/2.52, are allowed and ignored), read only as a whole line. The page sends only that question and reads only that answer, for 2.5 s at most.
   const askBoard = async (port, ms = 4000) => {
@@ -662,18 +667,18 @@ header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;lette
   // an update of the same board on beta keeps the question with erase unticked, so settings stay. Same manifest, part paths made absolute.
   let heldPort = null, heldSaid;   // heldSaid: what that board answered (undefined = not asked yet)
   const DIALOG_JS = "https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-dialog-CLL1RKXl.js";
-  const toast = (t, kind) => {
+  const toast = (t, kind, r) => {
     let el = document.getElementById("toast");
     if (!el) { el = document.createElement("div"); el.id = "toast"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); }
     el.className = "toast " + (kind || "ok");
-    el.innerHTML = `<span class="ti" aria-hidden="true">${kind === "err" ? "!" : "✓"}</span><span class="tt"></span>${kind === "err" ? "" : `<a class="ta" href="#pair">Pair</a>`}<button class="tx" type="button" aria-label="Close">×</button>`;
+    el.innerHTML = `<span class="ti" aria-hidden="true">${kind === "err" ? "!" : "✓"}</span><span class="tt"></span>${kind === "err" ? (r ? `<a class="ta" href="${r}">Report</a>` : "") : `<a class="ta" href="#pair">Pair</a>`}<button class="tx" type="button" aria-label="Close">×</button>`;
     el.querySelector(".tt").textContent = t;
     el.querySelector(".tx").onclick = () => el.classList.remove("show");
     const pa = el.querySelector(".ta"); if (pa) pa.onclick = () => el.classList.remove("show");
     requestAnimationFrame(() => el.classList.add("show"));
     clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 6000);   // goes away by itself after 6 s (owner 2026-12-05 7:34 PM "make sure the toast for the install goes away after a certain amount of time")
   };
-  const instMsg = t => { const e = document.getElementById("instMsg"); if (e) e.textContent = t; };
+  const instMsg = (t, r) => { const e = document.getElementById("instMsg"); if (!e) return; e.textContent = t; if (r) { const a = document.createElement("a"); a.href = r; a.textContent = " Report this problem"; e.append(a); } };
   const manifestFor = async (id, update) => {
     const url = new URL("manifest/" + encodeURIComponent(id) + ".json", location.href);
     const m = await (await fetch(url, { cache: "no-store" })).json();
@@ -703,7 +708,7 @@ header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;lette
       const watch = setInterval(() => {
         const st = (el._installState || {}).state, txt = el.shadowRoot ? el.shadowRoot.textContent || "" : "";
         if (!shown && (st === "finished" || /Installation complete/i.test(txt))) { shown = true; toast(`Installed on ${b.name} successfully`, "ok"); }
-        else if (!shown && (st === "error" || /Installation failed/i.test(txt))) { shown = true; toast("The install didn’t finish. Unplug the board, plug it back in and try again.", "err"); }
+        else if (!shown && (st === "error" || /Installation failed/i.test(txt))) { shown = true; toast("The install didn’t finish. Unplug the board, plug it back in and try again.", "err", report(b.name, "The install didn’t finish.")); }
       }, 500);
       el.addEventListener("closed", () => { clearInterval(watch); port.close().catch(() => {}); URL.revokeObjectURL(mp); }, { once: true });
       document.body.appendChild(el);
@@ -711,7 +716,7 @@ header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;lette
     } catch {
       try { await port.close(); } catch {}
       if (mp) URL.revokeObjectURL(mp);
-      instMsg("The installer couldn’t start. Unplug the board, plug it back in and press Install again.");
+      instMsg("The installer couldn’t start. Unplug the board, plug it back in and press Install again.", report(b.name, "The installer couldn’t start."));
     }
   };
   const installClick = async id => {
@@ -775,7 +780,7 @@ header.top nav>a:not(.navcta){font-size:18px;font-weight:600;color:#E2D7C5;lette
     } else {
       findMsg(info.usbVendorId == null
         ? "The page can’t tell which board this is. Tap yours below, then press Install (no need to pick the port again)."
-        : `The page doesn’t know this board (USB ${key}). Tap yours below, then press Install, or email support@rockcatlabs.com.`);
+        : `The page doesn’t know this board (USB ${key}). Tap yours below, then press Install, or let us know.`, info.usbVendorId == null ? null : report("", `Find my board doesn’t know USB ${key}.`));
     }
   };
   document.getElementById("findBtn").addEventListener("click", findBoard);
